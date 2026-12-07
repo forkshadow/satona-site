@@ -1,0 +1,19 @@
+# SATONA
+
+> Physical backup for BIP39 recovery phrases.
+> Converts each word into its 11-bit binary index and marks it permanently on a solid brass plate.
+> Offline-first. No seed phrase is ever stored in plain text.
+
+## Product
+- Solid brass plate (up to 24 BIP39 words)
+- Automatic center punch included
+- Fully offline process
+- Compatible with any BIP39 wallet (Ledger, Trezor, MetaMask, etc.)
+
+## Site
+- Main: https://satona.fr/
+- Academy: https://satona.fr/academy/
+- BIP39 converter: https://satona.fr/bip39.html
+
+## Key principle
+Never enter a full recovery phrase on any website. Work offline.
