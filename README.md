@@ -1,32 +1,33 @@
-# SATONA site
+# SATONA
 
-This directory contains the static SATONA site published from the repository root.
+Physical backup for BIP39 recovery phrases.
 
-## Extraction-safe media policy
+SATONA converts each BIP39 word into its 11-bit binary index and marks it permanently on a solid brass plate using an automatic center punch. The seed phrase never appears in plain text.
 
-The site uses responsive HTML/CSS media components for product, resistance, macro and packaging slots. Supplemental media still listed in `MEDIA-REQUIRED.md` can be added later without changing the page structure.
+**Live site:** https://satona.fr/
 
-The interactive plate uses `assets/images/seedrectobip39.ai.svg`, which keeps the `w{line}-b{bit}` identifiers consumed by `plate-preview.js`.
+## What is in this repo
 
-The offline BIP39 PDF is available at `assets/pdf/bip39binary.pdf`.
+Static site published from the repository root.
 
-## Routes
-- English: `/`, `/bip39.html`, `/howitworks.html`, `/security.html`, `/product.html`
-- French: `/fr/` with the same page file names.
-- German: `/de/` with the same page file names.
+- English pages at the root
+- French: `/fr/`
+- German: `/de/`
+- Italian: `/it/`
+- Spanish: `/es/`
+- Academy: `/academy/`
 
-## Structure
-- `assets/css/`: tokens, base rules, layout, reusable components and page-specific sheets.
-- `assets/js/`: dependency-free feature scripts. `bip39-list.js` is a copied text source list; `plate-preview.js` fetches the text-only SVG.
-- `assets/images/seedrectobip39.ai.svg`: the interactive SATONA pieces used for the learning demonstration.
-- `assets/media/`: reserved for documented future media; it is empty in this extraction-safe version.
+## Key files
+
+- `assets/images/seedrectobip39.ai.svg` — interactive plate (do not change identifiers)
+- `assets/pdf/bip39binary.pdf` — offline BIP39 list
+- `llms.txt` — short description for AI agents
 
 ## Editing safely
-1. Update all three corresponding HTML pages when changing copy or page structure.
-2. Keep language links pointing to the same filename in each locale.
-3. Do not change `seedrectobip39.ai.svg` identifiers: `plate-preview.js` depends on them.
-4. Keep BIP39 conversion strictly one word at a time; do not add full-phrase submission.
-5. Keep asset URLs relative (`assets/` in English and `../assets/` in translated folders) so the site works from the repository root.
-6. Add future binary media only after the GitHub extraction preview phase, using `MEDIA-REQUIRED.md` as the contract.
+
+1. Update all language versions when changing copy.
+2. Keep asset paths relative (`assets/` or `../assets/`).
+3. Never add full-phrase submission. One word at a time only.
+4. Do not modify SVG identifiers used by `plate-preview.js`.
 
 See `MEDIA-REQUIRED.md` and `CONTENT-TODO.md` before adding product claims or media.
