@@ -27,3 +27,15 @@ body.assembly-dialog-open{overflow:hidden}
 /* Editorial bridge from the BIP39 explanation into the practical guide. */
 .guide-steps__intro{display:grid;gap:clamp(1.25rem,4vw,2rem)}.guide-steps__bridge{margin:0;color:var(--c-muted);font-size:clamp(.98rem,2vw,1.1rem);font-weight:400}.guide-step h3{margin:0 0 .4rem;color:var(--c-text);font-size:clamp(1.05rem,2vw,1.25rem)}.step-copy>.word-converter{margin-top:1rem}.step-copy>.compact-actions{margin-top:.75rem}.step-guidance{display:grid;gap:.25rem;margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--c-line)}.step-guidance p{margin:0;font-size:.92rem}
 @media(max-width:699px){.guide-steps__bridge{font-size:.98rem}.principle-flow{display:grid;grid-template-columns:minmax(0,17rem);justify-content:center;gap:.25rem}.principle-flow span,.principle-flow span:last-child{grid-column:auto;justify-content:center;width:100%;min-height:2.45rem;padding:.4rem .5rem;white-space:nowrap}.principle-flow b,.principle-flow b:nth-of-type(2){display:grid;place-items:center;height:.8rem;font-size:0;line-height:1}.principle-flow b::before{content:"↓";color:var(--c-gold);font-size:.9rem}.binary-example__controls button{flex:1}}
+
+/* Genesis Edition introductory film: responsive, native playback controls. */
+.guide-film{padding:clamp(.65rem,2.4vw,1.35rem) 0 .25rem}
+.guide-film__inner{max-width:64rem;margin-inline:auto}
+.guide-film__video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:var(--radius-md);box-shadow:0 12px 32px rgba(0,0,0,.24)}
+.guide-film__meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.guide-film__meta:empty{display:none}
+.guide-film__language{font-size:.84rem;color:var(--c-muted)}
+.guide-film__sound{margin-inline-start:auto;min-height:2.6rem;padding:.45rem .85rem;border:1px solid var(--c-gold);border-radius:var(--radius-sm);color:var(--c-text);background:var(--c-graphite);font-size:.88rem;font-weight:600;cursor:pointer}
+.guide-film__sound[hidden]{display:none}
+.guide-film__sound:hover{background:var(--c-panel-2)}
+.guide-film__sound:focus-visible,.guide-film__video:focus-visible{outline:2px solid var(--c-gold);outline-offset:3px}
