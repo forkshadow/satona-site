@@ -1,0 +1,13 @@
+/* SATONA · page test · séquence 3D au défilement dans le cadre « LE CONCEPT » */
+/* Le canvas occupe exactement la place de la vidéo d'origine (même largeur, ratio 16:9, coins arrondis). */
+.product-image canvas.scroll3d-canvas{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  max-height:24rem;
+  border-radius:var(--radius-md);
+  background:#030303;
+  pointer-events:none; /* la molette et le doigt font défiler la page normalement */
+}
+.product-image[data-scroll3d-frame]{position:relative;overflow:hidden}
