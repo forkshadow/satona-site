@@ -1,13 +1,87 @@
-/* SATONA · page test · séquence 3D au défilement dans le cadre « LE CONCEPT » */
-/* Le canvas occupe exactement la place de la vidéo d'origine (même largeur, ratio 16:9, coins arrondis). */
-.product-image canvas.scroll3d-canvas{
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:16/9;
-  max-height:24rem;
-  border-radius:var(--radius-md);
-  background:#030303;
-  pointer-events:none; /* la molette et le doigt font défiler la page normalement */
+/* SATONA · page test · Hero 3D déballage plein cadre 16:9 piloté par le scroll */
+.scroll3d-hero {
+  position: relative;
+  width: 100%;
+  background: #06070a;
+  height: 4200px;
 }
-.product-image[data-scroll3d-frame]{position:relative;overflow:hidden}
+
+@media (min-width: 800px) {
+  .scroll3d-hero {
+    height: 5800px;
+  }
+}
+
+.scroll3d-sticky {
+  position: sticky;
+  top: var(--scroll3d-header, 68px);
+  height: calc(100vh - var(--scroll3d-header, 68px));
+  height: calc(100svh - var(--scroll3d-header, 68px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 48%, rgba(215, 189, 131, 0.06), rgba(6, 7, 10, 0) 70%),
+    #06070a;
+  overflow: hidden;
+  z-index: 2;
+}
+
+@media (min-width: 800px) {
+  .scroll3d-sticky {
+    padding: 0.75rem 1.25rem;
+  }
+}
+
+.scroll3d-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #06070a;
+  overflow: hidden;
+}
+
+@media (min-width: 800px) {
+  .scroll3d-stage {
+    width: min(
+      calc(100vw - 2.5rem),
+      calc((100vh - var(--scroll3d-header, 72px) - 1.5rem) * 16 / 9),
+      1380px
+    );
+    border-radius: 14px;
+    box-shadow:
+      0 28px 80px rgba(0, 0, 0, 0.65),
+      inset 0 0 0 1px rgba(215, 189, 131, 0.12);
+  }
+}
+
+canvas.scroll3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #06070a;
+  pointer-events: none;
+}
+
+.scroll3d-progress {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 0.65rem;
+  height: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 250, 241, 0.09);
+  pointer-events: none;
+}
+
+.scroll3d-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(215, 189, 131, 0.45), #f0d99c);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
