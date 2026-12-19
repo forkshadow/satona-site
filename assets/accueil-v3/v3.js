@@ -1,0 +1,314 @@
+/* ==========================================================================
+   SATONA GENESIS EDITION — Flagship v3 Interactions
+   - Lightweight 60fps golden embers canvas
+   - Dacia-style scroll-lit manifesto & hero backdrop darkening
+   - Active chapter pill spy on sticky sub-navbar
+   - Live BIP39 0000–2047 watchmaking reel + 11-bit brass punch strip
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- 1. Mobile Menu Drawer ---------- */
+  const menuBtn = document.querySelector('[data-v3-menu]');
+  const drawer = document.getElementById('v3MobileDrawer');
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        drawer.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+  }
+
+  /* ---------- 2. Subtle Golden Embers Canvas (Hero Bokeh) ---------- */
+  const emberCanvas = document.getElementById('emberCanvas');
+  if (emberCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ctx = emberCanvas.getContext('2d');
+    let W = 0;
+    let H = 0;
+    const count = window.innerWidth <= 768 ? 22 : 36;
+    const embers = [];
+
+    function resize() {
+      const rect = emberCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width || window.innerWidth;
+      H = rect.height || window.innerHeight;
+      emberCanvas.width = Math.round(W * dpr);
+      emberCanvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawn(randomY) {
+      return {
+        x: Math.random() * W,
+        y: randomY ? Math.random() * H : H + Math.random() * 40,
+        r: 0.9 + Math.random() * 2.4,
+        vy: -(0.18 + Math.random() * 0.42),
+        vx: (Math.random() - 0.5) * 0.25,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.16 + Math.random() * 0.42
+      };
+    }
+
+    resize();
+    for (let i = 0; i < count; i++) embers.push(spawn(true));
+    window.addEventListener('resize', resize, { passive: true });
+
+    let heroVisible = true;
+    const heroStage = document.querySelector('.hero-stage');
+    if ('IntersectionObserver' in window && heroStage) {
+      new IntersectionObserver((entries) => {
+        heroVisible = entries[0].isIntersecting;
+      }).observe(heroStage);
+    }
+
+    let t = 0;
+    function tick() {
+      if (heroVisible) {
+        t += 0.016;
+        ctx.clearRect(0, 0, W, H);
+        for (let i = 0; i < embers.length; i++) {
+          const e = embers[i];
+          e.y += e.vy;
+          e.x += e.vx + Math.sin(t + e.phase) * 0.18;
+          if (e.y < -20 || e.x < -20 || e.x > W + 20) {
+            embers[i] = spawn(false);
+            continue;
+          }
+          const flicker = 0.72 + 0.28 * Math.sin(t * 2.4 + e.phase);
+          const a = e.alpha * flicker;
+          const grad = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 3.4);
+          grad.addColorStop(0, 'rgba(255, 224, 165, ' + a.toFixed(3) + ')');
+          grad.addColorStop(0.45, 'rgba(222, 148, 68, ' + (a * 0.55).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(201, 100, 30, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r * 3.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- 3. Dacia-Style Scroll-Lit Manifesto & Hero Scrim ---------- */
+  const scrimScroll = document.querySelector('.hero-scrim-scroll');
+  const manifestoScreen = document.querySelector('.manifesto-screen');
+  const manifestoLines = Array.from(document.querySelectorAll('.manifesto-line'));
+
+  function updateScrollEffects() {
+    const vh = window.innerHeight || 800;
+
+    if (scrimScroll && manifestoScreen) {
+      const rect = manifestoScreen.getBoundingClientRect();
+      // Start darkening as manifesto enters from bottom, reach 0.78 when centered
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.85)));
+      scrimScroll.style.opacity = (progress * 0.78).toFixed(3);
+    }
+
+    if (manifestoLines.length) {
+      const center = vh * 0.52;
+      manifestoLines.forEach((line) => {
+        const r = line.getBoundingClientRect();
+        const mid = r.top + r.height * 0.5;
+        const dist = Math.abs(mid - center);
+        const norm = Math.max(0, 1 - dist / (vh * 0.42));
+        // Smooth ease
+        const lit = 0.22 + 0.78 * (norm * norm * (3 - 2 * norm));
+        line.style.opacity = lit.toFixed(3);
+        line.style.transform = 'translateY(' + ((1 - norm) * 8).toFixed(1) + 'px)';
+      });
+    }
+  }
+
+  window.addEventListener('scroll', updateScrollEffects, { passive: true });
+  window.addEventListener('resize', updateScrollEffects, { passive: true });
+  updateScrollEffects();
+
+  /* ---------- 4. Sticky Chapter Sub-Navbar Scroll Spy ---------- */
+  const pills = Array.from(document.querySelectorAll('.v3-chapter-pill'));
+  const sections = pills
+    .map((p) => document.querySelector(p.getAttribute('href')))
+    .filter(Boolean);
+
+  function setActivePill(id) {
+    pills.forEach((p) => {
+      const match = p.getAttribute('href') === '#' + id;
+      p.classList.toggle('is-active', match);
+      if (match && window.innerWidth <= 768) {
+        p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    });
+  }
+
+  function spyChapters() {
+    const offset = 140;
+    let current = sections[0] ? sections[0].id : '';
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= offset) {
+        current = sections[i].id;
+      }
+    }
+    if (current) setActivePill(current);
+  }
+
+  window.addEventListener('scroll', spyChapters, { passive: true });
+  spyChapters();
+
+  /* ---------- 5. Live BIP39 0000–2047 Watchmaking Reel ---------- */
+  const WORDS = window.SATONA_BIP39_WORDS || [];
+  const reelRowsEl = document.getElementById('reelRows');
+  const punchCellsEl = document.getElementById('punchCells');
+  const activeWordEl = document.getElementById('punchActiveWord');
+  const activeCountEl = document.getElementById('punchActiveCount');
+  const toggleBtn = document.getElementById('reelToggle');
+  const searchInput = document.getElementById('reelSearch');
+  const instrumentEl = document.getElementById('reelInstrument');
+  const sampleBtns = Array.from(document.querySelectorAll('.sample-btn'));
+
+  if (WORDS.length === 2048 && reelRowsEl && punchCellsEl) {
+    const WEIGHTS = [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1];
+    let currentIdx = 1485; // Start on an evocative mid-list word (rifle) or river (1491)
+    const riverIdx = WORDS.indexOf('river');
+    if (riverIdx >= 0) currentIdx = riverIdx;
+
+    let playing = true;
+    let timer = null;
+
+    // Build 7 static row elements + 11 static punch cells for zero-jank updates
+    const rowNodes = [];
+    for (let offset = -3; offset <= 3; offset++) {
+      const row = document.createElement('div');
+      row.className = 'reel-row' + (offset === 0 ? ' is-center' : '');
+      row.innerHTML = '<span class="r-idx"></span><span class="r-word"></span><span class="r-bits"></span>';
+      reelRowsEl.appendChild(row);
+      rowNodes.push({ offset, el: row, idxEl: row.children[0], wordEl: row.children[1], bitsEl: row.children[2] });
+    }
+
+    const cellNodes = [];
+    for (let b = 0; b < 11; b++) {
+      const cell = document.createElement('div');
+      cell.className = 'p-cell';
+      cell.innerHTML =
+        '<div class="p-brass" aria-hidden="true"></div>' +
+        '<span class="p-bit">0</span>' +
+        '<span class="p-weight">' + WEIGHTS[b] + '</span>';
+      punchCellsEl.appendChild(cell);
+      cellNodes.push({ el: cell, bitEl: cell.children[1] });
+    }
+
+    function pad4(n) {
+      return String(n).padStart(4, '0');
+    }
+
+    function to11Bits(n) {
+      return n.toString(2).padStart(11, '0');
+    }
+
+    function renderIndex(idx) {
+      currentIdx = ((idx % 2048) + 2048) % 2048;
+
+      for (let i = 0; i < rowNodes.length; i++) {
+        const rn = rowNodes[i];
+        const wi = ((currentIdx + rn.offset) % 2048 + 2048) % 2048;
+        rn.idxEl.textContent = pad4(wi);
+        rn.wordEl.textContent = WORDS[wi];
+        rn.bitsEl.textContent = to11Bits(wi);
+      }
+
+      const word = WORDS[currentIdx];
+      const bits = to11Bits(currentIdx);
+      let ones = 0;
+
+      for (let b = 0; b < 11; b++) {
+        const isOne = bits[b] === '1';
+        if (isOne) ones++;
+        cellNodes[b].el.classList.toggle('is-one', isOne);
+        cellNodes[b].bitEl.textContent = bits[b];
+      }
+
+      if (activeWordEl) {
+        activeWordEl.innerHTML = '<span>#' + pad4(currentIdx) + '</span>' + word.toUpperCase();
+      }
+      if (activeCountEl) {
+        activeCountEl.textContent = ones + ' case' + (ones > 1 ? 's' : '') + ' à frapper';
+      }
+
+      sampleBtns.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.word === word);
+      });
+    }
+
+    function startReel() {
+      if (timer) clearInterval(timer);
+      playing = true;
+      if (instrumentEl) instrumentEl.classList.remove('is-paused');
+      if (toggleBtn) toggleBtn.textContent = '❚❚ Pause';
+      timer = setInterval(() => {
+        renderIndex(currentIdx + 1);
+      }, 620);
+    }
+
+    function pauseReel() {
+      if (timer) clearInterval(timer);
+      timer = null;
+      playing = false;
+      if (instrumentEl) instrumentEl.classList.add('is-paused');
+      if (toggleBtn) toggleBtn.textContent = '▶ Lecture';
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        if (playing) pauseReel();
+        else startReel();
+      });
+    }
+
+    sampleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const w = (btn.dataset.word || '').toLowerCase();
+        const found = WORDS.indexOf(w);
+        if (found >= 0) {
+          pauseReel();
+          renderIndex(found);
+          if (searchInput) searchInput.value = w;
+        }
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) return;
+        // Exact match or prefix match or numeric index 0..2047
+        if (/^\d{1,4}$/.test(q)) {
+          const n = parseInt(q, 10);
+          if (n >= 0 && n < 2048) {
+            pauseReel();
+            renderIndex(n);
+            return;
+          }
+        }
+        let idx = WORDS.indexOf(q);
+        if (idx < 0) {
+          idx = WORDS.findIndex((w) => w.startsWith(q));
+        }
+        if (idx >= 0) {
+          pauseReel();
+          renderIndex(idx);
+        }
+      });
+    }
+
+    renderIndex(currentIdx);
+    startReel();
+  }
+})();
