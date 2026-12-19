@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SATONA Genesis Edition — Seed Never Dies (Aperçu v2)</title>
+  <meta name="description" content="Sauvegarde physique en laiton massif pour votre phrase de récupération BIP39. Sans électronique, sans cloud, gravure binaire définitive.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23050608'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23c9a96e' stroke-width='2.5'/></svg>">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/accueil-v2/accueil-v2.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../assets/scroll3d/vendor/three/three.module.min.js",
+        "three/addons/": "../assets/scroll3d/vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body class="satona-v2-body">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- Shared single WebGL context for all 3D stages -->
+  <canvas id="satona-webgl-layer" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="v2-container nav-shell">
+      <a class="brand" href="index.html" aria-label="SATONA accueil">
+        <img class="brand-logo" src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="bip39.html">BIP39</a>
+        <a href="howitworks.html">Fonctionnement</a>
+        <a href="security.html">Sécurité</a>
+        <a href="product.html">Produit</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-academy" href="/fr/academy/">SATONA ACADEMY</a>
+      </nav>
+      <nav class="language-links" aria-label="Langue">
+        <a data-language="en" href="/" lang="en">EN</a>
+        <a data-language="fr" aria-current="true" href="/fr/" lang="fr">FR</a>
+        <a data-language="de" href="/de/" lang="de">DE</a>
+        <a data-language="it" href="/it/" lang="it">IT</a>
+        <a data-language="es" href="/es/" lang="es">ES</a>
+      </nav>
+      <a class="mobile-shop-link" href="product.html" aria-label="Boutique" title="Boutique">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6.75 8.25h10.5l.75 11H6l.75-11Z"/>
+          <path d="M9 9V6.75a3 3 0 0 1 6 0V9"/>
+        </svg>
+      </a>
+      <button class="menu-button" type="button" data-menu-button aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =========================================================
+         SECTION 1 — HERO CINÉMATIQUE + DÉBALLAGE 3D AU SCROLL
+         ========================================================= -->
+    <section class="v2-hero-intro" aria-label="Présentation SATONA Genesis Edition">
+      <div class="v2-wrap">
+        <p class="v2-eyebrow">SATONA Genesis Edition · BIP39 Hors Ligne</p>
+        <div class="v2-hero-grid">
+          <h1 class="v2-hero-title">Vos mots disparaissent.<br><em>Pas votre sauvegarde.</em></h1>
+          <div class="v2-hero-aside">
+            <p class="v2-hero-sub">Une plaque en laiton massif et un poinçon automatique de précision pour graver définitivement votre phrase de récupération BIP39 en code binaire universel — sans jamais exposer vos mots en clair.</p>
+            <div class="v2-btn-row">
+              <a class="v2-btn v2-btn--primary" href="product.html">Commander · 49,90 €</a>
+              <a class="v2-btn v2-btn--ghost" href="#chapitre-piece">Découvrir le kit</a>
+            </div>
+            <div class="v2-hero-meta">
+              <span><strong>40 × 3 mm</strong> Laiton massif</span>
+              <span><strong>≈ 930 °C</strong> Point de fusion</span>
+              <span><strong>24 mots</strong> Recto / Verso</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v2-unboxing-runway" data-v2-runway="unboxing" aria-label="Animation 3D interactive du déballage SATONA Genesis Edition">
+      <div class="v2-unboxing-sticky" data-v2-sticky="unboxing">
+        <div class="v2-stage-frame v2-stage-frame--hero" data-v2-stage="unboxing">
+          <div class="v2-stage-hud">
+            <div class="v2-stage-top">
+              <span class="v2-stage-tag">SATONA · GENESIS EDITION · PLAN-SÉQUENCE 3D</span>
+              <span class="v2-stage-pct" data-hero-pct>00 %</span>
+            </div>
+            <div class="v2-stage-bottom">
+              <div class="v2-chapter-pill">
+                <span class="v2-chapter-num" data-hero-chap-num>01 / 09</span>
+                <div class="v2-chapter-copy">
+                  <span class="v2-chapter-title" data-hero-chap-title>Ouverture du coffret Genesis</span>
+                  <span class="v2-chapter-desc" data-hero-chap-desc>Rabat magnétique puis couvercle sur charnière arrière.</span>
+                </div>
+              </div>
+              <span class="v2-scroll-cue" data-hero-cue>Faites défiler ↓</span>
+            </div>
+          </div>
+          <div class="v2-progress-track"><div class="v2-progress-bar" data-hero-bar></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2 — BANDEAU REPÈRES (CARACTÉRISTIQUES CLÉS)
+         ========================================================= -->
+    <section class="v2-metrics-strip" aria-label="Repères techniques clés">
+      <div class="v2-wrap">
+        <div class="v2-metrics-grid">
+          <div class="v2-metric-item">
+            <p class="v2-metric-label">Température</p>
+            <p class="v2-metric-val">≈ 930 °C</p>
+            <p class="v2-metric-note">Point de fusion du laiton massif, au-delà d’un incendie domestique.</p>
+          </div>
+          <div class="v2-metric-item">
+            <p class="v2-metric-label">Standard universel</p>
+            <p class="v2-metric-val">24 mots</p>
+            <p class="v2-metric-note">Encodage BIP39 sur 11 bits : mots 1–12 au recto, 13–24 au verso.</p>
+          </div>
+          <div class="v2-metric-item">
+            <p class="v2-metric-label">Format &amp; masse</p>
+            <p class="v2-metric-val">40 × 3 mm</p>
+            <p class="v2-metric-note">31 g de laiton massif inoxydable, résistance mécanique ≈ 100 MPa.</p>
+          </div>
+          <div class="v2-metric-item">
+            <p class="v2-metric-label">Souveraineté</p>
+            <p class="v2-metric-val">100 % hors ligne</p>
+            <p class="v2-metric-note">Zéro électronique, zéro batterie, zéro serveur, aucun mot lisible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 — CHAPITRE 01 : LA PIÈCE EN LAITON MASSIF
+         ========================================================= -->
+    <section class="v2-chapter-section" id="chapitre-piece" data-v2-runway="coin">
+      <div class="v2-wrap">
+        <div class="v2-chapter-header">
+          <p class="v2-eyebrow">Chapitre 01 · La Pièce</p>
+          <h2 class="v2-h2">Usinée dans le laiton massif.<br>Pensée pour traverser les décennies.</h2>
+          <p class="v2-lead">Faites défiler pour examiner les deux faces de la plaque SATONA, sa tranche de 3 mm et sa grille binaire de précision.</p>
+        </div>
+
+        <div class="v2-split">
+          <div class="v2-sticky-col">
+            <div class="v2-stage-frame v2-stage-frame--split" data-v2-stage="coin">
+              <div class="v2-stage-hud">
+                <div class="v2-stage-top">
+                  <span class="v2-stage-tag" data-coin-label>RECTO · MOTS 1–12 · 40 × 3 MM</span>
+                </div>
+                <div class="v2-stage-bottom">
+                  <span class="v2-stage-tag">PIÈCE SATONA · LAITON MASSIF 31 G</span>
+                </div>
+              </div>
+              <div class="v2-progress-track"><div class="v2-progress-bar" data-coin-bar></div></div>
+            </div>
+          </div>
+
+          <div class="v2-cards-col">
+            <article class="v2-story-card is-active" data-coin-card>
+              <div class="v2-card-kicker">
+                <span class="v2-card-num">01 / 04</span>
+                <span class="v2-card-spec">CONFIDENTIALITÉ</span>
+              </div>
+              <h3>Gravure mécanique définitive, aucun mot en clair</h3>
+              <p>Chaque mot BIP39 est converti en son index binaire universel sur 11 bits avant d’être frappé dans le métal. Même si quelqu’un découvre votre plaque, votre phrase de récupération n’y apparaît jamais lisiblement.</p>
+              <div class="v2-card-pills">
+                <span class="v2-pill">Index 0 à 2 047</span>
+                <span class="v2-pill">11 bits par mot</span>
+              </div>
+            </article>
+
+            <article class="v2-story-card" data-coin-card>
+              <div class="v2-card-kicker">
+                <span class="v2-card-num">02 / 04</span>
+                <span class="v2-card-spec">RECTO &amp; VERSO</span>
+              </div>
+              <h3>24 mots BIP39 sur deux faces équilibrées</h3>
+              <p>Les mots 1 à 12 sont gravés au recto, les mots 13 à 24 au verso. Compatible avec les phrases de récupération BIP39 anglaises de 12 ou 24 mots utilisées par les principaux wallets matériels et logiciels.</p>
+              <div class="v2-card-pills">
+                <span class="v2-pill">1–12 Recto</span>
+                <span class="v2-pill">13–24 Verso</span>
+                <span class="v2-pill">Standard BIP39</span>
+              </div>
+            </article>
+
+            <article class="v2-story-card" data-coin-card>
+              <div class="v2-card-kicker">
+                <span class="v2-card-num">03 / 04</span>
+                <span class="v2-card-spec">RÉSISTANCE EXTRÊME</span>
+              </div>
+              <h3>Conçue pour faire face au feu, à l’eau et au temps</h3>
+              <p>Le laiton massif ne rouille pas, résiste à la corrosion à l’air libre comme en immersion prolongée, affiche un point de fusion autour de 930 °C et une résistance mécanique d’environ 100 MPa face aux impacts et à l’écrasement.</p>
+              <div class="v2-card-pills">
+                <span class="v2-pill">Fusion ≈ 930 °C</span>
+                <span class="v2-pill">≈ 100 MPa</span>
+                <span class="v2-pill">Anticorrosion</span>
+              </div>
+            </article>
+
+            <article class="v2-story-card" data-coin-card>
+              <div class="v2-card-kicker">
+                <span class="v2-card-num">04 / 04</span>
+                <span class="v2-card-spec">OBJET D’HORLOGERIE</span>
+              </div>
+              <h3>Format 40 × 3 mm : discret, dense et facile à dissimuler</h3>
+              <p>Avec 40 mm de diamètre, 3 mm d’épaisseur et 31 g en main, la pièce SATONA offre la densité d’une pièce d’horlogerie tout en restant suffisamment compacte pour être cachée en toute discrétion.</p>
+              <div class="v2-card-pills">
+                <span class="v2-pill">Ø 40 mm</span>
+                <span class="v2-pill">Épaisseur 3 mm</span>
+                <span class="v2-pill">31 g</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 — CHAPITRE 02 : LE CONCEPT BIP39 RENDU LIMPIDE
+         ========================================================= -->
+    <section class="v2-bip39-section" id="chapitre-bip39">
+      <div class="v2-wrap">
+        <div class="v2-chapter-header">
+          <p class="v2-eyebrow">Chapitre 02 · Le Principe BIP39</p>
+          <h2 class="v2-h2">Un standard mathématique immuable.<br>Rendu limpide en trois gestes.</h2>
+          <p class="v2-lead">Le standard BIP39 associe chaque mot à un numéro fixe entre 0 et 2 047, exprimé en 11 bits binaires. Sans aucune application propriétaire : la lecture reste universelle dans 50 ans.</p>
+        </div>
+
+        <div class="v2-steps-grid">
+          <article class="v2-step-card">
+            <p class="v2-step-num">ÉTAPE 01</p>
+            <h3>Convertir hors ligne</h3>
+            <p>Repérez la position de chaque mot (de 0 à 2 047) sur la liste BIP39 téléchargeable et son code binaire sur 11 bits, sans connexion Internet.</p>
+          </article>
+          <article class="v2-step-card">
+            <p class="v2-step-num">ÉTAPE 02</p>
+            <h3>Poinçonner les « 1 »</h3>
+            <p>Sur la ligne correspondant au numéro du mot, frappez uniquement les cases correspondant aux « 1 ». Les « 0 » restent vierges.</p>
+          </article>
+          <article class="v2-step-card">
+            <p class="v2-step-num">ÉTAPE 03</p>
+            <h3>Contrôler et dissimuler</h3>
+            <p>Vérifiez chaque ligne avant de ranger votre plaque dans un lieu sûr, connu de vous seul. Vos mots ne figurent plus sur aucun papier fragile.</p>
+          </article>
+        </div>
+
+        <div class="v2-bip39-demo" data-bip39-demo>
+          <div class="v2-bip39-demo-top">
+            <div>
+              <h3 class="v2-bip39-demo-title">Exemple interactif d’encodage 11 bits</h3>
+              <p class="v2-bip39-demo-sub">Sélectionnez un mot de démonstration pour visualiser les cases à poinçonner sur la plaque.</p>
+            </div>
+            <div class="v2-word-tabs" role="tablist" aria-label="Exemples de mots BIP39">
+              <button class="v2-word-btn" type="button" data-bip39-word="ABANDON">ABANDON</button>
+              <button class="v2-word-btn is-active" type="button" data-bip39-word="RIVER">RIVER</button>
+              <button class="v2-word-btn" type="button" data-bip39-word="METAL">METAL</button>
+              <button class="v2-word-btn" type="button" data-bip39-word="ZOO">ZOO</button>
+            </div>
+          </div>
+
+          <div class="v2-bit-grid" data-bit-grid aria-live="polite"></div>
+
+          <div class="v2-bip39-readout">
+            <div>
+              <div class="v2-bip39-eq" data-bip39-eq></div>
+              <p class="v2-bip39-demo-sub" data-bip39-note style="margin-top:0.25rem"></p>
+            </div>
+            <div class="v2-btn-row">
+              <a class="v2-btn v2-btn--ghost" href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Liste BIP39 PDF (hors ligne)</a>
+              <a class="v2-btn v2-btn--primary" href="/fr/academy/">Explorer SATONA Academy →</a>
+            </div>
+          </div>
+
+          <div class="v2-offline-note">
+            <strong>Règle d’or hors ligne :</strong> ne saisissez jamais votre phrase de récupération complète sur satona.fr ni sur aucun autre site. Utilisez la liste BIP39 téléchargeable pour effectuer votre sauvegarde entièrement hors ligne.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5 — CHAPITRE 03 : LE POINÇON AUTOMATIQUE
+         ========================================================= -->
+    <section class="v2-chapter-section v2-chapter-section--alt" id="chapitre-poincon" data-v2-runway="punch">
+      <div class="v2-wrap">
+        <div class="v2-chapter-header">
+          <p class="v2-eyebrow">Chapitre 03 · Le Poinçon Automatique</p>
+          <h2 class="v2-h2">Précision mécanique calibrée.<br>Sans marteau, sans batterie.</h2>
+          <p class="v2-lead">Faites défiler pour démonter le poinçon de 105 mm, observer son filetage, son ressort et son poussoir interne, puis réassembler la pointe.</p>
+        </div>
+
+        <div class="v2-split v2-split--reversed">
+          <div class="v2-cards-col">
+            <article class="v2-story-card is-active" data-punch-card>
+              <div class="v2-card-kicker">
+                <span class="v2-card-num">01 / 03</span>
+                <span class="v2-card-spec">PERCUSSION CALIBRÉE</span>
+              </div>
+              <h3>Déclenchement interne sans marteau</h3>
+              <p>Positionnez la pointe au centre de la case et appuyez verticalement : le corps du poinçon descend de 13 mm jusqu’au déclic mécanique net. Répétez jusqu’à 8 frappes par case pour obtenir une empreinte profonde et durable.</p>
+              <div class="v2-card-pills">
+                <span class="v2-pill">Course 13 mm</span>
+                <span class="v2-pill">Jusqu’à 8 frappes / case</span>
+              </div>
+            </article>
+
+            <article class="v2-story-card" data-punch-card>
+              <div class="v2-card-kicker">
+                <span class="v2-card-num">02 / 03</span>
+                <span class="v2-card-spec">MÉCANIQUE DÉMONTABLE</span>
+              </div>
+              <h3>Embout conique vissé, ressort et poussoir internes</h3>
+              <p>L’embout conique se dévisse sur 5 tours (+7 mm) pour dégager le filetage, le ressort et le poussoir. Une architecture 100 % mécanique en acier de 105 mm, fiable et sans aucune électronique.</p>
+              <div class="v2-card-pills">
+                <span class="v2-pill">Acier 105 mm</span>
+                <span class="v2-pill">5 tours de filetage</span>
+                <span class="v2-pill">Ressort &amp; poussoir</span>
+              </div>
+            </article>
+
+            <article class="v2-story-card" data-punch-card>
+              <div class="v2-card-kicker">
+                <span class="v2-card-num">03 / 03</span>
+                <span class="v2-card-spec">PRÉCISION DE GUIDAGE</span>
+              </div>
+              <h3>Deux pointes interchangeables incluses</h3>
+              <p>Le coffret comprend deux pointes de rechange. Une fois la pointe insérée dans l’axe et le cône revissé, exactement 20 mm de pointe dépassent pour assurer un alignement rigoureux sur chaque case de la plaque.</p>
+              <div class="v2-card-pills">
+                <span class="v2-pill">2 pointes incluses</span>
+                <span class="v2-pill">20 mm apparents</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="v2-sticky-col">
+            <div class="v2-stage-frame v2-stage-frame--split" data-v2-stage="punch">
+              <div class="v2-stage-hud">
+                <div class="v2-stage-top">
+                  <span class="v2-stage-tag" data-punch-label>POINÇON AUTOMATIQUE · 105 MM ACIER</span>
+                </div>
+                <div class="v2-stage-bottom">
+                  <span class="v2-stage-tag">MÉCANISME INTERNE · RESSORT &amp; POUSSOIR</span>
+                </div>
+              </div>
+              <div class="v2-progress-track"><div class="v2-progress-bar" data-punch-bar></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6 — CHAPITRE 04 : KIT GENESIS, FICHE TECHNIQUE & CONFIANCE
+         ========================================================= -->
+    <section class="v2-specs-section" id="chapitre-kit">
+      <div class="v2-wrap">
+        <div class="v2-chapter-header">
+          <p class="v2-eyebrow">Chapitre 04 · Le Kit Genesis Edition</p>
+          <h2 class="v2-h2">Tout le nécessaire dans un coffret magnétique.<br>Prêt à l’emploi, hors ligne.</h2>
+          <p class="v2-lead">Chaque élément du kit SATONA a été pensé pour offrir une gravure précise, durable et indépendante de tout service tiers.</p>
+        </div>
+
+        <div class="v2-kit-grid">
+          <div class="v2-panel">
+            <h3>Contenu du coffret</h3>
+            <ul class="v2-kit-list">
+              <li>1 plaque SATONA en laiton massif (Ø 40 mm × 3 mm, 31 g)</li>
+              <li>1 poinçon à percussion automatique en acier (105 mm)</li>
+              <li>2 pointes de rechange interchangeables</li>
+              <li>1 boîte premium à fermeture magnétique (13 × 8 × 2,8 cm)</li>
+              <li>1 notice d’utilisation détaillée</li>
+              <li>1 QR Code donnant accès au site satona.fr</li>
+            </ul>
+          </div>
+
+          <div class="v2-panel">
+            <h3>Fiche technique</h3>
+            <dl class="v2-spec-table">
+              <div class="v2-spec-row"><dt>Fabricant</dt><dd>SATONA</dd></div>
+              <div class="v2-spec-row"><dt>Matériau plaque</dt><dd>Laiton massif (inoxydable)</dd></div>
+              <div class="v2-spec-row"><dt>Dimensions plaque</dt><dd>Ø 40 mm × 3 mm</dd></div>
+              <div class="v2-spec-row"><dt>Poids plaque</dt><dd>31 g</dd></div>
+              <div class="v2-spec-row"><dt>Point de fusion</dt><dd>≈ 930 °C</dd></div>
+              <div class="v2-spec-row"><dt>Résistance mécanique</dt><dd>≈ 100 MPa</dd></div>
+              <div class="v2-spec-row"><dt>Capacité</dt><dd>Jusqu’à 24 mots BIP39 (11 bits)</dd></div>
+              <div class="v2-spec-row"><dt>Dimensions coffret</dt><dd>13 × 8 × 2,8 cm</dd></div>
+              <div class="v2-spec-row"><dt>Poids total du kit</dt><dd>175 g</dd></div>
+              <div class="v2-spec-row"><dt>Prix du kit complet</dt><dd>49,90 €</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="v2-trust-grid">
+          <article class="v2-trust-card">
+            <p class="v2-metric-label">Piliers de confiance · 01</p>
+            <h3>Zéro électronique</h3>
+            <p>Aucun composant, aucune puce, aucune batterie. Votre sauvegarde physique reste lisible et intacte sans dépendre d’aucun firmware.</p>
+          </article>
+          <article class="v2-trust-card">
+            <p class="v2-metric-label">Piliers de confiance · 02</p>
+            <h3>Zéro cloud, zéro trace</h3>
+            <p>Toute la préparation peut s’effectuer entièrement hors ligne grâce à la liste BIP39 téléchargeable. Votre secret ne quitte jamais vos mains.</p>
+          </article>
+          <article class="v2-trust-card">
+            <p class="v2-metric-label">Piliers de confiance · 03</p>
+            <h3>Standard ouvert BIP39</h3>
+            <p>Complémentaire d’un hardware wallet (Ledger, Trezor, etc.) : SATONA ne stocke aucun actif numérique, uniquement votre sauvegarde de récupération.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="v2-faq-section" id="faq">
+      <div class="v2-wrap">
+        <p class="v2-eyebrow">Questions fréquentes</p>
+        <h2 class="v2-h2">Des réponses claires.</h2>
+        <div class="v2-faq-list">
+          <details class="v2-faq-item">
+            <summary>SATONA est-il un portefeuille électronique ?</summary>
+            <p>Non. SATONA est un support physique conçu pour sauvegarder les informations d’une phrase de récupération BIP39 sous forme binaire.</p>
+          </details>
+          <details class="v2-faq-item">
+            <summary>Quelle différence avec un hardware wallet (Ledger, Trezor) ?</summary>
+            <p>Un hardware wallet conserve et utilise les clés privées nécessaires aux opérations. SATONA sauvegarde physiquement votre phrase de récupération BIP39 afin de pouvoir la reconstituer si nécessaire. Les deux sont complémentaires.</p>
+          </details>
+          <details class="v2-faq-item">
+            <summary>Dois-je graver les mots en clair sur la plaque ?</summary>
+            <p>Non. Vous marquez l’index binaire sur 11 bits de chaque mot BIP39, jamais le mot lui-même.</p>
+          </details>
+          <details class="v2-faq-item">
+            <summary>Combien de mots puis-je sauvegarder ?</summary>
+            <p>SATONA permet d’encoder jusqu’à 24 mots BIP39 : les mots 1 à 12 au recto et les mots 13 à 24 au verso.</p>
+          </details>
+          <details class="v2-faq-item">
+            <summary>Puis-je utiliser SATONA sans connexion Internet ?</summary>
+            <p>Oui. Une fois la liste BIP39 téléchargeable enregistrée, toute la conversion et le marquage se font entièrement hors ligne ; c’est la méthode recommandée.</p>
+          </details>
+          <details class="v2-faq-item">
+            <summary>Mes cryptomonnaies sont-elles stockées sur la plaque ?</summary>
+            <p>Non. SATONA ne stocke aucun actif numérique. La plaque contient uniquement la représentation binaire des informations de récupération que vous choisissez d’y marquer.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="v2-closing-cta">
+      <div class="v2-wrap">
+        <div class="v2-closing-box">
+          <p class="v2-eyebrow">SATONA · Seed Never Dies</p>
+          <h2 class="v2-h2">Protégez votre phrase.<br>Gardez-la hors ligne.</h2>
+          <p class="v2-lead" style="text-align:center">Plaque en laiton massif 40 × 3 mm, poinçon automatique 105 mm, deux pointes de rechange et coffret magnétique Genesis Edition.</p>
+          <div class="v2-closing-price">
+            <span>Kit SATONA complet</span>
+            <strong>49,90 €</strong>
+          </div>
+          <div class="v2-btn-row" style="justify-content:center">
+            <a class="v2-btn v2-btn--primary" href="product.html">Acheter SATONA</a>
+            <a class="v2-btn v2-btn--ghost" href="/fr/academy/">Explorer SATONA Academy →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="v2-container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SATONA accueil">
+          <img class="brand-logo" src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+        </a>
+        <p>Sauvegarde physique hors ligne pour phrases de récupération BIP39.</p>
+      </div>
+      <nav aria-label="Navigation pied de page">
+        <h2>SATONA</h2>
+        <a href="/fr/howitworks.html">Fonctionnement</a>
+        <a href="/fr/security.html">Sécurité</a>
+        <a href="/fr/product.html">Produit</a>
+        <a href="/fr/faq.html">FAQ</a>
+        <a class="footer-buy" href="/fr/product.html">Acheter SATONA</a>
+      </nav>
+      <nav aria-label="Navigation Academy">
+        <h2>ACADEMY</h2>
+        <a href="/fr/academy/">SATONA Academy</a>
+        <a href="/fr/academy/#paths">Articles et ressources</a>
+      </nav>
+      <div class="footer-support">
+        <h2>BESOIN D’AIDE ?</h2>
+        <p>Une question sur SATONA, son utilisation ou votre commande ?</p>
+        <address><a href="mailto:contact@satona.fr">contact@satona.fr</a></address>
+        <p>Nous vous répondrons dès que possible.</p>
+      </div>
+      <nav aria-label="Navigation légale">
+        <h2>INFORMATIONS LÉGALES</h2>
+        <a href="/fr/legal.html">Mentions légales</a>
+        <a href="/fr/terms.html">Conditions générales de vente</a>
+        <a href="/fr/privacy.html">Politique de confidentialité</a>
+      </nav>
+    </div>
+    <div class="v2-container footer-bottom">
+      <p>© 2026 SATONA. Tous droits réservés. <span>Seed Never Dies.</span></p>
+      <nav class="footer-languages" aria-label="Langues">
+        <a href="/" lang="en">EN</a>
+        <a href="/fr/" lang="fr">FR</a>
+        <a href="/de/" lang="de">DE</a>
+        <a href="/it/" lang="it">IT</a>
+        <a href="/es/" lang="es">ES</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/accueil-v2/accueil-v2.js"></script>
+  <script defer src="../assets/js/navigation.js"></script>
+  <script defer src="../assets/js/language.js"></script>
+</body>
+</html>
