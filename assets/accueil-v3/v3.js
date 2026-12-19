@@ -325,3 +325,26 @@
   m.querySelectorAll('[data-v3-vclose]').forEach(function(b){ b.addEventListener('click',close); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
+
+/* ===== Hero 360 video (base64 chunks) ===== */
+(function(){
+  var v=document.getElementById('v3HeroVideo'); if(!v) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var k=window.matchMedia('(max-width: 768px)').matches?'mobile':'desktop';
+  var base='../assets/accueil-v3/video/';
+  v.muted=true; v.playsInline=true; v.loop=true;
+  var inView=true;
+  fetch(base+'hero_manifest.json').then(function(r){return r.json();}).then(function(m){
+    return Promise.all(m[k].map(function(f){return fetch(base+f).then(function(r){if(!r.ok) throw new Error(f); return r.text();});}));
+  }).then(function(parts){
+    var s=atob(parts.join('').replace(/\s+/g,'')); var u=new Uint8Array(s.length);
+    for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i);
+    v.addEventListener('canplay',function(){ if(inView){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } v.classList.add('is-ready'); },{once:true});
+    v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'})); v.load();
+  }).catch(function(){});
+  var hero=document.getElementById('top');
+  if(hero && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting;
+      if(!v.src) return; if(inView){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); }); }).observe(hero);
+  }
+})();
