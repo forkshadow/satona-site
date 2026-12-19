@@ -1767,3 +1767,8 @@ html.v3-noscroll,html.v3-noscroll body{overflow:hidden}
   .hero-media img,.v3-hero-video{object-position:center center!important}
   .hero-media img{animation:none!important;transform:none!important}
 }
+@media (max-width: 768px){
+  .closing-media{overflow:hidden}
+  .closing-media picture{display:block;position:absolute;left:0;right:0;top:-22%;height:122%}
+  .closing-media img{object-position:center center!important}
+}
