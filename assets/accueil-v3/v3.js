@@ -312,3 +312,16 @@
     startReel();
   }
 })();
+
+/* ===== Video modal ===== */
+(function(){
+  var m=document.getElementById('v3VideoModal'); if(!m) return;
+  var v=m.querySelector('video'); var last=null;
+  function open(e){ if(e) e.preventDefault(); last=document.activeElement; m.hidden=false; document.documentElement.classList.add('v3-noscroll');
+    var d=document.getElementById('v3MobileDrawer'); if(d) d.classList.remove('is-open');
+    m.querySelector('.v3-vmodal-close').focus(); try{v.currentTime=0;}catch(_){} var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  function close(){ if(m.hidden) return; v.pause(); try{v.currentTime=0;}catch(_){} m.hidden=true; document.documentElement.classList.remove('v3-noscroll'); if(last&&last.focus) last.focus(); }
+  document.querySelectorAll('[data-v3-video]').forEach(function(b){ b.addEventListener('click',open); });
+  m.querySelectorAll('[data-v3-vclose]').forEach(function(b){ b.addEventListener('click',close); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();

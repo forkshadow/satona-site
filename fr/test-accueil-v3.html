@@ -51,7 +51,7 @@
     <a href="product.html">Produit</a>
     <a href="faq.html">FAQ</a>
     <a href="/fr/academy/" class="text-gold">SATONA ACADEMY</a>
-    <a href="test-accueil-scroll.html">Déballage 3D interactif</a>
+    <a href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Voir la vidéo</a>
   </div>
 
   <!-- ==================== STICKY DACIA-STYLE SUB-NAVBAR ==================== -->
@@ -66,7 +66,7 @@
         <a class="v3-chapter-pill" href="#coffret">Le coffret</a>
       </div>
       <div class="v3-subnav-ctas">
-        <a class="v3-subnav-3d" href="test-accueil-scroll.html">Déballage 3D</a>
+        <a class="v3-subnav-3d" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Voir la vidéo</a>
         <a class="btn-gold btn-sm" href="product.html">Commander · 49,90 €</a>
       </div>
     </div>
@@ -94,7 +94,7 @@
             <p class="hero-subtitle">Encodez vos 24 mots BIP39 en binaire sur une pièce en laiton massif. Hors ligne, mécanique, conçue pour traverser les décennies.</p>
             <div class="hero-actions">
               <a class="btn-gold" href="product.html">Commander · 49,90 €</a>
-              <a class="btn-glass" href="test-accueil-scroll.html">Voir le déballage 3D</a>
+              <a class="btn-glass" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Voir la vidéo</a>
             </div>
           </div>
 
@@ -355,11 +355,11 @@
             </li>
           </ul>
 
-          <a class="cta-3d-card" href="test-accueil-scroll.html">
-            <span class="cta-3d-badge">3D</span>
+          <a class="cta-3d-card" href="#video" data-v3-video>
+            <span class="cta-3d-badge">▶</span>
             <span class="cta-3d-text">
-              <strong>Voir le déballage &amp; la percussion en 3D →</strong>
-              <small>Séquence interactive complète pilotée à la molette</small>
+              <strong>Voir la vidéo : déballage &amp; percussion →</strong>
+              <small>Le film SATONA Genesis Edition, en conditions réelles</small>
             </span>
           </a>
         </div>
@@ -477,7 +477,7 @@
           <p class="section-lead">Protégez durablement votre phrase de récupération avec un support mécanique en laiton massif, pensé pour durer.</p>
           <div class="hero-actions">
             <a class="btn-gold" href="product.html">Commander · 49,90 €</a>
-            <a class="btn-glass" href="test-accueil-scroll.html">Voir le déballage 3D</a>
+            <a class="btn-glass" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Voir la vidéo</a>
           </div>
         </div>
       </div>
@@ -537,7 +537,17 @@
     </div>
   </footer>
 
+  <div class="v3-vmodal" id="v3VideoModal" role="dialog" aria-modal="true" aria-label="Vidéo SATONA Genesis Edition" hidden>
+    <div class="v3-vmodal-backdrop" data-v3-vclose></div>
+    <div class="v3-vmodal-frame">
+      <button class="v3-vmodal-close" type="button" data-v3-vclose aria-label="Fermer la vidéo">×</button>
+      <video class="v3-vmodal-video" controls playsinline preload="none" poster="../assets/media/satonagenesisFR-poster.jpg">
+        <source src="../assets/media/satonagenesisFR.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
   <script src="../assets/accueil-v3/bip39-words.js"></script>
   <script src="../assets/accueil-v3/v3.js"></script>
+
 </body>
 </html>
