@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mode d'emploi SATONA Genesis Edition — Guide pas à pas &amp; Simulateur</title>
+  <meta name="description" content="Guide interactif SATONA Genesis Edition : vérifiez votre coffret, convertissez vos mots BIP39 en binaire sur la vraie pièce recto/verso, assemblez le poinçon et gravez hors ligne.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/howitworks.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED WITH V3) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Accueil">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navigation principale">
+        <a href="test-accueil-v3.html">Accueil</a>
+        <a href="test-howitworks-v3.html" class="is-current" aria-current="page">Mode d'emploi</a>
+        <a href="bip39.html">BIP39</a>
+        <a href="security.html">Sécurité</a>
+        <a href="product.html">Produit</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-academy" href="/fr/academy/">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Langues">
+        <a href="../howitworks.html" lang="en">EN</a>
+        <a href="test-howitworks-v3.html" lang="fr" aria-current="true">FR</a>
+        <a href="../de/howitworks.html" lang="de">DE</a>
+        <a href="../it/howitworks.html" lang="it">IT</a>
+        <a href="../es/howitworks.html" lang="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="#etape-1">Simulateur</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html">Accueil</a>
+    <a href="test-howitworks-v3.html" class="is-current">Mode d'emploi</a>
+    <a href="bip39.html">BIP39</a>
+    <a href="security.html">Sécurité</a>
+    <a href="product.html">Produit</a>
+    <a href="faq.html">FAQ</a>
+    <a href="/fr/academy/" class="text-gold">SATONA ACADEMY</a>
+    <a href="#video" data-hiw-video="../assets/media/satonagenesisFR.mp4" data-hiw-poster="../assets/media/satonagenesisFR-poster.jpg" data-hiw-title="Vidéo guide SATONA Genesis Edition"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Vidéo guide (2 min 25)</a>
+  </div>
+
+  <!-- ==================== STICKY STEP BAR ==================== -->
+  <nav class="v3-subnav" aria-label="Étapes du mode d'emploi">
+    <div class="v3-container v3-subnav-inner">
+      <div class="v3-chapters">
+        <a class="v3-chapter-pill is-active" href="#coffret">Le coffret</a>
+        <a class="v3-chapter-pill" href="#etape-1">01 Convertir</a>
+        <a class="v3-chapter-pill" href="#etape-2">02 Assembler</a>
+        <a class="v3-chapter-pill" href="#etape-3">03 Marquer</a>
+        <a class="v3-chapter-pill" href="#etape-4">04 Contrôler</a>
+        <a class="v3-chapter-pill" href="#securite">Sécurité</a>
+      </div>
+
+      <div class="v3-subnav-actions">
+        <a class="v3-subnav-link" href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Liste BIP39 PDF</a>
+        <button class="btn-gold btn-sm" type="button" data-hiw-video="../assets/media/satonagenesisFR.mp4" data-hiw-poster="../assets/media/satonagenesisFR-poster.jpg" data-hiw-title="Vidéo guide SATONA Genesis Edition"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Vidéo guide</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hiw-hero">
+      <div class="hiw-hero-bg" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/07_kit_produit_mobile.svg">
+          <img src="../assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="">
+        </picture>
+      </div>
+      <div class="v3-container">
+        <div class="hiw-hero-inner">
+          <p class="eyebrow">Mode d'emploi · Genesis Edition</p>
+          <h1>Votre sauvegarde en&nbsp;4&nbsp;étapes.</h1>
+          <p class="hiw-hero-lead">Bienvenue dans votre coffret SATONA. En quelques minutes, gravez votre phrase de récupération BIP39 en code binaire sur 11 bits dans le laiton massif — sans écran, sans batterie, 100 % hors ligne.</p>
+          <div class="hiw-hero-actions">
+            <button class="btn-gold" type="button" data-hiw-video="../assets/media/satonagenesisFR.mp4" data-hiw-poster="../assets/media/satonagenesisFR-poster.jpg" data-hiw-title="Vidéo guide SATONA Genesis Edition"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Regarder la vidéo guide (2 min 25)</button>
+            <a class="btn-glass" href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Télécharger la liste BIP39 (PDF)</a>
+          </div>
+          <div class="hiw-hero-meta">
+            <span>24 mots · Recto 1–12 &amp; Verso 13–24</span>
+            <span>Code binaire 11 bits (0000–2047)</span>
+            <span>Outils 100 % locaux</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UPFRONT SAFETY RULE ==================== -->
+    <div class="hiw-safety-wrap">
+      <div class="v3-container">
+        <aside class="hiw-safety-card" aria-label="Règle d'or sécurité">
+          <div class="hiw-safety-top">
+            <div>
+              <span class="hiw-safety-badge">Règle d'or · Avant de commencer</span>
+              <h2>Ne saisissez jamais votre phrase complète en ligne.</h2>
+              <p>Votre phrase de récupération donne un accès total à vos fonds. Ce guide et son simulateur fonctionnent 100 % localement dans votre navigateur, mais par hygiène de sécurité absolue, ne tapez jamais vos 12 ou 24 vrais mots sur un appareil connecté.</p>
+            </div>
+          </div>
+          <div class="hiw-safety-rules">
+            <div class="hiw-safety-rule">
+              <strong>1. Travaillez hors ligne</strong>
+              Téléchargez le PDF BIP39 binaire ou passez votre appareil en mode avion avant de manipuler vos mots réels.
+            </div>
+            <div class="hiw-safety-rule">
+              <strong>2. Un mot test à la fois</strong>
+              Utilisez le simulateur ci-dessous avec des mots d'entraînement pour maîtriser le repérage recto/verso avant de frapper.
+            </div>
+            <div class="hiw-safety-rule">
+              <strong>3. Zéro photo, zéro caméra</strong>
+              Ne photographiez jamais votre pièce gravée et travaillez à l'abri des caméras et des regards indiscrets.
+            </div>
+          </div>
+          <div class="hiw-safety-actions">
+            <a class="btn-gold btn-sm" href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Télécharger le PDF BIP39 hors ligne</a>
+            <a class="btn-glass btn-sm" href="security.html">Lire le guide Sécurité complet</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION #COFFRET ==================== -->
+    <section class="hiw-section" id="coffret">
+      <div class="v3-container">
+        <div class="hiw-section-head">
+          <p class="eyebrow">Vérification du coffret</p>
+          <h2>Tout est prêt dans votre boîte.</h2>
+          <p>Avant de commencer la gravure, vérifiez la présence des 6 éléments de votre coffret Genesis Edition sur une surface stable et propre.</p>
+        </div>
+
+        <div class="hiw-kit-grid">
+          <div class="hiw-visual-frame">
+            <picture>
+              <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/07_kit_produit_mobile.svg">
+              <img src="../assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="Contenu du coffret SATONA Genesis Edition" loading="lazy">
+            </picture>
+          </div>
+
+          <div class="hiw-checklist-card">
+            <div class="hiw-checklist-head">
+              <span class="hiw-checklist-title">Checklist du coffret Genesis</span>
+              <span class="hiw-checklist-count" id="kitCheckCount">0 / 6 vérifiés</span>
+            </div>
+            <ul class="hiw-checklist">
+              <li>
+                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
+                  <span class="hiw-check-box" aria-hidden="true">✓</span>
+                  <span class="hiw-check-text"><strong>1 plaque en laiton massif Ø 40 × 3 mm</strong><span>Recto gravé 1–12 · Verso gravé 13–24 (« Seed Never Dies »)</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
+                  <span class="hiw-check-box" aria-hidden="true">✓</span>
+                  <span class="hiw-check-text"><strong>1 poinçon automatique en acier moleté</strong><span>Percussion mécanique par pression, sans marteau</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
+                  <span class="hiw-check-box" aria-hidden="true">✓</span>
+                  <span class="hiw-check-text"><strong>2 pointes en acier trempé interchangeables</strong><span>1 pointe active + 1 pointe de rechange</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
+                  <span class="hiw-check-box" aria-hidden="true">✓</span>
+                  <span class="hiw-check-text"><strong>1 coffret aimanté Genesis Edition</strong><span>Rangement rigide noir mat avec mousse de maintien</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
+                  <span class="hiw-check-box" aria-hidden="true">✓</span>
+                  <span class="hiw-check-text"><strong>1 notice &amp; accès rapide QR</strong><span>Accès direct à ce mode d'emploi interactif</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
+                  <span class="hiw-check-box" aria-hidden="true">✓</span>
+                  <span class="hiw-check-text"><strong>Accès à la liste BIP39 binaire</strong><span>2 048 mots officiels de 0000 à 2047 (en PDF ou ci-dessous)</span></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 01: REAL COIN SIMULATOR ==================== -->
+    <section class="hiw-section" id="etape-1">
+      <div class="v3-container">
+        <div class="hiw-section-head">
+          <p class="eyebrow">Étape 01 · Convertir &amp; Visualiser</p>
+          <h2>Simulez votre gravure sur la vraie pièce.</h2>
+          <p>Chaque mot BIP39 (de <span class="mono text-gold">0000</span> à <span class="mono text-gold">2047</span>) correspond à une séquence unique de 11 bits (<span class="mono">0</span> = case vierge, <span class="mono">1</span> = case frappée), lue dans le sens horaire à partir du numéro gravé sur les 4 anneaux concentriques.</p>
+        </div>
+
+        <div class="hiw-sim-shell">
+          <!-- Controls -->
+          <div class="hiw-sim-controls">
+            <div class="hiw-face-tabs" role="tablist" aria-label="Face de la pièce">
+              <button type="button" class="hiw-face-tab is-active" data-face-btn="recto" role="tab">
+                Face RECTO
+                <span>Mots 1 à 12 · Logo SATONA</span>
+              </button>
+              <button type="button" class="hiw-face-tab" data-face-btn="verso" role="tab">
+                Face VERSO
+                <span>Mots 13 à 24 · Seed Never Dies</span>
+              </button>
+            </div>
+
+            <div>
+              <div class="hiw-slot-header">
+                <span class="hiw-field-label">Emplacement du mot (1 à 24)</span>
+                <div class="hiw-slot-nav">
+                  <button type="button" class="hiw-icon-btn" id="hiwPrevSlot" aria-label="Mot précédent">‹</button>
+                  <button type="button" class="hiw-icon-btn" id="hiwNextSlot" aria-label="Mot suivant">›</button>
+                </div>
+              </div>
+              <div class="hiw-slot-grid" id="hiwSlotGrid"></div>
+            </div>
+
+            <div class="hiw-word-box">
+              <label class="hiw-field-label" for="hiwWordInput" style="display:block;margin-bottom:8px;">Mot d'entraînement BIP39 (100 % local)</label>
+              <div class="hiw-word-input-row" style="position:relative;">
+                <input type="text" id="hiwWordInput" class="hiw-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ex. satoshi, abandon, zoo…">
+                <div class="hiw-suggest" id="hiwSuggest" hidden></div>
+              </div>
+              <div class="hiw-quick-words">
+                <button type="button" class="hiw-chip" data-demo-word="abandon">abandon #0000</button>
+                <button type="button" class="hiw-chip" data-demo-word="satoshi">satoshi #1531</button>
+                <button type="button" class="hiw-chip" data-demo-word="zoo">zoo #2047</button>
+                <button type="button" class="hiw-chip" id="hiwRandomWord">Mot aléatoire</button>
+              </div>
+            </div>
+
+            <div class="hiw-readout" aria-live="polite">
+              <div class="hiw-readout-top">
+                <div class="hiw-readout-word" id="hiwReadoutWord"><small>#1531</small>satoshi</div>
+                <div class="hiw-readout-meta" id="hiwReadoutMeta">Emplacement <strong>#1</strong> · Recto · Anneau 1</div>
+              </div>
+              <div class="hiw-strip" id="hiwReadoutStrip"></div>
+              <div class="hiw-readout-foot">
+                <span>Lecture horaire : bit 1 (1024) → bit 11 (1)</span>
+                <span class="hiw-punch-count" id="hiwPunchCount">10 cases à frapper</span>
+              </div>
+            </div>
+
+            <div class="hiw-sim-actions-row">
+              <button type="button" class="btn-glass btn-sm" id="hiwFlipBtn">↺ Retourner la pièce</button>
+              <button type="button" class="btn-glass btn-sm" id="hiwResetCoin">Effacer la plaque</button>
+            </div>
+          </div>
+
+          <!-- Real Orthographic Coin Stage -->
+          <div class="hiw-coin-stage">
+            <div class="hiw-coin-scene">
+              <div class="hiw-coin-card" id="hiwCoinCard">
+                <div class="hiw-coin-face hiw-coin-face--recto">
+                  <img class="hiw-coin-img" src="../assets/accueil-v3/img/coin_recto_sim.svg" alt="Pièce SATONA face Recto — mots 1 à 12">
+                  <svg class="hiw-coin-overlay" id="coinOverlayRecto" viewBox="0 0 1000 1000" aria-label="Calque de gravure interactive Recto"></svg>
+                </div>
+                <div class="hiw-coin-face hiw-coin-face--verso">
+                  <img class="hiw-coin-img" src="../assets/accueil-v3/img/coin_verso_sim.svg" alt="Pièce SATONA face Verso — mots 13 à 24">
+                  <svg class="hiw-coin-overlay" id="coinOverlayVerso" viewBox="0 0 1000 1000" aria-label="Calque de gravure interactive Verso"></svg>
+                </div>
+              </div>
+            </div>
+            <div class="hiw-coin-caption">
+              <span class="hiw-coin-face-label" id="hiwFaceCaption">Face active : <strong>RECTO · Mots 1 à 12</strong></span>
+              <span class="hiw-coin-face-label">Cliquez directement sur un anneau</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Searchable BIP39 Reference Drawer -->
+        <details class="hiw-bip-drawer">
+          <summary>Explorer la liste BIP39 complète (0000 → 2047 · 2 048 mots officiels)</summary>
+          <div class="hiw-bip-drawer-body">
+            <div class="hiw-bip-toolbar">
+              <input type="search" id="hiwBipSearch" class="hiw-input" placeholder="Filtrer par mot ou numéro (ex. 1534, bitcoin…)">
+              <span class="mono" style="font-size:0.75rem;color:var(--steel);" id="hiwBipCount"></span>
+            </div>
+            <div class="hiw-bip-list" id="hiwBipList"></div>
+            <div class="hiw-safety-actions" style="margin-top:16px;">
+              <a class="btn-gold btn-sm" href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Télécharger le PDF BIP39</a>
+              <a class="btn-glass btn-sm" href="bip39.html">Comprendre le standard BIP39</a>
+              <a class="btn-glass btn-sm" href="binary.html">Guide du code binaire</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 02: ASSEMBLE PUNCH ==================== -->
+    <section class="hiw-section" id="etape-2">
+      <div class="v3-container">
+        <div class="hiw-split">
+          <div class="hiw-visual-frame">
+            <picture>
+              <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/05_poincon_mobile.svg">
+              <img src="../assets/accueil-v3/img/05_poincon_desktop.svg" alt="Poinçon automatique SATONA en acier moleté" loading="lazy">
+            </picture>
+          </div>
+          <div>
+            <p class="eyebrow">Étape 02 · Assemblage</p>
+            <h2 style="font-family:var(--font-serif);font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:500;line-height:1.08;margin:0 0 18px;">Assemblez votre poinçon automatique.</h2>
+            <ul class="hiw-step-list">
+              <li>
+                <span class="hiw-step-num">1</span>
+                <div>
+                  <strong>Dévissez l'embout inférieur</strong>
+                  <p>Dévissez délicatement la bague inférieure du corps en acier moleté pour dégager le logement de pointe.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hiw-step-num">2</span>
+                <div>
+                  <strong>Insérez une pointe en acier trempé</strong>
+                  <p>Placez l'une des deux pointes fournies. Conservez la seconde en réserve dans votre coffret aimanté.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hiw-step-num">3</span>
+                <div>
+                  <strong>Revissez fermement à la main</strong>
+                  <p>Votre outil est prêt : la percussion est 100 % mécanique, sans marteau ni source d'énergie.</p>
+                </div>
+              </li>
+            </ul>
+            <button type="button" class="btn-glass" data-hiw-schema>Voir le schéma de montage</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 03: MARK THE BRASS ==================== -->
+    <section class="hiw-section" id="etape-3">
+      <div class="v3-container">
+        <div class="hiw-split is-reverse">
+          <div class="hiw-visual-frame">
+            <picture>
+              <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/06_percussion_mobile.svg">
+              <img src="../assets/accueil-v3/img/06_percussion_desktop.svg" alt="Percussion de précision sur la plaque en laiton massif SATONA" loading="lazy">
+            </picture>
+          </div>
+          <div>
+            <p class="eyebrow">Étape 03 · Gravure mécanique</p>
+            <h2 style="font-family:var(--font-serif);font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:500;line-height:1.08;margin:0 0 18px;">Frappez les cases&nbsp;<span class="mono text-gold">1</span>. Laissez les&nbsp;<span class="mono">0</span>&nbsp;vierges.</h2>
+            <ul class="hiw-step-list">
+              <li>
+                <span class="hiw-step-num">1</span>
+                <div>
+                  <strong>Posez la pièce sur un support rigide</strong>
+                  <p>Travaillez sur une surface plane et dure, mot par mot, dans le sens horaire en partant du numéro gravé (1–12 recto, 13–24 verso).</p>
+                </div>
+              </li>
+              <li>
+                <span class="hiw-step-num">2</span>
+                <div>
+                  <strong>Centrez la pointe bien à la verticale</strong>
+                  <p>Chaque carré gravé comporte un micro-repère central pour caler naturellement la pointe avant la pression.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hiw-step-num">3</span>
+                <div>
+                  <strong>Pressez jusqu'au déclic — jusqu'à 8 frappes par case</strong>
+                  <p>Répétez la pression sur chaque case <span class="mono text-gold">1</span> jusqu'à obtenir un cratère net, profond et lisible même au toucher. Ne touchez jamais les cases <span class="mono">0</span>.</p>
+                </div>
+              </li>
+            </ul>
+            <button type="button" class="btn-gold" data-hiw-video="../assets/images/demo.mp4" data-hiw-title="Démonstration de frappe au poinçon"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Voir la démonstration de frappe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 04: VERIFY, DECODE & TROUBLESHOOT ==================== -->
+    <section class="hiw-section" id="etape-4">
+      <div class="v3-container">
+        <div class="hiw-section-head">
+          <p class="eyebrow">Étape 04 · Contrôle &amp; Relecture</p>
+          <h2>Vérifiez votre gravure sans jamais taper votre seed.</h2>
+          <p>Pour contrôler un mot que vous venez de frapper — ou comprendre comment restaurer votre pièce dans 20 ans — touchez simplement les cases frappées ci-dessous pour décoder le mot BIP39 correspondant.</p>
+        </div>
+
+        <div class="hiw-verify-grid">
+          <div class="hiw-decoder-card">
+            <h3>Décodeur inverse 11 cases → Mot</h3>
+            <p>Cliquez sur les cases marquées (<span class="mono text-gold">1</span>) dans le sens horaire pour vérifier instantanément le mot gravé sur votre plaque.</p>
+            <div class="hiw-toggle-strip" id="hiwToggleStrip"></div>
+            <div class="hiw-decoder-result" aria-live="polite">
+              <div>
+                <div class="hiw-field-label" style="margin-bottom:4px;">Mot BIP39 décodé</div>
+                <div class="hiw-decoder-word" id="hiwDecoderWord">abandon</div>
+              </div>
+              <div class="hiw-decoder-bits" id="hiwDecoderBits">#0000 · 00000000000</div>
+            </div>
+            <div class="hiw-safety-actions">
+              <button type="button" class="btn-glass btn-sm" id="hiwDecoderReset">Réinitialiser les 11 cases</button>
+              <a class="btn-glass btn-sm" href="visualizer.html">Ouvrir le visualiseur complet</a>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow" style="margin-bottom:14px;">Dépannage express</p>
+            <div class="hiw-faq-list">
+              <details class="hiw-faq-item" open>
+                <summary>J'ai frappé une case 0 par erreur, que faire ?</summary>
+                <p>Ne tentez jamais de limer, combler ou bricoler une empreinte sur votre plaque : une sauvegarde ambiguë met vos fonds en danger. Contrôlez immédiatement l'ensemble du mot ; si l'erreur reste lisible, recommencez sur une plaque vierge ou vérifiez votre restauration complète avant d'y envoyer des fonds.</p>
+              </details>
+              <details class="hiw-faq-item">
+                <summary>Mon empreinte paraît trop légère</summary>
+                <p>Le poinçon est calibré pour frapper jusqu'à 8 fois de suite dans la même case. Assurez-vous de tenir le poinçon parfaitement perpendiculaire à la plaque posée sur une surface dure, et utilisez la seconde pointe trempée si nécessaire.</p>
+              </details>
+              <details class="hiw-faq-item">
+                <summary>Comment relire ma pièce dans 20 ans sans internet ?</summary>
+                <p>Lisez les 11 bits de chaque mot dans le sens horaire (1 = frappée, 0 = vierge). Additionnez les puissances de 2 (1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1) pour obtenir un nombre entre 0 et 2047, puis retrouvez le mot correspondant dans n'importe quelle liste BIP39 standard (0 = abandon, 2047 = zoo).</p>
+              </details>
+              <details class="hiw-faq-item">
+                <summary>Ma phrase ne contient que 12 mots : que faire du verso ?</summary>
+                <p>Gravez simplement vos 12 mots sur la face Recto (emplacements 1 à 12) et laissez la face Verso vierge. Elle pourra accueillir une seconde phrase ou rester intacte.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSING SECURITY ==================== -->
+    <section class="hiw-closing" id="securite">
+      <div class="hiw-closing-bg" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/08_cloture_mobile.svg">
+          <img src="../assets/accueil-v3/img/08_cloture_desktop.svg" alt="Coffret SATONA Genesis Edition fermé" loading="lazy">
+        </picture>
+      </div>
+      <div class="v3-container">
+        <div class="hiw-closing-inner">
+          <p class="eyebrow">Protection &amp; Conservation</p>
+          <h2>Seed Never Dies.</h2>
+          <p>Une fois vos 12 ou 24 mots contrôlés, rangez votre plaque en lieu sûr, discret et connu uniquement des personnes que vous choisissez. Détruisez vos brouillons papier et approfondissez vos bonnes pratiques dans la SATONA Academy.</p>
+          <div class="hiw-hero-actions">
+            <a class="btn-gold" href="security.html">Bonnes pratiques Sécurité</a>
+            <a class="btn-glass" href="/fr/academy/">Découvrir SATONA Academy</a>
+            <a class="btn-glass" href="test-accueil-v3.html">Retour à l'accueil</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== UNIFIED COMPLETE FOOTER ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Sauvegarde physique BIP39 en laiton massif. Hors ligne, binaire, permanente.</p>
+        </div>
+
+        <nav aria-label="Découvrir SATONA">
+          <h2>DÉCOUVRIR</h2>
+          <a href="test-accueil-v3.html">Accueil</a>
+          <a href="test-howitworks-v3.html">Mode d'emploi</a>
+          <a href="product.html">Le coffret</a>
+          <a href="/fr/academy/">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Outils et sécurité">
+          <h2>OUTILS &amp; SÉCURITÉ</h2>
+          <a href="bip39.html">Liste BIP39</a>
+          <a href="binary.html">Code binaire</a>
+          <a href="visualizer.html">Visualiseur</a>
+          <a href="security.html">Sécurité</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>BESOIN D’AIDE ?</h2>
+          <p style="margin:0;">Une question sur votre coffret, la gravure ou votre commande ?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Télécharger le PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Informations légales">
+          <h2>LÉGAL</h2>
+          <a href="legal.html">Mentions légales</a>
+          <a href="privacy.html">Politique de confidentialité</a>
+          <a href="terms.html">Conditions générales de vente</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Tous droits réservés. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Langues">
+          <a href="../howitworks.html" lang="en">EN</a>
+          <a href="test-howitworks-v3.html" lang="fr" aria-current="true">FR</a>
+          <a href="../de/howitworks.html" lang="de">DE</a>
+          <a href="../it/howitworks.html" lang="it">IT</a>
+          <a href="../es/howitworks.html" lang="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cinema Video Modal (Guide + Demo) -->
+  <div class="v3-vmodal" id="hiwVideoModal" role="dialog" aria-modal="true" aria-label="Vidéo SATONA" hidden>
+    <div class="v3-vmodal-backdrop" data-v3-vclose></div>
+    <div class="v3-vmodal-frame">
+      <button class="v3-vmodal-close" type="button" data-v3-vclose aria-label="Fermer la vidéo">×</button>
+      <video class="v3-vmodal-video" controls playsinline preload="none" poster="../assets/media/satonagenesisFR-poster.jpg">
+        <source src="../assets/media/satonagenesisFR.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- Assembly Schema Lightbox Modal -->
+  <div class="v3-vmodal" id="hiwSchemaModal" role="dialog" aria-modal="true" aria-label="Schéma de montage du poinçon SATONA" hidden>
+    <div class="v3-vmodal-backdrop" data-sclose></div>
+    <div class="hiw-img-modal-frame">
+      <button class="v3-vmodal-close" type="button" data-sclose aria-label="Fermer le schéma">×</button>
+      <img src="../assets/images/schema.png" alt="Schéma d'assemblage du poinçon automatique SATONA">
+    </div>
+  </div>
+
+  <script src="../assets/accueil-v3/bip39-words.js"></script>
+  <script src="../assets/accueil-v3/howitworks.js"></script>
+</body>
+</html>
