@@ -144,7 +144,7 @@
         <div class="hiw-section-head">
           <p class="eyebrow">Vérification du coffret</p>
           <h2>Tout est prêt dans votre boîte.</h2>
-          <p>Avant de commencer la gravure, vérifiez la présence des 6 éléments de votre coffret Genesis Edition sur une surface stable et propre.</p>
+          <p>Avant de commencer la gravure, vérifiez simplement les 3 éléments essentiels de votre coffret Genesis Edition sur une surface plane et stable.</p>
         </div>
 
         <div class="hiw-kit-grid">
@@ -158,43 +158,25 @@
           <div class="hiw-checklist-card">
             <div class="hiw-checklist-head">
               <span class="hiw-checklist-title">Checklist du coffret Genesis</span>
-              <span class="hiw-checklist-count" id="kitCheckCount">0 / 6 vérifiés</span>
+              <span class="hiw-checklist-count" id="kitCheckCount">0 / 3 vérifiés</span>
             </div>
             <ul class="hiw-checklist">
               <li>
                 <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
                   <span class="hiw-check-box" aria-hidden="true">✓</span>
-                  <span class="hiw-check-text"><strong>1 plaque en laiton massif Ø 40 × 3 mm</strong><span>Recto gravé 1–12 · Verso gravé 13–24 (« Seed Never Dies »)</span></span>
+                  <span class="hiw-check-text"><strong>La pièce en laiton massif</strong><span>Ø 40 × 3 mm · Recto gravé 1–12 &amp; Verso gravé 13–24 (« Seed Never Dies »)</span></span>
                 </button>
               </li>
               <li>
                 <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
                   <span class="hiw-check-box" aria-hidden="true">✓</span>
-                  <span class="hiw-check-text"><strong>1 poinçon automatique en acier moleté</strong><span>Percussion mécanique par pression, sans marteau</span></span>
+                  <span class="hiw-check-text"><strong>Le poinçon automatique en acier</strong><span>Corps moleté à percussion mécanique, sans marteau ni pile</span></span>
                 </button>
               </li>
               <li>
                 <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
                   <span class="hiw-check-box" aria-hidden="true">✓</span>
-                  <span class="hiw-check-text"><strong>2 pointes en acier trempé interchangeables</strong><span>1 pointe active + 1 pointe de rechange</span></span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
-                  <span class="hiw-check-box" aria-hidden="true">✓</span>
-                  <span class="hiw-check-text"><strong>1 coffret aimanté Genesis Edition</strong><span>Rangement rigide noir mat avec mousse de maintien</span></span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
-                  <span class="hiw-check-box" aria-hidden="true">✓</span>
-                  <span class="hiw-check-text"><strong>1 notice &amp; accès rapide QR</strong><span>Accès direct à ce mode d'emploi interactif</span></span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
-                  <span class="hiw-check-box" aria-hidden="true">✓</span>
-                  <span class="hiw-check-text"><strong>Accès à la liste BIP39 binaire</strong><span>2 048 mots officiels de 0000 à 2047 (en PDF ou ci-dessous)</span></span>
+                  <span class="hiw-check-text"><strong>Les deux pointes en acier trempé</strong><span>Interchangeables (1 pointe principale + 1 pointe de rechange)</span></span>
                 </button>
               </li>
             </ul>
@@ -210,6 +192,11 @@
           <p class="eyebrow">Étape 01 · Convertir &amp; Visualiser</p>
           <h2>Simulez votre gravure sur la vraie pièce.</h2>
           <p>Chaque mot BIP39 (de <span class="mono text-gold">0000</span> à <span class="mono text-gold">2047</span>) correspond à une séquence unique de 11 bits (<span class="mono">0</span> = case vierge, <span class="mono">1</span> = case frappée), lue dans le sens horaire à partir du numéro gravé sur les 4 anneaux concentriques.</p>
+        </div>
+
+        <div class="hiw-concept-box">
+          <div class="hiw-concept-tag">Le principe en 10 secondes</div>
+          <p><strong>On ne grave jamais le mot en clair sur le laiton</strong>, mais uniquement sa position dans la liste officielle BIP39 (<span class="mono text-gold">0</span> à <span class="mono text-gold">2047</span>), traduite en code binaire sur 11 bits (<span class="mono text-gold">1</span> = case frappée, <span class="mono">0</span> = case vierge). Les outils ci-dessous vous aident à comprendre et visualiser votre gravure en un clin d'œil, mais <strong>le principe est 100 % standard et autonome</strong> : une fois compris, chacun peut convertir ou relire ses mots tout seul à la main, sans aucun outil ni accès à SATONA.</p>
         </div>
 
         <div class="hiw-sim-shell">
@@ -345,7 +332,14 @@
                 </div>
               </li>
             </ul>
-            <button type="button" class="btn-glass" data-hiw-schema>Voir le schéma de montage</button>
+            <div class="hiw-step-actions">
+              <button type="button" class="btn-gold" data-hiw-b64video="poincon" data-hiw-title="Animation 3D — Montage du poinçon"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Voir l'animation 3D de montage</button>
+              <button type="button" class="btn-glass" data-hiw-schema>Voir le schéma de montage</button>
+            </div>
+            <details class="hiw-sav-note">
+              <summary>Besoin d'aide avec le mécanisme du poinçon ?</summary>
+              <p>Le poinçon automatique est un outil mécanique de précision : si le déclenchement semble bloqué ou irrégulier, un simple <strong>démontage puis remontage complet</strong> de l'embout règle généralement le souci immédiatement. Si le poinçon reste toutefois défaillant, écrivez simplement au SAV à <a href="mailto:contact@satona.fr?subject=SAV%20-%20Poin%C3%A7on%20SATONA%20Genesis">contact@satona.fr</a> afin que nous puissions vous en expédier un nouveau rapidement.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -387,7 +381,7 @@
                 </div>
               </li>
             </ul>
-            <button type="button" class="btn-gold" data-hiw-video="../assets/images/demo.mp4" data-hiw-title="Démonstration de frappe au poinçon"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Voir la démonstration de frappe</button>
+            <button type="button" class="btn-gold" data-hiw-b64video="percussion" data-hiw-title="Démonstration 3D — Percussion progressive (1 à 8 frappes)"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Voir la démonstration de frappe (1 → 8)</button>
           </div>
         </div>
       </div>

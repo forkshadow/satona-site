@@ -101,9 +101,11 @@
   const vTitle = vModal ? vModal.querySelector('[data-vmodal-title]') : null;
 
   const openVideoModal = (src, poster, label) => {
-    if (!vModal || !vPlayer || !vSource) return;
-    if (vSource.getAttribute('src') !== src) {
-      vSource.setAttribute('src', src);
+    if (!vModal || !vPlayer) return;
+    if (vPlayer.getAttribute('data-active-src') !== src) {
+      vPlayer.setAttribute('data-active-src', src);
+      vPlayer.src = src;
+      if (vSource) vSource.setAttribute('src', src);
       if (poster) vPlayer.setAttribute('poster', poster);
       else vPlayer.removeAttribute('poster');
       vPlayer.load();
@@ -127,6 +129,52 @@
       openVideoModal(btn.dataset.hiwVideo, btn.dataset.hiwPoster || '', btn.dataset.hiwTitle || 'Vidéo SATONA');
     });
   });
+  const b64VideoCache = new Map();
+  let b64ManifestPromise = null;
+  const loadB64VideoUrl = async (key) => {
+    if (b64VideoCache.has(key)) return b64VideoCache.get(key);
+    const vBase = '../assets/accueil-v3/video/';
+    if (!b64ManifestPromise) {
+      b64ManifestPromise = fetch(vBase + 'howitworks_videos.json').then((r) => {
+        if (!r.ok) throw new Error('manifest');
+        return r.json();
+      });
+    }
+    const manifest = await b64ManifestPromise;
+    const parts = await Promise.all(
+      (manifest[key] || []).map((f) =>
+        fetch(vBase + f).then((r) => {
+          if (!r.ok) throw new Error(f);
+          return r.text();
+        })
+      )
+    );
+    const bin = atob(parts.join('').replace(/\s+/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+    b64VideoCache.set(key, blobUrl);
+    return blobUrl;
+  };
+
+  document.querySelectorAll('[data-hiw-b64video]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const key = btn.dataset.hiwB64video;
+      const origHtml = btn.innerHTML;
+      if (!b64VideoCache.has(key)) btn.disabled = true;
+      try {
+        const blobUrl = await loadB64VideoUrl(key);
+        openVideoModal(blobUrl, '', btn.dataset.hiwTitle || 'Animation 3D SATONA');
+      } catch (_) {
+        // Silent fallback
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    });
+  });
+
   if (vModal) {
     vModal.querySelectorAll('[data-v3-vclose]').forEach((el) => el.addEventListener('click', closeVideoModal));
   }
@@ -502,32 +550,37 @@
   const renderBipList = (query = '') => {
     if (!bipListEl) return;
     const q = query.trim().toLowerCase();
-    const matched = [];
+    const frag = document.createDocumentFragment();
+    let count = 0;
     for (let i = 0; i < WORDS.length; i++) {
       const idxStr = pad4(i);
       if (!q || WORDS[i].includes(q) || idxStr.includes(q) || String(i) === q) {
-        matched.push(i);
-        if (matched.length >= 60) break;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hiw-bip-row';
+        btn.dataset.bipWord = WORDS[i];
+        btn.innerHTML = `<span><span class="r-idx">#${idxStr}</span> <span class="r-word">${WORDS[i]}</span></span><span class="r-bits">${toBits(i)}</span>`;
+        frag.appendChild(btn);
+        count++;
       }
     }
     bipListEl.innerHTML = '';
-    matched.forEach((i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'hiw-bip-row';
-      btn.innerHTML = `<span><span class="r-idx">#${pad4(i)}</span> <span class="r-word">${WORDS[i]}</span></span><span class="r-bits">${toBits(i)}</span>`;
-      btn.addEventListener('click', () => {
-        applyWordToSlot(WORDS[i]);
-        document.getElementById('etape-1')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      bipListEl.appendChild(btn);
-    });
+    bipListEl.appendChild(frag);
     if (bipCountEl) {
       bipCountEl.textContent = q
-        ? `${matched.length} résultat${matched.length > 1 ? 's' : ''} affiché${matched.length > 1 ? 's' : ''} · cliquez pour graver`
-        : '60 premiers mots sur 2 048 · filtrez par mot ou numéro (0000–2047)';
+        ? `${count} résultat${count > 1 ? 's' : ''} sur 2 048 · cliquez pour graver`
+        : '2 048 mots affichés (0000 → 2047) · faites défiler ou filtrez';
     }
   };
+
+  if (bipListEl) {
+    bipListEl.addEventListener('click', (e) => {
+      const row = e.target.closest('.hiw-bip-row');
+      if (!row || !row.dataset.bipWord) return;
+      applyWordToSlot(row.dataset.bipWord);
+      document.getElementById('etape-1')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   if (bipSearch) {
     bipSearch.addEventListener('input', () => renderBipList(bipSearch.value));

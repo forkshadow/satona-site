@@ -1331,3 +1331,111 @@
     max-width: 100%;
   }
 }
+
+/* ---------- Concept intro box (Step 01) ---------- */
+.hiw-concept-box {
+  margin-bottom: 22px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(201, 169, 110, 0.08) 0%, rgba(16, 19, 27, 0.85) 100%);
+  border: 1px solid rgba(201, 169, 110, 0.24);
+}
+
+.hiw-concept-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.hiw-concept-box p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--ivory-soft);
+}
+
+.hiw-concept-box strong {
+  color: var(--ivory);
+}
+
+/* ---------- Step action buttons & discreet calm SAV note ---------- */
+.hiw-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.hiw-sav-note {
+  margin-top: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease;
+}
+
+.hiw-sav-note[open] {
+  border-color: rgba(201, 169, 110, 0.26);
+}
+
+.hiw-sav-note summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--steel);
+}
+
+.hiw-sav-note summary::-webkit-details-marker {
+  display: none;
+}
+
+.hiw-sav-note summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--steel);
+  transition: transform 0.2s ease;
+}
+
+.hiw-sav-note[open] summary {
+  color: var(--ivory-soft);
+}
+
+.hiw-sav-note[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--gold);
+}
+
+.hiw-sav-note p {
+  margin: 0;
+  padding: 0 15px 14px;
+  font-size: 0.83rem;
+  line-height: 1.56;
+  color: var(--steel);
+}
+
+.hiw-sav-note a {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Smooth 2,048-row BIP39 scrollable list */
+.hiw-bip-list {
+  max-height: 360px;
+}
+
+.hiw-bip-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 38px;
+}
