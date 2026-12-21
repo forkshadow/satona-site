@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SATONA Academy — 7 niveles, 45 lecciones de Bitcoin, BIP39 y Trading</title>
+  <meta name="description" content="Recorrido progresivo y 100 % gratuito: 7 niveles, 45 lecciones sin jerga, 7 talleres interactivos locales y exámenes para pasar de principiante a soberano y trader experimentado.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/academy-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · ES) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Inicio">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navegación principal">
+        <a href="test-accueil-v3.html">Inicio</a>
+        <a href="test-howitworks-v3.html">Cómo funciona</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html">Seguridad</a>
+        <a href="test-product-v3.html">El Kit</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy" href="test-academy-v3.html" aria-current="page">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Idioma">
+        <a href="../test-academy-v3.html" lang="en">EN</a>
+        <a href="../fr/test-academy-v3.html" lang="fr">FR</a>
+        <a href="../de/test-academy-v3.html" lang="de">DE</a>
+        <a href="../it/test-academy-v3.html" lang="it">IT</a>
+        <a href="./test-academy-v3.html" lang="es" aria-current="true">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Pedir</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Abrir el menú" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html">Inicio</a>
+    <a href="test-howitworks-v3.html">Cómo funciona</a>
+    <a href="test-bip39-v3.html">BIP39</a>
+    <a href="test-security-v3.html">Seguridad</a>
+    <a href="test-product-v3.html">El Kit</a>
+    <a href="test-faq-v3.html">FAQ</a>
+    <a href="test-academy-v3.html" class="text-gold" aria-current="page">SATONA ACADEMY</a>
+  </div>
+
+  <main id="main" class="ac-main">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="ac-hero">
+      <div class="ac-hero-media">
+        <img src="../assets/accueil-v3/academy/img/academy_hero.svg" alt="Biblioteca obsidiana SATONA Academy con pieza de latón macizo" width="1536" height="864">
+      </div>
+      <div class="v3-container">
+        <div class="ac-hero-inner">
+          <p class="eyebrow">SATONA ACADEMY · RECORRIDO PROGRESIVO</p>
+          <h1>De principiante absoluto a propietario soberano — y trader experimentado.</h1>
+          <p class="ac-hero-lead">7 niveles progresivos, 45 lecciones sin jerga, simuladores 100 % locales y cuestionarios interactivos para comprender el universo cripto paso a paso, a tu ritmo.</p>
+          <div class="ac-hero-actions">
+            <a class="btn-gold" href="test-academy-palier-0-v3.html">Empezar en el Nivel 0</a>
+            <a class="btn-glass" href="test-academy-palier-0-v3.html" data-ac-resume style="display:none;">Retomar mi recorrido</a>
+            <a class="btn-glass" href="#parcours">Explorar los 7 niveles</a>
+          </div>
+          <div class="ac-hero-meta">
+            <span><strong>7</strong> niveles</span>
+            <span><strong>45</strong> lecciones estructuradas</span>
+            <span><strong>100 %</strong> gratuito y local (0 cuentas)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== XP & RANKS DASHBOARD ==================== -->
+    <section class="ac-dash-wrap" aria-label="Tu progreso en SATONA Academy">
+      <div class="v3-container">
+        <div class="ac-dash" data-ac-dashboard>
+          <div class="ac-dash-top">
+            <div class="ac-rank-box">
+              <div class="ac-rank-crest" data-ac-rank-crest>N0</div>
+              <div>
+                <p class="ac-rank-label">Tu rango actual</p>
+                <h2 class="ac-rank-name" data-ac-rank-name>Principiante</h2>
+              </div>
+            </div>
+
+            <div class="ac-dash-stats">
+              <div class="ac-stat">
+                <span class="ac-stat-val" data-ac-xp>0 XP</span>
+                <span class="ac-stat-lbl">Puntos de experiencia</span>
+              </div>
+              <div class="ac-stat">
+                <span class="ac-stat-val" data-ac-lessons-done>0 / 45</span>
+                <span class="ac-stat-lbl">Lecciones completadas</span>
+              </div>
+              <div class="ac-stat">
+                <span class="ac-stat-val" data-ac-exams-done>0 / 7</span>
+                <span class="ac-stat-lbl">Exámenes aprobados</span>
+              </div>
+              <button type="button" class="ac-reset-btn" data-ac-reset>Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="ac-xp-track" role="progressbar" aria-label="Progreso XP global" aria-valuemin="0" aria-valuemax="100">
+            <div class="ac-xp-fill" data-ac-xp-fill></div>
+          </div>
+
+          <div class="ac-ranks-strip" aria-label="Los 7 rangos de la SATONA Academy">
+            <span class="ac-rank-chip is-current" data-ac-rank-chip>0 · Principiante</span>
+            <span class="ac-rank-chip" data-ac-rank-chip>1 · Iniciado</span>
+            <span class="ac-rank-chip" data-ac-rank-chip>2 · Autónomo</span>
+            <span class="ac-rank-chip" data-ac-rank-chip>3 · Guardián</span>
+            <span class="ac-rank-chip" data-ac-rank-chip>4 · Inalterable</span>
+            <span class="ac-rank-chip" data-ac-rank-chip>5 · Soberano</span>
+            <span class="ac-rank-chip" data-ac-rank-chip>6 · Trader experimentado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEARCH & 7 PALIERS ==================== -->
+    <section class="ac-section" id="parcours">
+      <div class="v3-container">
+        <div class="ac-section-head">
+          <div>
+            <p class="eyebrow">PROGRAMA COMPLETO</p>
+            <h2>Los 7 niveles del recorrido</h2>
+            <p class="ac-section-sub">Cada nivel consolida un hito concreto y se apoya en el anterior. Busca un tema específico o filtra por nivel a continuación.</p>
+          </div>
+        </div>
+
+        <div class="ac-search-bar">
+          <div class="ac-search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" class="ac-search-input" data-ac-search placeholder="Buscar entre las 45 lecciones (ej. bitcoin, wallet, seed, inflación, vela, stop-loss…)" aria-label="Buscar entre las 45 lecciones">
+            <button type="button" class="ac-search-clear" data-ac-search-clear aria-label="Borrar la búsqueda">✕</button>
+          </div>
+
+          <div class="ac-filter-pills" role="group" aria-label="Filtrar por nivel">
+            <button type="button" class="ac-filter-pill is-active" data-ac-level="all">Todos (45)</button>
+            <button type="button" class="ac-filter-pill" data-ac-level="debutant">Principiante · N0–N1 (11)</button>
+            <button type="button" class="ac-filter-pill" data-ac-level="intermediaire">Intermedio · N2–N3 (14)</button>
+            <button type="button" class="ac-filter-pill" data-ac-level="avance">Avanzado · N4–N5 (12)</button>
+            <button type="button" class="ac-filter-pill" data-ac-level="trading">Trading · N6 (8)</button>
+          </div>
+        </div>
+
+        <div class="ac-search-results" data-ac-search-results aria-live="polite">
+          <div class="ac-search-results-head">
+            <span data-ac-search-count>0 lecciones encontradas</span>
+            <span>Resultados instantáneos</span>
+          </div>
+          <div class="ac-search-list" data-ac-search-list></div>
+        </div>
+
+        <div class="ac-paliers-grid">
+          <article class="ac-palier-card is-featured" data-palier-card="p0" data-level="debutant" data-palier-name="Nivel 0" data-palier-href="test-academy-palier-0-v3.html">
+            <div class="ac-palier-media">
+              <img src="../assets/accueil-v3/academy/img/palier_0_novice.svg" alt="Red global dorada alrededor de una pieza de latón macizo — Nivel 0 Principiante" width="1536" height="864">
+              <div class="ac-palier-badges">
+                <span class="ac-badge ac-badge--dark">Nivel 0 · Principiante</span>
+                <span class="ac-badge ac-badge--live">Disponible · Empezar</span>
+              </div>
+            </div>
+
+            <div class="ac-palier-body">
+              <p class="ac-palier-kicker">Nivel 0 · 5 lecciones · ~22 min</p>
+              <h3>Descubrir el mundo cripto desde cero</h3>
+              <p class="ac-palier-tagline">Comprender el dinero, por qué existen las criptomonedas y dar los primeros pasos sin jerga ni trampas.</p>
+
+              <div class="ac-palier-sim">
+                <strong>Taller interactivo:</strong> Simulador «Mis primeros 50 €»: compara comisiones ocultas, DCA y transferencia a un wallet personal en 3 escenarios de mercado.
+              </div>
+
+              <div class="ac-palier-prog">
+                <div class="ac-palier-prog-row">
+                  <span>Progreso</span>
+                  <span data-palier-prog-text>0 / 5 lecciones</span>
+                </div>
+                <div class="ac-mini-track">
+                  <div class="ac-mini-fill" data-palier-prog-fill></div>
+                </div>
+              </div>
+
+              <details class="ac-lesson-preview" open>
+                <summary>Ver las 5 lecciones</summary>
+                <ul class="ac-lesson-list">
+                <li data-lesson-item data-lnum="0.1" data-ltitle="¿Qué es el dinero y por qué existe la cripto?" data-lfocus="Dinero fiduciario, inflación y escasez digital sin intermediarios." data-ldur="4 min">
+                  <span class="ac-lnum">0.1</span>
+                  <span class="ac-ltitle">¿Qué es el dinero y por qué existe la cripto?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="0.2" data-ltitle="Bitcoin, Ethereum y stablecoins: ¿qué hace cada uno?" data-lfocus="Mapa claro de las 3 grandes familias sin abrumar al principiante." data-ldur="5 min">
+                  <span class="ac-lnum">0.2</span>
+                  <span class="ac-ltitle">Bitcoin, Ethereum y stablecoins: ¿qué hace cada uno?</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="0.3" data-ltitle="¿Por qué sube y baja tanto el precio?" data-lfocus="Oferta limitada, demanda mundial, liquidez y ciclos de mercado." data-ldur="4 min">
+                  <span class="ac-lnum">0.3</span>
+                  <span class="ac-ltitle">¿Por qué sube y baja tanto el precio?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="0.4" data-ltitle="Comprar tus primeros 20 € sin caer en trampas" data-lfocus="Plataformas reguladas (MiCA), verificación de identidad, comisiones ocultas y falsas promesas." data-ldur="5 min">
+                  <span class="ac-lnum">0.4</span>
+                  <span class="ac-ltitle">Comprar tus primeros 20 € sin caer en trampas</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="0.5" data-ltitle="El decodificador cripto: 15 palabras útiles, cero jerga" data-lfocus="Wallet, seed, blockchain, comisiones de red, DCA y bull/bear explicados en una frase." data-ldur="4 min">
+                  <span class="ac-lnum">0.5</span>
+                  <span class="ac-ltitle">El decodificador cripto: 15 palabras útiles, cero jerga</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                </ul>
+              </details>
+
+              <div class="ac-palier-foot">
+                <a class="btn-gold" href="test-academy-palier-0-v3.html" data-palier-cta>Empezar el Nivel 0</a>
+                <a class="ac-tool-link" href="test-academy-palier-0-v3.html#simulateur-50">Probar el simulador 50 €</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ac-palier-card" data-palier-card="p1" data-level="debutant" data-palier-name="Nivel 1" data-palier-href="test-academy-palier-1-v3.html">
+            <div class="ac-palier-media">
+              <img src="../assets/accueil-v3/academy/img/palier_1_bitcoin.svg" alt="Bloques encadenados y criptografía SHA-256 — Nivel 1 Iniciado" width="1536" height="864" loading="lazy">
+              <div class="ac-palier-badges">
+                <span class="ac-badge ac-badge--dark">Nivel 1 · Iniciado</span>
+                <span class="ac-badge ac-badge--live">Disponible · Empezar</span>
+              </div>
+            </div>
+
+            <div class="ac-palier-body">
+              <p class="ac-palier-kicker">Nivel 1 · 6 lecciones · ~28 min</p>
+              <h3>Comprender Bitcoin</h3>
+              <p class="ac-palier-tagline">Dominar el motor de la red: blockchain, mineros, claves criptográficas y anatomía de una transacción.</p>
+
+              <div class="ac-palier-sim">
+                <strong>Taller interactivo:</strong> Simulador de transacción y hash en directo: modifica un carácter de un bloque y observa el efecto dominó criptográfico.
+              </div>
+
+              <div class="ac-palier-prog">
+                <div class="ac-palier-prog-row">
+                  <span>Progreso</span>
+                  <span data-palier-prog-text>0 / 6 lecciones</span>
+                </div>
+                <div class="ac-mini-track">
+                  <div class="ac-mini-fill" data-palier-prog-fill></div>
+                </div>
+              </div>
+
+              <details class="ac-lesson-preview">
+                <summary>Ver las 6 lecciones</summary>
+                <ul class="ac-lesson-list">
+                <li data-lesson-item data-lnum="1.1" data-ltitle="¿Por qué Bitcoin?" data-lfocus="Génesis, 21 millones de unidades y soberanía monetaria." data-ldur="4 min">
+                  <span class="ac-lnum">1.1</span>
+                  <span class="ac-ltitle">¿Por qué Bitcoin?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="1.2" data-ltitle="¿Qué es una blockchain?" data-lfocus="Registro público inmutable, bloques encadenados y verificación independiente." data-ldur="5 min">
+                  <span class="ac-lnum">1.2</span>
+                  <span class="ac-ltitle">¿Qué es una blockchain?</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="1.3" data-ltitle="¿Quién hace funcionar Bitcoin?" data-lfocus="Nodos, mineros, prueba de trabajo y consenso descentralizado." data-ldur="5 min">
+                  <span class="ac-lnum">1.3</span>
+                  <span class="ac-ltitle">¿Quién hace funcionar Bitcoin?</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="1.4" data-ltitle="¿Qué significa poseer Bitcoin?" data-lfocus="La regla de oro: poseer la clave privada, no un saldo mostrado en una web." data-ldur="4 min">
+                  <span class="ac-lnum">1.4</span>
+                  <span class="ac-ltitle">¿Qué significa poseer Bitcoin?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="1.5" data-ltitle="Clave privada, clave pública y dirección" data-lfocus="Analogía del buzón de correo y firma criptográfica." data-ldur="5 min">
+                  <span class="ac-lnum">1.5</span>
+                  <span class="ac-ltitle">Clave privada, clave pública y dirección</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="1.6" data-ltitle="¿Cómo funciona una transacción Bitcoin?" data-lfocus="Entradas y salidas (UTXO), mempool, comisiones y confirmaciones." data-ldur="5 min">
+                  <span class="ac-lnum">1.6</span>
+                  <span class="ac-ltitle">¿Cómo funciona una transacción Bitcoin?</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                </ul>
+              </details>
+
+              <div class="ac-palier-foot">
+                <a class="btn-gold" href="test-academy-palier-1-v3.html" data-palier-cta>Empezar el Nivel 1</a>
+                <a class="ac-tool-link" href="test-academy-palier-1-v3.html#simulateur-blockchain">Probar el simulador SHA-256</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ac-palier-card" data-palier-card="p2" data-level="intermediaire" data-palier-name="Nivel 2" data-palier-href="test-academy-palier-2-v3.html">
+            <div class="ac-palier-media">
+              <img src="../assets/accueil-v3/academy/img/palier_2_wallet.svg" alt="Hardware Wallet y llaves criptográficas — Nivel 2 Autónomo" width="1536" height="864" loading="lazy">
+              <div class="ac-palier-badges">
+                <span class="ac-badge ac-badge--dark">Nivel 2 · Autónomo</span>
+                <span class="ac-badge ac-badge--live">Disponible · Empezar</span>
+              </div>
+            </div>
+
+            <div class="ac-palier-body">
+              <p class="ac-palier-kicker">Nivel 2 · 6 lecciones · ~27 min</p>
+              <h3>Comprender tu wallet</h3>
+              <p class="ac-palier-tagline">Pasar de simple cliente de una plataforma a verdadero propietario gracias al tipo de monedero adecuado.</p>
+
+              <div class="ac-palier-sim">
+                <strong>Taller interactivo:</strong> Asistente interactivo «¿Qué wallet para mi perfil?»: 4 preguntas sencillas para recomendar una configuración adaptada.
+              </div>
+
+              <div class="ac-palier-prog">
+                <div class="ac-palier-prog-row">
+                  <span>Progreso</span>
+                  <span data-palier-prog-text>0 / 6 lecciones</span>
+                </div>
+                <div class="ac-mini-track">
+                  <div class="ac-mini-fill" data-palier-prog-fill></div>
+                </div>
+              </div>
+
+              <details class="ac-lesson-preview">
+                <summary>Ver las 6 lecciones</summary>
+                <ul class="ac-lesson-list">
+                <li data-lesson-item data-lnum="2.1" data-ltitle="¿Qué es un wallet?" data-lfocus="Un llavero de claves, no una cartera que guarda monedas." data-ldur="4 min">
+                  <span class="ac-lnum">2.1</span>
+                  <span class="ac-ltitle">¿Qué es un wallet?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="2.2" data-ltitle="¿Dónde están realmente tus bitcoins?" data-lfocus="En la blockchain, accesibles únicamente mediante tu firma." data-ldur="4 min">
+                  <span class="ac-lnum">2.2</span>
+                  <span class="ac-ltitle">¿Dónde están realmente tus bitcoins?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="2.3" data-ltitle="¿Exchange o wallet personal?" data-lfocus="Comparativa entre sencillez y riesgo de contraparte." data-ldur="5 min">
+                  <span class="ac-lnum">2.3</span>
+                  <span class="ac-ltitle">¿Exchange o wallet personal?</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="2.4" data-ltitle="¿Cómo funciona un Hardware Wallet?" data-lfocus="Chip seguro sin conexión y firma aislada." data-ldur="5 min">
+                  <span class="ac-lnum">2.4</span>
+                  <span class="ac-ltitle">¿Cómo funciona un Hardware Wallet?</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="2.5" data-ltitle="¿Cómo funciona un Ledger?" data-lfocus="Ejemplo práctico de uso y verificación en pantalla." data-ldur="5 min">
+                  <span class="ac-lnum">2.5</span>
+                  <span class="ac-ltitle">¿Cómo funciona un Ledger?</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="2.6" data-ltitle="¿Qué ocurre si desaparece tu Hardware Wallet?" data-lfocus="Pérdida, avería o robo: el dispositivo es reemplazable, la semilla no." data-ldur="4 min">
+                  <span class="ac-lnum">2.6</span>
+                  <span class="ac-ltitle">¿Qué ocurre si desaparece tu Hardware Wallet?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                </ul>
+              </details>
+
+              <div class="ac-palier-foot">
+                <a class="btn-gold" href="test-academy-palier-2-v3.html" data-palier-cta>Empezar el Nivel 2</a>
+                <a class="ac-tool-link" href="test-academy-palier-2-v3.html#assistant-wallet">Abrir el asistente wallet</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ac-palier-card" data-palier-card="p3" data-level="intermediaire" data-palier-name="Nivel 3" data-palier-href="test-academy-palier-3-v3.html">
+            <div class="ac-palier-media">
+              <img src="../assets/accueil-v3/academy/img/palier_3_seed.svg" alt="Codificación binaria BIP39 de 11 bits en latón — Nivel 3 Guardián" width="1536" height="864" loading="lazy">
+              <div class="ac-palier-badges">
+                <span class="ac-badge ac-badge--dark">Nivel 3 · Guardián</span>
+                <span class="ac-badge ac-badge--live">Disponible · Empezar</span>
+              </div>
+            </div>
+
+            <div class="ac-palier-body">
+              <p class="ac-palier-kicker">Nivel 3 · 8 lecciones · ~37 min</p>
+              <h3>Dominar tu seed y BIP39</h3>
+              <p class="ac-palier-tagline">Comprender la mecánica matemática de las 12/24 palabras, del binario de 11 bits y de la restauración universal.</p>
+
+              <div class="ac-palier-sim">
+                <strong>Taller interactivo:</strong> Minilaboratorio de 11 bits y Checksum conectado directamente a las herramientas BIP39, Binario y Visualizador de 24 palabras.
+              </div>
+
+              <div class="ac-palier-prog">
+                <div class="ac-palier-prog-row">
+                  <span>Progreso</span>
+                  <span data-palier-prog-text>0 / 8 lecciones</span>
+                </div>
+                <div class="ac-mini-track">
+                  <div class="ac-mini-fill" data-palier-prog-fill></div>
+                </div>
+              </div>
+
+              <details class="ac-lesson-preview">
+                <summary>Ver las 8 lecciones</summary>
+                <ul class="ac-lesson-list">
+                <li data-lesson-item data-lnum="3.1" data-ltitle="¿Qué es una seed phrase?" data-lfocus="La llave maestra que regenera el conjunto de tus cuentas." data-ldur="4 min">
+                  <span class="ac-lnum">3.1</span>
+                  <span class="ac-ltitle">¿Qué es una seed phrase?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="3.2" data-ltitle="¿De dónde salen las 12 o 24 palabras?" data-lfocus="Entropía de 128 o 256 bits traducida a palabras legibles." data-ldur="5 min">
+                  <span class="ac-lnum">3.2</span>
+                  <span class="ac-ltitle">¿De dónde salen las 12 o 24 palabras?</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="3.3" data-ltitle="Comprender BIP39" data-lfocus="El estándar abierto compatible con todos los wallets serios." data-ldur="5 min">
+                  <span class="ac-lnum">3.3</span>
+                  <span class="ac-ltitle">Comprender BIP39</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="3.4" data-ltitle="Las 2 048 palabras BIP39" data-lfocus="Por qué bastan las 4 primeras letras y por qué la lista es en inglés." data-ldur="4 min">
+                  <span class="ac-lnum">3.4</span>
+                  <span class="ac-ltitle">Las 2 048 palabras BIP39</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="3.5" data-ltitle="Comprender los 11 bits" data-lfocus="2¹¹ = 2 048: el puente directo entre una palabra y el punzonado SATONA." data-ldur="5 min">
+                  <span class="ac-lnum">3.5</span>
+                  <span class="ac-ltitle">Comprender los 11 bits</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="3.6" data-ltitle="Comprender el checksum" data-lfocus="La suma de comprobación integrada en la última palabra para detectar errores." data-ldur="4 min">
+                  <span class="ac-lnum">3.6</span>
+                  <span class="ac-ltitle">Comprender el checksum</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="3.7" data-ltitle="Crear una seed sin conexión" data-lfocus="Buenas prácticas de generación sin dispositivos conectados." data-ldur="5 min">
+                  <span class="ac-lnum">3.7</span>
+                  <span class="ac-ltitle">Crear una seed sin conexión</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="3.8" data-ltitle="Restaurar un wallet" data-lfocus="Procedimiento paso a paso y prueba de restauración sin riesgo." data-ldur="5 min">
+                  <span class="ac-lnum">3.8</span>
+                  <span class="ac-ltitle">Restaurar un wallet</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                </ul>
+              </details>
+
+              <div class="ac-palier-foot">
+                <a class="btn-gold" href="test-academy-palier-3-v3.html" data-palier-cta>Empezar el Nivel 3</a>
+                <a class="ac-tool-link" href="test-academy-palier-3-v3.html#labo-11-bits">Abrir el minilabo 11 bits</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ac-palier-card" data-palier-card="p4" data-level="avance" data-palier-name="Nivel 4" data-palier-href="test-academy-palier-4-v3.html">
+            <div class="ac-palier-media">
+              <img src="../assets/accueil-v3/academy/img/palier_4_protection.svg" alt="Resistencia al fuego y al agua del latón macizo — Nivel 4 Inalterable" width="1536" height="864" loading="lazy">
+              <div class="ac-palier-badges">
+                <span class="ac-badge ac-badge--dark">Nivel 4 · Inalterable</span>
+                <span class="ac-badge ac-badge--live">Disponible · Empezar</span>
+              </div>
+            </div>
+
+            <div class="ac-palier-body">
+              <p class="ac-palier-kicker">Nivel 4 · 6 lecciones · ~28 min</p>
+              <h3>Proteger tu seed de por vida</h3>
+              <p class="ac-palier-tagline">Resistir al fuego, al agua, al tiempo y a los errores humanos: el núcleo físico del ecosistema SATONA.</p>
+
+              <div class="ac-palier-sim">
+                <strong>Taller interactivo:</strong> Simulador «Crash-test de copia de seguridad»: compara papel, USB, nube y pieza de latón SATONA frente a 6 siniestros.
+              </div>
+
+              <div class="ac-palier-prog">
+                <div class="ac-palier-prog-row">
+                  <span>Progreso</span>
+                  <span data-palier-prog-text>0 / 6 lecciones</span>
+                </div>
+                <div class="ac-mini-track">
+                  <div class="ac-mini-fill" data-palier-prog-fill></div>
+                </div>
+              </div>
+
+              <details class="ac-lesson-preview">
+                <summary>Ver las 6 lecciones</summary>
+                <ul class="ac-lesson-list">
+                <li data-lesson-item data-lnum="4.1" data-ltitle="¿Por qué hacer una copia de seguridad de tu seed?" data-lfocus="Las causas reales de pérdida definitiva de fondos." data-ldur="4 min">
+                  <span class="ac-lnum">4.1</span>
+                  <span class="ac-ltitle">¿Por qué hacer una copia de seguridad de tu seed?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="4.2" data-ltitle="Papel frente a metal" data-lfocus="Durabilidad, legibilidad tras décadas y límites del papel." data-ldur="5 min">
+                  <span class="ac-lnum">4.2</span>
+                  <span class="ac-ltitle">Papel frente a metal</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="4.3" data-ltitle="Fuego, agua, corrosión y tiempo" data-lfocus="Temperaturas de incendio doméstico, oxidación y latón macizo (≈ 930 °C)." data-ldur="5 min">
+                  <span class="ac-lnum">4.3</span>
+                  <span class="ac-ltitle">Fuego, agua, corrosión y tiempo</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="4.4" data-ltitle="¿Dónde guardar tu copia de seguridad?" data-lfocus="Discreción, acceso controlado y trampas de los escondites obvios." data-ldur="5 min">
+                  <span class="ac-lnum">4.4</span>
+                  <span class="ac-ltitle">¿Dónde guardar tu copia de seguridad?</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="4.5" data-ltitle="¿Una copia o varias?" data-lfocus="Equilibrio entre redundancia geográfica y superficie de exposición." data-ldur="4 min">
+                  <span class="ac-lnum">4.5</span>
+                  <span class="ac-ltitle">¿Una copia o varias?</span>
+                  <span class="ac-ldur">4 min</span>
+                </li>
+                <li data-lesson-item data-lnum="4.6" data-ltitle="Los errores que nunca debes cometer" data-lfocus="Fotos, nube, falsos soportes técnicos y compartir palabras." data-ldur="5 min">
+                  <span class="ac-lnum">4.6</span>
+                  <span class="ac-ltitle">Los errores que nunca debes cometer</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                </ul>
+              </details>
+
+              <div class="ac-palier-foot">
+                <a class="btn-gold" href="test-academy-palier-4-v3.html" data-palier-cta>Empezar el Nivel 4</a>
+                <a class="ac-tool-link" href="test-academy-palier-4-v3.html#crashtest-sauvegarde">Lanzar el crash-test</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ac-palier-card" data-palier-card="p5" data-level="avance" data-palier-name="Nivel 5" data-palier-href="test-academy-palier-5-v3.html">
+            <div class="ac-palier-media">
+              <img src="../assets/accueil-v3/academy/img/palier_5_souverain.svg" alt="Arquitectura soberana y multisig — Nivel 5 Soberano" width="1536" height="864" loading="lazy">
+              <div class="ac-palier-badges">
+                <span class="ac-badge ac-badge--dark">Nivel 5 · Soberano</span>
+                <span class="ac-badge ac-badge--live">Disponible · Empezar</span>
+              </div>
+            </div>
+
+            <div class="ac-palier-body">
+              <p class="ac-palier-kicker">Nivel 5 · 6 lecciones · ~35 min</p>
+              <h3>Arquitectura y transmisión</h3>
+              <p class="ac-palier-tagline">Dar el salto a una seguridad patrimonial: passphrase, derivación, multisig, herencia y modelo de amenazas.</p>
+
+              <div class="ac-palier-sim">
+                <strong>Taller interactivo:</strong> Constructor de modelo de amenazas: marca tu patrimonio, tu entorno y tu horizonte para generar un plan de seguridad claro.
+              </div>
+
+              <div class="ac-palier-prog">
+                <div class="ac-palier-prog-row">
+                  <span>Progreso</span>
+                  <span data-palier-prog-text>0 / 6 lecciones</span>
+                </div>
+                <div class="ac-mini-track">
+                  <div class="ac-mini-fill" data-palier-prog-fill></div>
+                </div>
+              </div>
+
+              <details class="ac-lesson-preview">
+                <summary>Ver las 6 lecciones</summary>
+                <ul class="ac-lesson-list">
+                <li data-lesson-item data-lnum="5.1" data-ltitle="Passphrase BIP39 (la 25.ª palabra)" data-lfocus="Wallet oculto, protección frente al robo físico y riesgo de olvido." data-ldur="6 min">
+                  <span class="ac-lnum">5.1</span>
+                  <span class="ac-ltitle">Passphrase BIP39 (la 25.ª palabra)</span>
+                  <span class="ac-ldur">6 min</span>
+                </li>
+                <li data-lesson-item data-lnum="5.2" data-ltitle="BIP32: la derivación jerárquica" data-lfocus="Cómo una sola seed genera un árbol infinito de claves." data-ldur="6 min">
+                  <span class="ac-lnum">5.2</span>
+                  <span class="ac-ltitle">BIP32: la derivación jerárquica</span>
+                  <span class="ac-ldur">6 min</span>
+                </li>
+                <li data-lesson-item data-lnum="5.3" data-ltitle="BIP44 y las rutas de derivación" data-lfocus="Multicuenta, multimoneda y compatibilidad entre softwares." data-ldur="5 min">
+                  <span class="ac-lnum">5.3</span>
+                  <span class="ac-ltitle">BIP44 y las rutas de derivación</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="5.4" data-ltitle="Multisig (multifirma 2 de 3)" data-lfocus="Eliminar el punto único de fallo sin complicar la recuperación." data-ldur="6 min">
+                  <span class="ac-lnum">5.4</span>
+                  <span class="ac-ltitle">Multisig (multifirma 2 de 3)</span>
+                  <span class="ac-ldur">6 min</span>
+                </li>
+                <li data-lesson-item data-lnum="5.5" data-ltitle="Herencia y transmisión" data-lfocus="Transmitir sin exponer en vida: protocolo documentado para tus seres queridos." data-ldur="6 min">
+                  <span class="ac-lnum">5.5</span>
+                  <span class="ac-ltitle">Herencia y transmisión</span>
+                  <span class="ac-ldur">6 min</span>
+                </li>
+                <li data-lesson-item data-lnum="5.6" data-ltitle="Construir tu modelo de amenazas" data-lfocus="Adaptar la complejidad a tu situación real (ni demasiado poco ni un sistema inmanejable)." data-ldur="6 min">
+                  <span class="ac-lnum">5.6</span>
+                  <span class="ac-ltitle">Construir tu modelo de amenazas</span>
+                  <span class="ac-ldur">6 min</span>
+                </li>
+                </ul>
+              </details>
+
+              <div class="ac-palier-foot">
+                <a class="btn-gold" href="test-academy-palier-5-v3.html" data-palier-cta>Empezar el Nivel 5</a>
+                <a class="ac-tool-link" href="test-academy-palier-5-v3.html#constructeur-menace">Construir mi plan</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ac-palier-card" data-palier-card="p6" data-level="trading" data-palier-name="Nivel 6" data-palier-href="test-academy-palier-6-v3.html">
+            <div class="ac-palier-media">
+              <img src="../assets/accueil-v3/academy/img/palier_6_trading.svg" alt="Velas japonesas y gestión del riesgo — Nivel 6 Trader experimentado" width="1536" height="864" loading="lazy">
+              <div class="ac-palier-badges">
+                <span class="ac-badge ac-badge--dark">Nivel 6 · Trader experimentado</span>
+                <span class="ac-badge ac-badge--live">Disponible · Final</span>
+              </div>
+            </div>
+
+            <div class="ac-palier-body">
+              <p class="ac-palier-kicker">Nivel 6 · 8 lecciones · ~43 min</p>
+              <h3>Comprender los mercados y el trading</h3>
+              <p class="ac-palier-tagline">Leer un gráfico, dominar las órdenes, gestionar el riesgo como un profesional y evitar las trampas que arruinan al 90 % de los principiantes.</p>
+
+              <div class="ac-palier-sim">
+                <strong>Taller interactivo:</strong> Laboratorio de Trading 100 % local (calculadora de tamaño de posición, R:R y liquidación + lector de velas y libro de órdenes) + Certificado SVG descargable.
+              </div>
+
+              <div class="ac-palier-prog">
+                <div class="ac-palier-prog-row">
+                  <span>Progreso</span>
+                  <span data-palier-prog-text>0 / 8 lecciones</span>
+                </div>
+                <div class="ac-mini-track">
+                  <div class="ac-mini-fill" data-palier-prog-fill></div>
+                </div>
+              </div>
+
+              <details class="ac-lesson-preview">
+                <summary>Ver las 8 lecciones</summary>
+                <ul class="ac-lesson-list">
+                <li data-lesson-item data-lnum="6.1" data-ltitle="Cómo funciona un mercado cripto: libro de órdenes y liquidez" data-lfocus="Compradores (bid), vendedores (ask), Spread, slippage y profundidad de libro." data-ldur="5 min">
+                  <span class="ac-lnum">6.1</span>
+                  <span class="ac-ltitle">Cómo funciona un mercado cripto: libro de órdenes y liquidez</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="6.2" data-ltitle="Órdenes Market, Limit y Stop-Loss: operar con método" data-lfocus="Elegir el tipo de orden adecuado, evitar comisiones taker innecesarias y proteger una posición." data-ldur="5 min">
+                  <span class="ac-lnum">6.2</span>
+                  <span class="ac-ltitle">Órdenes Market, Limit y Stop-Loss: operar con método</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="6.3" data-ltitle="Leer un gráfico de velas japonesas" data-lfocus="Apertura, cierre, mechas y marcos temporales (15m, 4H, Diario, Semanal)." data-ldur="6 min">
+                  <span class="ac-lnum">6.3</span>
+                  <span class="ac-ltitle">Leer un gráfico de velas japonesas</span>
+                  <span class="ac-ldur">6 min</span>
+                </li>
+                <li data-lesson-item data-lnum="6.4" data-ltitle="Tendencias, soportes, resistencias y volumen" data-lfocus="Identificar la estructura de mercado sin apilar 15 indicadores inútiles." data-ldur="6 min">
+                  <span class="ac-lnum">6.4</span>
+                  <span class="ac-ltitle">Tendencias, soportes, resistencias y volumen</span>
+                  <span class="ac-ldur">6 min</span>
+                </li>
+                <li data-lesson-item data-lnum="6.5" data-ltitle="Ciclos de Bitcoin, Halving y psicología de mercado" data-lfocus="Acumulación, euforia y capitulación: entender en qué fase del ciclo nos encontramos." data-ldur="5 min">
+                  <span class="ac-lnum">6.5</span>
+                  <span class="ac-ltitle">Ciclos de Bitcoin, Halving y psicología de mercado</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="6.6" data-ltitle="Gestión del riesgo: el verdadero secreto de los traders que perduran" data-lfocus="Regla del 1–2 % por operación, cálculo de tamaño de posición y ratio Riesgo/Beneficio (R:R)." data-ldur="6 min">
+                  <span class="ac-lnum">6.6</span>
+                  <span class="ac-ltitle">Gestión del riesgo: el verdadero secreto de los traders que perduran</span>
+                  <span class="ac-ldur">6 min</span>
+                </li>
+                <li data-lesson-item data-lnum="6.7" data-ltitle="DCA, Swing o Trading activo: trazar un plan realista" data-lfocus="Elegir una estrategia compatible con tu tiempo libre y tus emociones." data-ldur="5 min">
+                  <span class="ac-lnum">6.7</span>
+                  <span class="ac-ltitle">DCA, Swing o Trading activo: trazar un plan realista</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                <li data-lesson-item data-lnum="6.8" data-ltitle="Las trampas que queman una cuenta: apalancamiento, FOMO y estafas" data-lfocus="Liquidaciones, sobreoperativa, señales de pago dudosas y resguardo de beneficios en pieza SATONA." data-ldur="5 min">
+                  <span class="ac-lnum">6.8</span>
+                  <span class="ac-ltitle">Las trampas que queman una cuenta: apalancamiento, FOMO y estafas</span>
+                  <span class="ac-ldur">5 min</span>
+                </li>
+                </ul>
+              </details>
+
+              <div class="ac-palier-foot">
+                <a class="btn-gold" href="test-academy-palier-6-v3.html" data-palier-cta>Empezar el Nivel 6</a>
+                <a class="ac-tool-link" href="test-academy-palier-6-v3.html#labo-trading">Abrir el Laboratorio Trading</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE TOOLS ALREADY OPEN ==================== -->
+    <section class="ac-section" style="border-top:1px solid var(--border-subtle);background:var(--bg-obsidian);">
+      <div class="v3-container">
+        <div class="ac-section-head">
+          <div>
+            <p class="eyebrow">LABORATORIO DE ACCESO LIBRE</p>
+            <h2>Herramientas interactivas ya disponibles</h2>
+            <p class="ac-section-sub">Practica hoy mismo con nuestras herramientas 100 % locales, conectadas directamente a los 7 niveles del recorrido.</p>
+          </div>
+        </div>
+
+        <div class="ac-tools-grid">
+          <a class="ac-tool-card" href="test-bip39-v3.html">
+            <span class="ac-tool-tag">Estándar · Nivel 3</span>
+            <h3>Explorador BIP39</h3>
+            <p>Recorre las 2 048 palabras oficiales, filtra de la A a la Z y visualiza al instante el índice y los 11 bits de cada palabra.</p>
+            <span class="ac-tool-cta">Abrir el explorador →</span>
+          </a>
+
+          <a class="ac-tool-card" href="test-binary-v3.html">
+            <span class="ac-tool-tag">Codificación · Nivel 3</span>
+            <h3>Código binario de 11 bits</h3>
+            <p>Convertidor bidireccional: escribe una palabra o haz clic en las 11 casillas (1024 a 1) para dominar el sistema binario.</p>
+            <span class="ac-tool-cta">Abrir el convertidor →</span>
+          </a>
+
+          <a class="ac-tool-card" href="test-visualizer-v3.html">
+            <span class="ac-tool-tag">Simulación · Nivel 3–4</span>
+            <h3>Visualizador de 24 palabras</h3>
+            <p>Visualiza el resultado en el anverso (1–12) y el reverso (13–24) de una frase de ejemplo sobre la pieza SATONA, con zoom interactivo.</p>
+            <span class="ac-tool-cta">Abrir el visualizador →</span>
+          </a>
+
+          <a class="ac-tool-card" href="test-security-v3.html">
+            <span class="ac-tool-tag">Buenas prácticas · Nivel 4</span>
+            <h3>Guía de Seguridad</h3>
+            <p>Reglas de oro sin conexión, resistencia del latón macizo (≈ 930 °C) y lista de comprobación en 6 pasos antes de punzonar tu pieza.</p>
+            <span class="ac-tool-cta">Leer la guía →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA COFFRET ==================== -->
+    <section class="p3-cta-band">
+      <div class="v3-container">
+        <div class="p3-cta-box">
+          <div class="p3-cta-copy">
+            <p class="eyebrow">DE LA TEORÍA AL LATÓN MACIZO</p>
+            <h2>¿Listo para proteger tu propia frase BIP39 sin conexión?</h2>
+            <p>Cuando pases a tu propio wallet, el kit SATONA Genesis Edition te permite punzonar tus 12 o 24 palabras en latón macizo, sin ninguna electrónica.</p>
+          </div>
+          <div class="p3-cta-actions">
+            <a class="btn-glass" href="test-academy-palier-0-v3.html">Empezar el Nivel 0</a>
+            <a class="btn-gold" href="test-product-v3.html">Descubrir el kit · 49,90 €</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== UNIFIED FOOTER (ES) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Copia de seguridad física BIP39 en latón macizo. Diseñada sin conexión en Europa para resistir al fuego, al agua y al paso de las décadas.</p>
+        </div>
+
+        <nav aria-label="Explorar">
+          <h2>EXPLORAR</h2>
+          <a href="test-accueil-v3.html">Inicio</a>
+          <a href="test-howitworks-v3.html">Cómo funciona</a>
+          <a href="test-product-v3.html">El Kit</a>
+          <a href="test-academy-v3.html" aria-current="page">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Herramientas y seguridad">
+          <h2>HERRAMIENTAS Y SEGURIDAD</h2>
+          <a href="test-bip39-v3.html">Lista BIP39</a>
+          <a href="test-binary-v3.html">Código binario</a>
+          <a href="test-visualizer-v3.html">Visualizador</a>
+          <a href="test-security-v3.html">Seguridad</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>¿NECESITAS AYUDA?</h2>
+          <p style="margin:0;">¿Alguna duda sobre tu estuche, el punzonado o tu pedido?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Descargar el PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Información legal">
+          <h2>LEGAL</h2>
+          <a href="test-legal-v3.html">Aviso legal</a>
+          <a href="test-privacy-v3.html">Política de privacidad</a>
+          <a href="test-terms-v3.html">Condiciones generales de venta</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Todos los derechos reservados. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Idioma">
+        <a href="../test-academy-v3.html" lang="en">EN</a>
+        <a href="../fr/test-academy-v3.html" lang="fr">FR</a>
+        <a href="../de/test-academy-v3.html" lang="de">DE</a>
+        <a href="../it/test-academy-v3.html" lang="it">IT</a>
+        <a href="./test-academy-v3.html" lang="es" aria-current="true">ES</a>
+      </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../assets/accueil-v3/i18n/es.js"></script>
+  <script defer src="../assets/accueil-v3/v3.js"></script>
+  <script defer src="../assets/accueil-v3/academy-v3.js"></script>
+</body>
+</html>

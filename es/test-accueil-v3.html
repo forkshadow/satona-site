@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SATONA Genesis Edition — Copia de seguridad BIP39 en latón macizo</title>
+  <meta name="description" content="Codifica tu frase de recuperación BIP39 de 24 palabras en binario de 11 bits sobre una pieza de latón macizo (Ø 40 mm × 3 mm, 31 g, ≈ 930 °C). 100 % sin conexión, mecánica, hecha para atravesar décadas.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · ES) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Inicio">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navegación principal">
+        <a href="test-accueil-v3.html" aria-current="page">Inicio</a>
+        <a href="test-howitworks-v3.html">Cómo funciona</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html">Seguridad</a>
+        <a href="test-product-v3.html">El Kit</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy" href="test-academy-v3.html">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Idioma">
+        <a href="../test-accueil-v3.html" lang="en">EN</a>
+        <a href="../fr/test-accueil-v3.html" lang="fr">FR</a>
+        <a href="../de/test-accueil-v3.html" lang="de">DE</a>
+        <a href="../it/test-accueil-v3.html" lang="it">IT</a>
+        <a href="./test-accueil-v3.html" lang="es" aria-current="true">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Pedir</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Abrir el menú" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html" aria-current="page">Inicio</a>
+    <a href="test-howitworks-v3.html">Cómo funciona</a>
+    <a href="test-bip39-v3.html">BIP39</a>
+    <a href="test-security-v3.html">Seguridad</a>
+    <a href="test-product-v3.html">El Kit</a>
+    <a href="test-faq-v3.html">FAQ</a>
+    <a href="test-academy-v3.html" class="text-gold">SATONA ACADEMY</a>
+  </div>
+
+  <main>
+
+    <!-- ==================== 1. FULL-SCREEN HERO + SCROLL-LIT MANIFESTO ==================== -->
+    <section class="hero-stage" id="top">
+      <div class="hero-backdrop" aria-hidden="true">
+        <picture class="hero-media">
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/01_hero_mobile.svg">
+          <img src="../assets/accueil-v3/img/01_hero_desktop.svg" alt="Pieza SATONA Genesis Edition en latón macizo, punzón automático y estuche magnético" fetchpriority="high">
+        </picture>
+        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
+        <canvas id="emberCanvas"></canvas>
+        <div class="hero-scrim-base"></div>
+        <div class="hero-scrim-scroll"></div>
+      </div>
+
+      <div class="hero-foreground">
+        <div class="v3-container hero-screen">
+          <div class="hero-copy">
+            <p class="eyebrow">SATONA · GENESIS EDITION</p>
+            <h1 class="hero-title">Tus palabras se desvanecen.<br><span class="text-gold">Tu copia permanece.</span></h1>
+            <p class="hero-subtitle">Codifica tus 24 palabras BIP39 en binario sobre una pieza de latón macizo. Sin conexión, mecánica, diseñada para atravesar las décadas.</p>
+            <div class="hero-actions">
+              <a class="btn-gold" href="test-product-v3.html">Pedir · 49,90 €</a>
+              <a class="btn-glass" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Ver el vídeo</a>
+            </div>
+          </div>
+
+          <div class="hero-scroll-cue" aria-hidden="true">
+            <span>Desliza hacia abajo</span>
+            <span class="arrow">↓</span>
+          </div>
+        </div>
+
+        <div class="v3-container manifesto-screen">
+          <div class="manifesto-inner">
+            <p class="manifesto-line">El papel se degrada. Las herramientas en línea crean exposición. <em>El latón macizo permanece.</em></p>
+            <p class="manifesto-line">Ninguna palabra aparece jamás sobre la pieza: solo un <em>código binario universal de 11 bits</em>, marcado definitivamente en el metal.</p>
+            <p class="manifesto-line">Una copia de seguridad física sin conexión, concebida con la precisión de un <em>instrumento de relojería</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CHAPITRE 01 — LA PIÈCE EN LAITON MASSIF ==================== -->
+    <section class="showcase showcase--left" id="piece">
+      <div class="showcase-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/02_piece_macro_mobile.svg">
+          <img src="../assets/accueil-v3/img/02_piece_macro_desktop.svg" alt="Primer plano macro de la pieza SATONA de latón macizo de 40 mm por 3 mm">
+        </picture>
+      </div>
+
+      <div class="v3-container showcase-content">
+        <div class="showcase-panel">
+          <p class="eyebrow">01 — LA PIEZA</p>
+          <h2 class="section-title">Latón macizo.<br>Precisión relojera.</h2>
+          <p class="section-lead">Mecanizada en un disco de latón macizo de 3 mm de grosor, la pieza SATONA reúne hasta 24 palabras BIP39 —12 en el anverso, 12 en el reverso— en un formato compacto, discreto e inalterable.</p>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <span class="spec-val">Ø 40 mm</span>
+              <span class="spec-label">Diámetro de la pieza</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">3 mm</span>
+              <span class="spec-label">Grosor en latón macizo</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">31 g</span>
+              <span class="spec-label">Peso de la pieza</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">24 palabras</span>
+              <span class="spec-label">12 anverso · 12 reverso</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CHAPITRE 02 — RÉSISTANCE EXTRÊME ==================== -->
+    <section class="showcase showcase--left" id="resistance">
+      <div class="showcase-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/03_resistance_mobile.svg">
+          <img src="../assets/accueil-v3/img/03_resistance_desktop.svg" alt="Pieza SATONA en latón macizo frente al agua y la roca oscura">
+        </picture>
+      </div>
+
+      <div class="v3-container showcase-content">
+        <div class="showcase-panel">
+          <p class="eyebrow">02 — RESISTENCIA</p>
+          <h2 class="section-title">Concebida para resistir<br>a los elementos.</h2>
+          <p class="section-lead">Una copia física diseñada para resistir el fuego, la corrosión, los impactos y el paso del tiempo, tanto al aire libre como en inmersión prolongada.</p>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <span class="spec-val">≈ 930 °C</span>
+              <span class="spec-label">Punto de fusión del latón</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">≈ 100 MPa</span>
+              <span class="spec-label">Resistencia a impactos y aplastamiento</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">Anticorrosión</span>
+              <span class="spec-label">El latón no se oxida como el hierro</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">0 electrónica</span>
+              <span class="spec-label">Sin pilas ni chips, 100 % sin conexión</span>
+            </div>
+          </div>
+
+          <p class="illustration-caption">Imagen ilustrativa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CHAPITRE 03 — LE PRINCIPE BIP39 EN BINAIRE ==================== -->
+    <section class="bip39-section" id="bip39">
+      <div class="v3-container">
+        <div class="bip39-header">
+          <p class="eyebrow">03 — EL PRINCIPIO BIP39</p>
+          <h2 class="section-title">Cada palabra se vuelve un código.<br><span class="text-gold">Nunca información legible.</span></h2>
+          <p class="section-lead" style="margin-bottom:0;">El estándar BIP39 se apoya en una lista inmutable de 2 048 palabras numeradas de 0000 a 2047. Cada posición se expresa en 11 bits: solo marcas los «1», nunca la palabra en sí.</p>
+        </div>
+
+        <div class="bip39-grid">
+          <!-- Left: Macro photo of real punched dimples + 3 steps -->
+          <div>
+            <div class="macro-frame">
+              <picture>
+                <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/04_gravure_macro_mobile.svg">
+                <img src="../assets/accueil-v3/img/04_gravure_macro_desktop.svg" alt="Primer plano macro de las casillas grabadas y los impactos punzonados en el latón">
+              </picture>
+              <div class="macro-legend">
+                <span>Lectura binaria directa en 11 casillas</span>
+                <div class="macro-legend-pills">
+                  <span class="dot-legend"><i class="dot-cell"></i> Casilla vacía = 0</span>
+                  <span class="dot-legend"><i class="dot-cell dot-cell--punched"></i> Casilla marcada = 1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="steps-trio">
+              <div class="step-card">
+                <span class="step-card-num">01 · CONVERTIR</span>
+                <strong>Índice en 11 bits</strong>
+                <p>Localiza la posición binaria de la palabra en la lista oficial BIP39 (0000 a 2047).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-card-num">02 · PUNZONAR LOS «1»</span>
+                <strong>Marca permanente</strong>
+                <p>Marca únicamente las casillas correspondientes a 1 con el punzón automático.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-card-num">03 · CUSTODIAR</span>
+                <strong>Sin conexión</strong>
+                <p>Comprueba cada línea y guarda la pieza en un lugar discreto y seguro.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live 0000 -> 2047 Watchmaking Reel + 11-bit brass strip -->
+          <div class="reel-instrument" id="reelInstrument">
+            <div class="reel-topbar">
+              <div class="reel-title">
+                <span class="reel-pulse" aria-hidden="true"></span>
+                <span>LISTA BIP39 · 0000 → 2047</span>
+              </div>
+              <button class="reel-toggle" type="button" id="reelToggle">❚❚ Pausa</button>
+            </div>
+
+            <div class="reel-viewport" aria-live="off">
+              <div class="reel-loupe" aria-hidden="true"></div>
+              <div class="reel-rows" id="reelRows"></div>
+            </div>
+
+            <div class="punch-strip-box">
+              <div class="punch-strip-head">
+                <div class="punch-active-word" id="punchActiveWord"><span>#1491</span>RIVER</div>
+                <div class="punch-active-count" id="punchActiveCount">6 casillas por punzonar</div>
+              </div>
+              <div class="punch-cells" id="punchCells"></div>
+            </div>
+
+            <div class="reel-controls">
+              <div class="reel-search-row">
+                <input class="reel-input" id="reelSearch" type="text" autocomplete="off" spellcheck="false" placeholder="Probar una palabra BIP39 o índice (ej.: river, 0000, zoo)" aria-label="Probar una palabra BIP39">
+              </div>
+              <div class="reel-samples">
+                <button class="sample-btn" type="button" data-word="abandon">0000 · ABANDON</button>
+                <button class="sample-btn" type="button" data-word="candle">0265 · CANDLE</button>
+                <button class="sample-btn" type="button" data-word="river">1491 · RIVER</button>
+                <button class="sample-btn" type="button" data-word="zoo">2047 · ZOO</button>
+              </div>
+              <p class="reel-note">Demostración 100 % local en tu navegador (cero envíos por red). Para una frase de recuperación real, utiliza siempre la lista PDF sin conexión.</p>
+            </div>
+
+            <div class="reel-links">
+              <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">↓ Lista BIP39 binaria (PDF sin conexión)</a>
+              <a href="test-academy-v3.html">→ SATONA Academy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CHAPITRE 04 — LE POINÇON AUTOMATIQUE ==================== -->
+    <section class="showcase showcase--right" id="poincon">
+      <div class="showcase-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/05_poincon_mobile.svg">
+          <img src="../assets/accueil-v3/img/05_poincon_desktop.svg" alt="Punzón automático SATONA de acero moleteado con sus dos puntas templadas">
+        </picture>
+      </div>
+
+      <div class="v3-container showcase-content">
+        <div class="showcase-panel">
+          <p class="eyebrow">04 — EL PUNZÓN AUTOMÁTICO</p>
+          <h2 class="section-title">Mecánica pura.<br>Sin martillo.</h2>
+          <p class="section-lead">Desenrosca el cabezal cónico, inserta una de las dos puntas templadas suministradas y vuelve a enroscar: tu punzón de acero moleteado está listo para marcar el latón con una presión controlada.</p>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <span class="spec-val">105 mm</span>
+              <span class="spec-label">Cuerpo de acero moleteado de alto agarre</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">Sin martillo</span>
+              <span class="spec-label">Disparo interno calibrado</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">2 puntas</span>
+              <span class="spec-label">Puntas templadas intercambiables</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val">Desmontable</span>
+              <span class="spec-label">Arquitectura 100 % mecánica, 0 baterías</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CHAPITRE 05 — LA PERCUSSION ==================== -->
+    <section class="showcase showcase--left" id="percussion">
+      <div class="showcase-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/06_percussion_mobile.svg">
+          <img src="../assets/accueil-v3/img/06_percussion_desktop.svg" alt="Punta del punzón automático colocada verticalmente sobre una casilla de la pieza de latón">
+        </picture>
+      </div>
+
+      <div class="v3-container showcase-content">
+        <div class="showcase-panel">
+          <p class="eyebrow">05 — LA PERCUSIÓN</p>
+          <h2 class="section-title">Una presión. Un clic.<br>Una huella definitiva.</h2>
+
+          <ul class="beat-list">
+            <li class="beat-item">
+              <span class="beat-num">01</span>
+              <div>
+                <strong>Recorrido de 13 mm</strong>
+                <span>Coloca la punta en el centro de la casilla: permanece inmóvil mientras el cuerpo desciende a lo largo de su eje.</span>
+              </div>
+            </li>
+            <li class="beat-item">
+              <span class="beat-num">02</span>
+              <div>
+                <strong>Clic mecánico nítido</strong>
+                <span>Al final de la compresión, el mecanismo interno dispara una percusión limpia en el latón, sin martillo ni electricidad.</span>
+              </div>
+            </li>
+            <li class="beat-item">
+              <span class="beat-num">03</span>
+              <div>
+                <strong>Hasta 8 impactos por casilla</strong>
+                <span>Repite el gesto sobre la misma casilla para grabar una marca profunda, limpia y perfectamente legible durante décadas.</span>
+              </div>
+            </li>
+          </ul>
+
+          <a class="cta-3d-card" href="#video" data-v3-video>
+            <span class="cta-3d-badge">▶</span>
+            <span class="cta-3d-text">
+              <strong>Ver el vídeo: desempaquetado y percusión →</strong>
+              <small>La película de SATONA Genesis Edition en condiciones reales</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CHAPITRE 06 — LE KIT GENESIS EDITION + SPECS + FAQ ==================== -->
+    <section class="kit-section" id="coffret">
+      <div class="v3-container">
+        <div class="kit-card">
+          <div class="kit-visual">
+            <picture>
+              <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/07_kit_produit_mobile.svg">
+              <img src="../assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="Estuche SATONA Genesis Edition abierto con la pieza de latón, el punzón automático, dos puntas y la guía">
+            </picture>
+          </div>
+
+          <div class="kit-buy">
+            <p class="eyebrow">06 — EL KIT COMPLETO</p>
+            <h2 class="section-title" style="margin-bottom:6px;">SATONA Genesis Edition</h2>
+
+            <div class="kit-price-row">
+              <span class="kit-price">49,90 €</span>
+              <span class="kit-badge">Kit completo</span>
+            </div>
+
+            <ul class="kit-checklist">
+              <li><span class="kit-check">✓</span><span><strong>1 pieza SATONA</strong> de latón macizo (Ø 40 mm × 3 mm · 31 g)</span></li>
+              <li><span class="kit-check">✓</span><span><strong>1 punzón automático de acero</strong> moleteado de 105 mm (sin martillo)</span></li>
+              <li><span class="kit-check">✓</span><span><strong>2 puntas templadas</strong> intercambiables incluidas</span></li>
+              <li><span class="kit-check">✓</span><span><strong>1 estuche magnético</strong> premium (13 × 8 × 2,8 cm)</span></li>
+              <li><span class="kit-check">✓</span><span><strong>1 guía de uso</strong> clara paso a paso</span></li>
+              <li><span class="kit-check">✓</span><span><strong>1 código QR</strong> de acceso directo al modo de empleo SATONA</span></li>
+            </ul>
+
+            <div class="kit-ctas">
+              <a class="btn-gold" href="test-product-v3.html">Pedir · 49,90 €</a>
+              <a class="btn-glass" href="test-academy-v3.html">SATONA Academy</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact 2-Column Technical Spec Sheet -->
+        <div class="specs-block">
+          <div class="specs-block-head">
+            <h3>Ficha técnica</h3>
+            <span class="mono" style="font-size:0.76rem;color:var(--steel-muted);">GENESIS EDITION · BIP39</span>
+          </div>
+
+          <dl class="specs-table">
+            <div class="specs-row"><dt>Material de la pieza</dt><dd>Latón macizo</dd></div>
+            <div class="specs-row"><dt>Diámetro × Grosor</dt><dd>40 mm × 3 mm</dd></div>
+            <div class="specs-row"><dt>Peso de la pieza</dt><dd>31 g</dd></div>
+            <div class="specs-row"><dt>Peso del kit completo</dt><dd>175 g</dd></div>
+            <div class="specs-row"><dt>Dimensiones del estuche</dt><dd>13 × 8 × 2,8 cm</dd></div>
+            <div class="specs-row"><dt>Capacidad de codificación</dt><dd>Hasta 24 palabras BIP39 (12 anverso · 12 reverso)</dd></div>
+            <div class="specs-row"><dt>Formato de codificación</dt><dd>11 bits por palabra BIP39 (2 048 palabras)</dd></div>
+            <div class="specs-row"><dt>Temperatura / Resistencia</dt><dd>Fusión ≈ 930 °C · ≈ 100 MPa</dd></div>
+          </dl>
+        </div>
+
+        <!-- 2-Column Collapsible FAQ Accordion (6 real questions) -->
+        <div class="faq-block">
+          <p class="eyebrow">PREGUNTAS FRECUENTES</p>
+          <h3 class="section-title" style="font-size:clamp(1.6rem,2.8vw,2.3rem);margin-bottom:0;">Lo esencial antes de respaldar.</h3>
+
+          <div class="faq-grid">
+            <details class="faq-item">
+              <summary>¿Es SATONA un monedero electrónico?</summary>
+              <p>No. SATONA es un soporte físico diseñado para guardar la información de una frase de recuperación BIP39 en formato binario. No almacena ningún activo digital ni clave privada.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Qué diferencia hay con un Hardware Wallet como Ledger o Trezor?</summary>
+              <p>Un Hardware Wallet sirve para custodiar y utilizar las claves privadas necesarias para las operaciones del wallet. SATONA respalda físicamente la información de tu frase BIP39 para poder reconstruirla si hace falta: sus funciones son complementarias.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Es SATONA compatible con mi wallet?</summary>
+              <p>SATONA está pensado para wallets que utilizan una frase de recuperación BIP39 en inglés de hasta 24 palabras. Comprueba la documentación de tu wallet antes de usarlo: no todos los wallets emplean BIP39.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Debo grabar las palabras en claro?</summary>
+              <p>No. Marcas el índice binario de 11 bits de cada palabra BIP39, nunca la palabra en sí. Incluso si alguien encontrara la pieza, ninguna palabra en claro aparece visible sobre el metal.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Cuántas palabras puedo guardar?</summary>
+              <p>SATONA permite codificar hasta 24 palabras BIP39: las palabras 1 a 12 en el anverso y las palabras 13 a 24 en el reverso.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Puedo utilizar SATONA sin conexión a Internet?</summary>
+              <p>Sí. Una vez descargada la lista BIP39, toda la conversión y el marcado pueden realizarse completamente sin conexión; es el método recomendado para una frase real.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FULL-BLEED CLOSING BAND ==================== -->
+    <section class="closing-band">
+      <div class="closing-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/08_cloture_mobile.svg">
+          <img src="../assets/accueil-v3/img/08_cloture_desktop.svg" alt="Estuche SATONA Genesis Edition cerrado sobre superficie oscura">
+        </picture>
+      </div>
+
+      <div class="v3-container closing-content">
+        <div class="closing-panel">
+          <p class="eyebrow">SATONA · GENESIS EDITION</p>
+          <h2 class="closing-motto">Seed Never Dies.</h2>
+          <p class="section-lead">Protege de forma duradera tu frase de recuperación con un soporte mecánico de latón macizo pensado para durar.</p>
+          <div class="hero-actions">
+            <a class="btn-gold" href="test-product-v3.html">Pedir · 49,90 €</a>
+            <a class="btn-glass" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Ver el vídeo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== UNIFIED FOOTER (ES) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Copia de seguridad física BIP39 en latón macizo. Diseñada sin conexión en Europa para resistir al fuego, al agua y al paso de las décadas.</p>
+        </div>
+
+        <nav aria-label="Explorar">
+          <h2>EXPLORAR</h2>
+          <a href="test-accueil-v3.html" aria-current="page">Inicio</a>
+          <a href="test-howitworks-v3.html">Cómo funciona</a>
+          <a href="test-product-v3.html">El Kit</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Herramientas y seguridad">
+          <h2>HERRAMIENTAS Y SEGURIDAD</h2>
+          <a href="test-bip39-v3.html">Lista BIP39</a>
+          <a href="test-binary-v3.html">Código binario</a>
+          <a href="test-visualizer-v3.html">Visualizador</a>
+          <a href="test-security-v3.html">Seguridad</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>¿NECESITAS AYUDA?</h2>
+          <p style="margin:0;">¿Alguna duda sobre tu estuche, el punzonado o tu pedido?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Descargar el PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Información legal">
+          <h2>LEGAL</h2>
+          <a href="test-legal-v3.html">Aviso legal</a>
+          <a href="test-privacy-v3.html">Política de privacidad</a>
+          <a href="test-terms-v3.html">Condiciones generales de venta</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Todos los derechos reservados. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Idioma">
+        <a href="../test-accueil-v3.html" lang="en">EN</a>
+        <a href="../fr/test-accueil-v3.html" lang="fr">FR</a>
+        <a href="../de/test-accueil-v3.html" lang="de">DE</a>
+        <a href="../it/test-accueil-v3.html" lang="it">IT</a>
+        <a href="./test-accueil-v3.html" lang="es" aria-current="true">ES</a>
+      </nav>
+      </div>
+    </div>
+  </footer>
+
+  <div class="v3-vmodal" id="v3VideoModal" role="dialog" aria-modal="true" aria-label="Vídeo SATONA Genesis Edition" hidden>
+    <div class="v3-vmodal-backdrop" data-v3-vclose></div>
+    <div class="v3-vmodal-frame">
+      <button class="v3-vmodal-close" type="button" data-v3-vclose aria-label="Cerrar el vídeo">×</button>
+      <video class="v3-vmodal-video" controls playsinline preload="none" poster="../assets/media/satonagenesisFR-poster.jpg">
+        <source src="../assets/media/satonagenesisFR.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <script defer src="../assets/accueil-v3/i18n/es.js"></script>
+  <script defer src="../assets/accueil-v3/bip39-words.js"></script>
+  <script defer src="../assets/accueil-v3/v3.js"></script>
+</body>
+</html>
