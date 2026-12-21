@@ -140,12 +140,22 @@
     .map((p) => document.querySelector(p.getAttribute('href')))
     .filter(Boolean);
 
+  // Never use scrollIntoView here: it can drag the whole window (iOS Safari,
+  // keyboard open/close) and fought the user's scroll on every scroll event.
+  // Only the horizontal chapter strip is scrolled, and only when the active pill changes.
+  let lastActivePill = null;
   function setActivePill(id) {
     pills.forEach((p) => {
       const match = p.getAttribute('href') === '#' + id;
       p.classList.toggle('is-active', match);
-      if (match && window.innerWidth <= 768) {
-        p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      if (match && p !== lastActivePill) {
+        lastActivePill = p;
+        const strip = p.closest('.v3-chapters') || p.parentElement;
+        if (strip && window.innerWidth <= 768 && strip.scrollWidth > strip.clientWidth) {
+          const pr = p.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+          const left = strip.scrollLeft + (pr.left - sr.left) - (strip.clientWidth / 2) + (pr.width / 2);
+          strip.scrollLeft = Math.max(0, Math.min(left, strip.scrollWidth - strip.clientWidth));
+        }
       }
     });
   }
