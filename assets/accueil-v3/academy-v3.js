@@ -4,6 +4,15 @@
    ========================================================================== */
 (function () {
   'use strict';
+  var IS_TEST_V3 = /test-[a-z0-9-]+-v3\.html$/i.test(window.location.pathname || '');
+  function resolvePageHref(slug) {
+    if (!slug || slug.charAt(0) === '#' || !IS_TEST_V3) return slug;
+    var parts = slug.split('#');
+    var base = parts[0];
+    if (/^test-.*-v3\.html$/i.test(base)) return slug;
+    var mapped = base === 'index.html' ? 'index.html' : ('test-' + base.replace(/\.html$/i, '') + '-v3.html');
+    return parts.length > 1 ? mapped + '#' + parts[1] : mapped;
+  }
   var I18N = (window.SATONA_I18N && window.SATONA_I18N.academy) || null;
   var LOCALE = (window.SATONA_I18N && window.SATONA_I18N.locale) || 'fr-FR';
 
@@ -341,7 +350,7 @@
       if (resumeBtn) {
         if (stats.doneCount > 0 || state.lastUrl) {
           resumeBtn.style.display = 'inline-flex';
-          resumeBtn.setAttribute('href', state.lastUrl || 'test-academy-palier-0-v3.html');
+          resumeBtn.setAttribute('href', resolvePageHref(state.lastUrl || 'academy-palier-0.html'));
         } else {
           resumeBtn.style.display = 'none';
         }
@@ -498,7 +507,7 @@
 
     var palierId = courseRoot.getAttribute('data-ac-course');
     var state = loadState();
-    state.lastUrl = window.location.pathname.split('/').pop() || 'test-academy-palier-0-v3.html';
+    state.lastUrl = window.location.pathname.split('/').pop() || resolvePageHref('academy-palier-0.html');
     saveState(state);
 
     // Sticky scroll reading progress
@@ -665,49 +674,49 @@
             p0: {
               rank: 'Initié',
               summary: 'Vous maîtrisez désormais les fondations de la monnaie numérique, les grandes familles de crypto, la volatilité et les pièges à éviter lors d’un premier achat.',
-              nextHref: 'test-academy-palier-1-v3.html',
+              nextHref: 'academy-palier-1.html',
               nextLabel: 'Passer au Palier 1 — Bitcoin →',
-              altHref: 'test-academy-v3.html',
+              altHref: 'academy.html',
               altLabel: 'Voir mon rang sur le Hub'
             },
             p1: {
               rank: 'Autonome',
               summary: 'Vous comprenez le fonctionnement interne de Bitcoin : blockchain chaînée par SHA-256, rôle des nœuds et mineurs, clés cryptographiques et cycle de vie d’une transaction.',
-              nextHref: 'test-academy-palier-2-v3.html',
+              nextHref: 'academy-palier-2.html',
               nextLabel: 'Passer au Palier 2 — Wallets →',
-              altHref: 'test-academy-v3.html',
+              altHref: 'academy.html',
               altLabel: 'Voir mon rang sur le Hub'
             },
             p2: {
               rank: 'Gardien',
               summary: 'Vous savez exactement où se trouvent vos bitcoins, pourquoi le contrôle des clés est décisif et comment un hardware wallet protège vos signatures hors ligne.',
-              nextHref: 'test-academy-palier-3-v3.html',
+              nextHref: 'academy-palier-3.html',
               nextLabel: 'Passer au Palier 3 — Seed & BIP39 →',
-              altHref: 'test-academy-v3.html',
+              altHref: 'academy.html',
               altLabel: 'Voir mon rang sur le Hub'
             },
             p3: {
               rank: 'Inaltérable',
               summary: 'Vous maîtrisez le standard BIP39 de bout en bout : entropie 128/256 bits, liste de 2 048 mots, codage binaire 11 bits, checksum et restauration hors ligne.',
-              nextHref: 'test-academy-palier-4-v3.html',
+              nextHref: 'academy-palier-4.html',
               nextLabel: 'Passer au Palier 4 — Protéger ses cryptos →',
-              altHref: 'test-visualizer-v3.html',
+              altHref: 'visualizer.html',
               altLabel: 'Tester le Visualiseur 24 mots'
             },
             p4: {
               rank: 'Souverain',
               summary: 'Vous savez protéger durablement votre sauvegarde contre le feu, l’eau, le temps et le phishing, et organiser un stockage physique discret et résilient.',
-              nextHref: 'test-academy-palier-5-v3.html',
+              nextHref: 'academy-palier-5.html',
               nextLabel: 'Passer au Palier 5 — Souveraineté & Architecture →',
-              altHref: 'test-product-v3.html',
+              altHref: 'product.html',
               altLabel: 'Découvrir le coffret SATONA'
             },
             p5: {
               rank: 'Trader averti',
               summary: 'Vous maîtrisez les architectures avancées de souveraineté : passphrase, BIP32/BIP44, multisig 2-sur-3, protocole de transmission et modèle de menace sur mesure.',
-              nextHref: 'test-academy-palier-6-v3.html',
+              nextHref: 'academy-palier-6.html',
               nextLabel: 'Passer au Palier 6 — Marchés & Trading →',
-              altHref: 'test-security-v3.html',
+              altHref: 'security.html',
               altLabel: 'Revoir la checklist Sécurité'
             },
             p6: {
@@ -715,7 +724,7 @@
               summary: 'Parcours complet maîtrisé ! Vous savez lire un carnet d’ordres et un graphique, dimensionner une position avec discipline, éviter les pièges du levier et séparer votre coffre long terme hors ligne sur hardware wallet + SATONA.',
               nextHref: '#certificat-satona',
               nextLabel: 'Générer mon certificat SATONA →',
-              altHref: 'test-academy-v3.html',
+              altHref: 'academy.html',
               altLabel: 'Voir mon parcours sur le Hub'
             }
           };
@@ -727,7 +736,7 @@
               '<p style="margin:0 0 8px;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#9be8bc;">' + (I18N && I18N.course && I18N.course.examPassHeader ? I18N.course.examPassHeader(score, totalQ) : 'Examen réussi · ' + score + ' / ' + totalQ + ' · +150 XP') + '</p>' +
               '<h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.65rem;color:var(--ivory);">' + (I18N && I18N.course && I18N.course.examPassTitle ? I18N.course.examPassTitle(meta.rank) : 'Félicitations ! Vous débloquez le rang « ' + meta.rank + ' ».') + '</h3>' +
               '<p style="margin:0 0 16px;color:var(--ivory-soft);font-size:0.93rem;">' + meta.summary + '</p>' +
-              '<div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn-gold" href="' + meta.nextHref + '">' + meta.nextLabel + '</a><a class="btn-glass" href="' + meta.altHref + '">' + meta.altLabel + '</a></div>';
+              '<div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn-gold" href="' + resolvePageHref(meta.nextHref) + '">' + meta.nextLabel + '</a><a class="btn-glass" href="' + resolvePageHref(meta.altHref) + '">' + meta.altLabel + '</a></div>';
           } else {
             resultBox.className = 'ac-exam-result is-visible is-fail';
             resultBox.innerHTML =

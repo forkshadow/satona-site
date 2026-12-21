@@ -5,6 +5,8 @@
    ========================================================================== */
 (() => {
   'use strict';
+  const IS_TEST_V3 = /test-[a-z0-9-]+-v3\.html$/i.test(window.location.pathname || '');
+  const pageUrl = (slug) => (IS_TEST_V3 ? 'test-' + slug.replace(/\.html$/i, '') + '-v3.html' : slug);
   const I18N = (window.SATONA_I18N && window.SATONA_I18N.tools) || null;
 
   const WORDS = Array.isArray(window.SATONA_BIP39_WORDS) ? window.SATONA_BIP39_WORDS : [];
@@ -84,8 +86,8 @@
       if (resBin) resBin.textContent = bits;
       if (resSum) resSum.textContent = formatSum(idx);
       if (resCount) resCount.textContent = I18N && I18N.casesToMark ? I18N.casesToMark(ones) : `${ones} case${ones > 1 ? 's' : ''} à marquer`;
-      if (linkBin) linkBin.href = `test-binary-v3.html?word=${encodeURIComponent(word)}`;
-      if (linkVis) linkVis.href = `test-visualizer-v3.html?w1=${encodeURIComponent(word)}`;
+      if (linkBin) linkBin.href = `${pageUrl('binary.html')}?word=${encodeURIComponent(word)}`;
+      if (linkVis) linkVis.href = `${pageUrl('visualizer.html')}?w1=${encodeURIComponent(word)}`;
       if (resStrip) {
         resStrip.innerHTML = '';
         for (let i = 0; i < 11; i++) {
@@ -241,8 +243,8 @@
           </div>
           <div class="t3-word-row-actions">
             <button type="button" class="t3-word-link" data-inspect-idx="${idx}">${(I18N && I18N.inspect) || 'Inspecter'}</button>
-            <a class="t3-word-link" href="test-binary-v3.html?word=${encodeURIComponent(w)}">${(I18N && I18N.binaryLink) || 'Binaire →'}</a>
-            <a class="t3-word-link" href="test-visualizer-v3.html?w1=${encodeURIComponent(w)}">${(I18N && I18N.coinLink) || 'Pièce →'}</a>
+            <a class="t3-word-link" href="${pageUrl('binary.html')}?word=${encodeURIComponent(w)}">${(I18N && I18N.binaryLink) || 'Binaire →'}</a>
+            <a class="t3-word-link" href="${pageUrl('visualizer.html')}?w1=${encodeURIComponent(w)}">${(I18N && I18N.coinLink) || 'Pièce →'}</a>
           </div>
         `;
         frag.appendChild(card);
@@ -325,8 +327,8 @@
       if (sumEl) sumEl.textContent = formatSum(currentIdx);
       if (punchEl) punchEl.textContent = I18N && I18N.casesPunched ? I18N.casesPunched(ones) : `${ones} case${ones > 1 ? 's' : ''} poinçonnée${ones > 1 ? 's' : ''}`;
       if (msgEl) msgEl.textContent = '';
-      if (linkVis) linkVis.href = `test-visualizer-v3.html?w1=${encodeURIComponent(word)}`;
-      if (linkBip) linkBip.href = `test-bip39-v3.html?word=${encodeURIComponent(word)}`;
+      if (linkVis) linkVis.href = `${pageUrl('visualizer.html')}?w1=${encodeURIComponent(word)}`;
+      if (linkBip) linkBip.href = `${pageUrl('bip39.html')}?word=${encodeURIComponent(word)}`;
 
       if (stripEl) {
         Array.from(stripEl.children).forEach((btn, i) => {
