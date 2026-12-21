@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <link rel="canonical" href="https://satona.fr/fr/academy-palier-3.html">
+  <link rel="alternate" hreflang="en" href="https://satona.fr/academy-palier-3.html">
+  <link rel="alternate" hreflang="fr" href="https://satona.fr/fr/academy-palier-3.html">
+  <link rel="alternate" hreflang="de" href="https://satona.fr/de/academy-palier-3.html">
+  <link rel="alternate" hreflang="it" href="https://satona.fr/it/academy-palier-3.html">
+  <link rel="alternate" hreflang="es" href="https://satona.fr/es/academy-palier-3.html">
+  <link rel="alternate" hreflang="x-default" href="https://satona.fr/academy-palier-3.html">
+  <title>Palier 3 : La Seed Phrase & BIP39 — SATONA Academy</title>
+  <meta name="description" content="8 leçons complètes, le Mini-labo 11 bits BIP39 interactif avec la vraie liste officielle de 2 048 mots, 24 questions de quiz et l'examen du Palier 3.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/academy-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="index.html" aria-label="SATONA Accueil">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="howitworks.html">Mode d'emploi</a>
+        <a href="bip39.html">BIP39</a>
+        <a href="security.html">Sécurité</a>
+        <a href="product.html">Le coffret</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-academy is-current" href="academy.html" aria-current="page">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Langues">
+        <a href="../academy-palier-3.html" lang="en" data-lang-choice="en">EN</a>
+        <a href="./academy-palier-3.html" lang="fr" data-lang-choice="fr" aria-current="true">FR</a>
+        <a href="../de/academy-palier-3.html" lang="de" data-lang-choice="de">DE</a>
+        <a href="../it/academy-palier-3.html" lang="it" data-lang-choice="it">IT</a>
+        <a href="../es/academy-palier-3.html" lang="es" data-lang-choice="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="product.html">Commander</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main data-ac-course="p3">
+
+    <!-- ==================== STICKY COURSE SUBNAV ==================== -->
+    <div class="ac-sticky-bar">
+      <div class="v3-container ac-sticky-inner">
+        <nav class="ac-sticky-pills" aria-label="Navigation dans le Palier 3">
+          <a class="ac-step-pill" href="#lecon-3-1" data-step-pill="3.1">3.1 Seed</a>
+          <a class="ac-step-pill" href="#lecon-3-2" data-step-pill="3.2">3.2 Entropie</a>
+          <a class="ac-step-pill" href="#lecon-3-3" data-step-pill="3.3">3.3 BIP39</a>
+          <a class="ac-step-pill" href="#lecon-3-4" data-step-pill="3.4">3.4 2 048 mots</a>
+          <a class="ac-step-pill" href="#lecon-3-5" data-step-pill="3.5">3.5 11 bits</a>
+          <a class="ac-step-pill" href="#lecon-3-6" data-step-pill="3.6">3.6 Checksum</a>
+          <a class="ac-step-pill" href="#lecon-3-7" data-step-pill="3.7">3.7 Hors ligne</a>
+          <a class="ac-step-pill" href="#lecon-3-8" data-step-pill="3.8">3.8 Restaurer</a>
+          <a class="ac-step-pill" href="#labo-11-bits">Labo 11 bits</a>
+          <a class="ac-step-pill" href="#examen-p3">Examen</a>
+        </nav>
+        <div class="ac-sticky-meta" data-ac-palier-meta>0 / 8 leçons · 0 XP</div>
+      </div>
+    </div>
+
+    <!-- ==================== HERO PALIER 3 ==================== -->
+    <section class="ac-hero">
+      <div class="ac-hero-media">
+        <img src="../assets/accueil-v3/academy/img/palier_3_seed.svg" alt="Macro de carrés en laiton massif poinçonnés — Palier 3 La Seed Phrase &amp; BIP39" width="1536" height="864">
+      </div>
+      <div class="v3-container">
+        <div class="ac-hero-inner">
+          <div class="ac-breadcrumb">
+            <a href="academy.html">← SATONA Academy</a>
+            <span>/</span>
+            <span>Palier 3 · Gardien</span>
+          </div>
+          <h1>La Seed Phrase &amp; BIP39.</h1>
+          <p class="ac-hero-lead">Entropie 256 bits, liste officielle de 2 048 mots, codage binaire 11 bits, checksum et restauration hors ligne : comprenez enfin la mécanique exacte qui protège vos cryptos pour des décennies.</p>
+          <div class="ac-hero-actions">
+            <a class="btn-gold" href="#lecon-3-1">Démarrer la leçon 3.1</a>
+            <a class="btn-glass" href="#labo-11-bits">Ouvrir le Mini-labo 11 bits</a>
+          </div>
+          <div class="ac-hero-meta">
+            <span><strong>8</strong> leçons</span>
+            <span><strong>24</strong> questions de quiz</span>
+            <span>Objectif : débloquer le rang <strong>Inaltérable</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LESSONS STREAM ==================== -->
+    <section class="ac-section">
+      <div class="v3-container">
+        <div class="ac-course-wrap">
+
+          <!-- ========== LEÇON 3.1 ========== -->
+          <article class="ac-lesson" id="lecon-3-1" data-lesson-id="3.1">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 3.1 · Fondation</span>
+              <span class="ac-lesson-time">4 min de lecture</span>
+            </div>
+            <h2>Qu’est-ce qu’une seed phrase ?</h2>
+            <p class="ac-tldr"><strong>En 30 secondes :</strong> Une seed phrase est une suite ordonnée de 12 ou 24 mots qui sert de clé maîtresse pour régénérer l’intégralité de vos comptes sur n’importe quel wallet compatible.</p>
+            <p>Une <button type="button" class="ac-term" data-term="seed">seed phrase</button> (ou phrase de récupération) est la traduction lisible par un humain d’un immense secret cryptographique. Contrairement à un mot de passe classique, ce n’est pas vous qui l’inventez : votre wallet la génère aléatoirement au moment de sa création.</p>
+            <p>Chaque mot <strong>et sa position exacte</strong> (du mot 1 au mot 12 ou 24) comptent. Si votre téléphone est volé ou si votre <button type="button" class="ac-term" data-term="hardware-wallet">hardware wallet</button> tombe en panne, saisir ces mots dans l’ordre sur un nouvel appareil compatible recalcule mathématiquement toutes vos clés privées et vos adresses : <code>SEED → CLÉS PRIVÉES → ADRESSES → TRANSACTIONS</code>.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">Le wallet est remplaçable, <strong>la seed phrase ne l’est pas</strong>. Quiconque possède la phrase complète contrôle les fonds associés, sans avoir besoin de votre appareil ni de votre code PIN.</p>
+            </div>
+            <div class="ac-callout ac-callout--warn">
+              <p class="ac-callout-title">Piège à éviter</p>
+              <p style="margin:0;">Ne saisissez jamais votre vraie seed phrase sur un site web, dans un formulaire ou dans un outil en ligne (même dans SATONA Academy). Seul votre appareil de récupération hors ligne doit la recevoir.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.1">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 3.1</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! La seed phrase est la racine mathématique qui régénère toutes vos clés privées et vos adresses." data-exp-err="Non : elle ne sert pas à se connecter à un site, mais à recalculer l’ensemble de vos clés privées et adresses.">
+                  <p class="ac-q-prompt">1. Que permet de reconstruire une seed phrase sur un wallet compatible ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Votre compte client sur un site e-commerce.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">L’ensemble de vos clés privées et de vos adresses Bitcoin/crypto.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Uniquement votre dernière transaction.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Oui ! Inverser deux mots change complètement la racine mathématique (et rend généralement le checksum invalide)." data-exp-err="Si, l’ordre est capital : chaque mot occupe une position précise de 1 à 12 ou de 1 à 24.">
+                  <p class="ac-q-prompt">2. L’ordre des 12 ou 24 mots a-t-il de l’importance ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Oui, chaque mot et sa position exacte sont indispensables.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Non, tant que tous les mots sont présents.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Seulement pour le premier et le dernier mot.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Les 24 mots suffisent à restaurer le wallet ailleurs, sans le code PIN de votre appareil." data-exp-err="Attention : le code PIN ne protège que l’appareil physique. Avec les 24 mots, n’importe qui peut restaurer le wallet ailleurs.">
+                  <p class="ac-q-prompt">3. Si une personne obtient vos 24 mots, a-t-elle besoin de votre hardware wallet ou de votre code PIN pour voler vos fonds ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, le code PIN bloque toujours la restauration.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Non, elle peut restaurer vos clés sur un autre wallet sans votre appareil.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Seulement si elle connaît votre adresse e-mail.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.1" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-2">Leçon suivante (3.2) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 3.2 ========== -->
+          <article class="ac-lesson" id="lecon-3-2" data-lesson-id="3.2">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 3.2 · Entropie</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>D’où viennent les 12 ou 24 mots ?</h2>
+            <p class="ac-tldr"><strong>En 30 secondes :</strong> Les 12 mots proviennent de 128 bits de hasard pur, et les 24 mots de 256 bits : des nombres astronomiques impossibles à deviner même avec tous les ordinateurs de la planète.</p>
+            <p>Tout commence par de l’<button type="button" class="ac-term" data-term="entropie">entropie</button> : une suite de 0 et de 1 tirés au hasard par le générateur matériel de votre wallet (l’équivalent cryptographique de lancer une pièce de monnaie parfaite 128 ou 256 fois de suite).</p>
+            <p>Un secret de <strong>128 bits</strong> (12 mots) offre 2<sup>128</sup> combinaisons possibles, soit environ 3,4 × 10<sup>38</sup>. Un secret de <strong>256 bits</strong> (24 mots) atteint 2<sup>256</sup> combinaisons — un nombre comparable au nombre d’atomes dans l’univers observable. Même si l’humanité entière essayait des milliards de milliards de combinaisons par seconde pendant des milliards d’années, la probabilité de tomber sur votre seed resterait pratiquement nulle.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">Les 12 ou 24 mots ne sont pas « choisis dans un dictionnaire au hasard par l’utilisateur » : ils sont l’encodage direct d’une <strong>entropie de 128 ou 256 bits</strong> générée par un vrai hasard matériel.</p>
+            </div>
+            <div class="ac-callout ac-callout--warn">
+              <p class="ac-callout-title">Piège à éviter</p>
+              <p style="margin:0;">N’inventez jamais vous-même une phrase (« brainwallet ») à partir de mots que vous aimez : le cerveau humain est très mauvais pour générer du hasard, et des robots testent en permanence les phrases prévisibles.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.2">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 3.2</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! 24 mots encodent 256 bits d’entropie (+ 8 bits de checksum = 264 bits, soit 24 × 11 bits)." data-exp-err="Une seed de 12 mots utilise 128 bits ; une seed de 24 mots utilise 256 bits d’entropie.">
+                  <p class="ac-q-prompt">1. Quelle quantité d’entropie (de hasard pur) correspond à une seed phrase de 24 mots ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">64 bits.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">128 bits.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">256 bits.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Les choix humains sont prévisibles et faciles à attaquer par dictionnaire." data-exp-err="Le cerveau humain introduit des biais massifs qui réduisent drastiquement la sécurité cryptographique.">
+                  <p class="ac-q-prompt">2. Pourquoi est-il fortement déconseillé d’inventer soi-même ses 24 mots ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Parce que l’humain génère un hasard trop prévisible, facilement cassable.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce que la blockchain refuse les mots choisis le week-end.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce que les hardware wallets interdisent les mots anglais.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! 12 mots offrent déjà une sécurité cryptographique immense (128 bits), et 24 mots doublent la taille de l’entropie (256 bits), format natif de la pièce SATONA." data-exp-err="Les deux standards sont sûrs : 12 mots = 128 bits d’entropie, 24 mots = 256 bits d’entropie.">
+                  <p class="ac-q-prompt">3. Quelle est la principale différence entre 12 mots et 24 mots ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">12 mots servent pour Bitcoin, 24 mots pour Ethereum.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">12 mots encodent 128 bits d’entropie, 24 mots encodent 256 bits d’entropie.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">12 mots expirent au bout d’un an.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.2" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-3">Leçon suivante (3.3) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 3.3 ========== -->
+          <article class="ac-lesson" id="lecon-3-3" data-lesson-id="3.3">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 3.3 · Standard ouvert</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Comprendre BIP39</h2>
+            <p class="ac-tldr"><strong>En 30 secondes :</strong> BIP39 est le standard ouvert universel qui convertit vos bits aléatoires en mots simples et garantit que vous ne serez jamais prisonnier d’une seule marque de wallet.</p>
+            <p>Avant 2013, sauvegarder un wallet Bitcoin impliquait de recopier des chaînes hexadécimales illisibles du type <code>5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ</code> : la moindre erreur de recopie était fatale. Le standard <button type="button" class="ac-term" data-term="bip39">BIP39</button> (<em>Bitcoin Improvement Proposal 39</em>) a résolu ce problème en normalisant la traduction des bits en mots courants.</p>
+            <p>Parce que BIP39 est un protocole public, ouvert et documenté, il est adopté par la quasi-totalité de l’écosystème (Ledger, Trezor, BitBox02, Coldcard, Sparrow, Electrum, BlueWallet, MetaMask, etc.). Si un fabricant disparaît dans 15 ans, votre sauvegarde BIP39 reste 100 % utilisable sur n’importe quel autre wallet conforme.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">BIP39 vous offre une <strong>interopérabilité durable</strong> : vos mots appartiennent aux mathématiques, jamais à une entreprise privée.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.3">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 3.3</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Bitcoin Improvement Proposal — une proposition technique ouverte adoptée par l’écosystème." data-exp-err="BIP signifie Bitcoin Improvement Proposal (proposition d’amélioration de Bitcoin).">
+                  <p class="ac-q-prompt">1. Que signifie l’acronyme BIP dans BIP39 ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Banque Internationale de Paiement.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Bitcoin Improvement Proposal.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Backup Internet Protocol.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Un standard ouvert garantit que vous pouvez restaurer votre épargne même si votre marque de hardware wallet disparaît." data-exp-err="BIP39 est un standard ouvert indépendant de toute marque : vos fonds restent récupérables sur tout wallet compatible.">
+                  <p class="ac-q-prompt">2. Quel avantage décisif apporte BIP39 sur le long terme ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Vous pouvez restaurer votre wallet sur une autre marque compatible si la vôtre disparaît.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Il supprime les frais de transaction sur la blockchain.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Il permet d’annuler un virement Bitcoin envoyé par erreur.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Les mots réduisent drastiquement les erreurs humaines de lecture et de recopie." data-exp-err="Le but premier de BIP39 est de rendre la sauvegarde lisible, vérifiable et bien moins sujette aux erreurs humaines.">
+                  <p class="ac-q-prompt">3. Pourquoi préférer des mots BIP39 à une longue suite hexadécimale ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce que les mots coûtent moins cher en frais réseau.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Parce qu’ils réduisent fortement les erreurs humaines de lecture et de recopie.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce que la blockchain ne comprend que l’anglais.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.3" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-4">Leçon suivante (3.4) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 3.4 ========== -->
+          <article class="ac-lesson" id="lecon-3-4" data-lesson-id="3.4">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 3.4 · Dictionnaire</span>
+              <span class="ac-lesson-time">4 min de lecture</span>
+            </div>
+            <h2>Les 2 048 mots BIP39</h2>
+            <p class="ac-tldr"><strong>En 30 secondes :</strong> La liste officielle BIP39 contient exactement 2 048 mots anglais triés de #0000 (« abandon ») à #2047 (« zoo »), dont les 4 premières lettres suffisent à identifier chaque mot sans ambiguïté.</p>
+            <p>La liste BIP39 n’a pas été assemblée au hasard : ses <strong>2 048 mots anglais</strong> ont été soigneusement sélectionnés pour éviter les homophones et les mots trop proches visuellement. Surtout, elle possède une propriété remarquable : <strong>aucun duo de mots de la liste ne partage les mêmes 4 premières lettres</strong>.</p>
+            <p>Ainsi, <code>aban</code> désigne uniquement <code>abandon</code> (#0000), <code>sato</code> désigne uniquement <code>satoshi</code> (#1531) et <code>vaul</code> désigne uniquement <code>vault</code> (#1934). Même s’il existe des traductions (français, espagnol, japonais), la quasi-totalité des experts recommandent de <strong>toujours utiliser la liste anglaise officielle</strong>, reconnue universellement par 100 % des wallets matériels et logiciels.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">Les 2 048 mots sont numérotés de <strong>0000 (<code>abandon</code>) à 2047 (<code>zoo</code>)</strong>. Connaître l’index d’un mot revient exactement à connaître le mot lui-même.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.4">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 3.4</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! 2 048 mots, car 2 048 = 2¹¹ (exactement 11 bits par mot)." data-exp-err="La liste BIP39 compte exactement 2 048 mots (numérotés de 0000 à 2047).">
+                  <p class="ac-q-prompt">1. Combien de mots contient la liste officielle BIP39 ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">1 000 mots.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">2 048 mots.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">10 000 mots.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Les 4 premières lettres suffisent toujours à identifier un mot de manière unique." data-exp-err="Dans la liste BIP39 anglaise, les 4 premières lettres suffisent toujours à identifier chaque mot de façon unique.">
+                  <p class="ac-q-prompt">2. Quelle propriété pratique partage chaque mot de la liste BIP39 anglaise ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Les 4 premières lettres identifient chaque mot de manière unique.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Tous les mots font exactement 6 lettres.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Tous les mots commencent par une consonne.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! La liste anglaise est le standard universel supporté partout." data-exp-err="Même pour un francophone, la liste anglaise officielle est fortement recommandée pour une compatibilité universelle.">
+                  <p class="ac-q-prompt">3. Quelle langue de liste BIP39 garantit la compatibilité maximale entre tous les wallets ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">La liste française uniquement.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">La liste anglaise officielle BIP39.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un mélange de français et d’anglais.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.4" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-5">Leçon suivante (3.5) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 3.5 ========== -->
+          <article class="ac-lesson" id="lecon-3-5" data-lesson-id="3.5">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 3.5 · Pont vers le métal</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Comprendre les 11 bits</h2>
+            <p class="ac-tldr"><strong>En 30 secondes :</strong> Puisque 2¹¹ = 2 048, chaque mot BIP39 correspond de manière unique à 11 cases binaires (poids 1024 à 1) : c’est le cœur mathématique de la pièce SATONA.</p>
+            <p>Pourquoi 2 048 mots et pas 2 000 ? Parce qu’en informatique, <strong>2<sup>11</sup> = 2 048</strong>. Chaque mot de la liste BIP39 peut donc être représenté exactement par une suite de <button type="button" class="ac-term" data-term="binaire">11 bits</button> (des 0 et des 1), lus de gauche à droite (MSB → LSB) avec les poids suivants : <code>1024 · 512 · 256 · 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</code>.</p>
+            <p>Prenons un exemple réel vérifié : le mot <code>brass</code> porte l’index <strong>#0217</strong>. En additionnant <code>128 + 64 + 16 + 8 + 1 = 217</code>, on obtient les 11 bits <code>00011011001</code>. Sur une pièce en laiton massif SATONA (Ø 40 mm × 3 mm), les <strong>mots 1 à 12</strong> sont gravés sur le recto et les <strong>mots 13 à 24</strong> sur le verso : chaque bit à <code>1</code> est simplement poinçonné au pointeau automatique, tandis qu’un <code>0</code> reste vierge. Aucun mot anglais n’apparaît jamais en clair sur le métal !</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">Additionner les poids des cases poinçonnées donne immédiatement l’index BIP39 (<code>0000</code> à <code>2047</code>), et donc le mot exact. Vous allez pouvoir le pratiquer juste en dessous dans le <strong>Mini-labo 11 bits</strong>.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.5">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 3.5</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! 2¹¹ = 2 048, ce qui couvre exactement les 2 048 mots numérotés de 0 à 2047." data-exp-err="Parce que 2¹¹ vaut exactement 2 048 — le nombre exact de mots de la liste BIP39.">
+                  <p class="ac-q-prompt">1. Pourquoi chaque mot BIP39 s’encode-t-il sur exactement 11 bits ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Parce que 2¹¹ = 2 048, exactement la taille de la liste BIP39.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce qu’un mot anglais compte au maximum 11 lettres.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce qu’une journée compte 11 heures de minage.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! 1024 + 1 = 1025 (#1025)." data-exp-err="Il suffit d’additionner les poids des bits à 1 : 1024 + 1 = 1025.">
+                  <p class="ac-q-prompt">2. Si seule la case de poids 1024 et la case de poids 1 sont poinçonnées, quel index décimal obtenez-vous ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">#0011</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">#1025</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">#2047</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Mots 1 à 12 sur le recto, mots 13 à 24 sur le verso, chaque mot sur 11 cases binaires." data-exp-err="La pièce SATONA porte les mots 1 à 12 sur le recto et les mots 13 à 24 sur le verso.">
+                  <p class="ac-q-prompt">3. Comment sont répartis les 24 mots BIP39 sur la pièce SATONA ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Les 24 mots écrits en toutes lettres sur une seule face.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Mots 1–12 au recto et mots 13–24 au verso, chacun codé en 11 bits.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Stockés dans une puce NFC interne.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.5" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-6">Leçon suivante (3.6) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 3.6 ========== -->
+          <article class="ac-lesson" id="lecon-3-6" data-lesson-id="3.6">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 3.6 · Vérification</span>
+              <span class="ac-lesson-time">4 min de lecture</span>
+            </div>
+            <h2>Comprendre le checksum</h2>
+            <p class="ac-tldr"><strong>En 30 secondes :</strong> Le dernier mot de votre seed intègre une somme de contrôle SHA-256 (checksum) : si vous vous trompez d’un mot ou d’un bit en restaurant, le wallet vous prévient immédiatement.</p>
+            <p>Un détail génial du standard BIP39 explique pourquoi le dernier mot (le 12<sup>e</sup> ou le 24<sup>e</sup>) ne peut pas être choisi librement. Après avoir tiré vos 256 bits d’entropie, le wallet calcule leur empreinte SHA-256 et en prélève les <strong>8 premiers bits</strong> : c’est le <button type="button" class="ac-term" data-term="checksum">checksum</button> (4 bits pour une seed de 12 mots).</p>
+            <p>On obtient ainsi <code>256 + 8 = 264 bits</code>, divisés en <code>24 × 11 bits</code>. Lors d’une restauration, le wallet recalcule automatiquement le checksum des 256 premiers bits et le compare aux 8 derniers bits. Si vous avez inversé deux mots ou mal poinçonné une case, le checksum ne correspond plus et le wallet affiche instantanément « Phrase invalide » au lieu d’ouvrir silencieusement un wallet vide.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">Le checksum agit comme un <strong>filet de sécurité anti-erreur</strong> : il détecte quasiment toutes les fautes de saisie ou d’ordre lors de la restauration.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.6">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 3.6</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! 256 bits d’entropie + 8 bits de checksum = 264 bits = 24 mots × 11 bits." data-exp-err="Une seed de 24 mots ajoute 8 bits de checksum (256 + 8 = 264 = 24 × 11).">
+                  <p class="ac-q-prompt">1. Combien de bits de checksum sont ajoutés à une entropie de 256 bits (seed de 24 mots) ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">4 bits.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">8 bits.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">64 bits.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Il permet au wallet de signaler immédiatement une erreur de mot, d’ordre ou de bit." data-exp-err="Le checksum permet au wallet de vérifier instantanément la cohérence de la phrase saisie et de détecter une erreur.">
+                  <p class="ac-q-prompt">2. Quel est le rôle pratique du checksum lors d’une restauration ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Détecter presque à coup sûr une erreur de saisie ou d’ordre dans les mots.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Chiffrer votre adresse e-mail sur la blockchain.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Augmenter la vitesse des confirmations Bitcoin.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Le 24e mot dépend des 8 bits de checksum : seule 1 combinaison sur 256 est valide." data-exp-err="Non : le 24e mot contient les 8 bits de checksum, donc un 24e mot tiré au hasard n’a qu’une chance sur 256 d’être valide.">
+                  <p class="ac-q-prompt">3. Peut-on tirer 24 mots totalement indépendants au hasard dans la liste BIP39 et obtenir une seed valide du premier coup ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, toutes les combinaisons de 24 mots sont valides.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Non, le 24e mot doit correspondre au checksum calculé à partir des 256 bits d’entropie.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, à condition que le premier mot soit « abandon ».</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.6" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-7">Leçon suivante (3.7) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 3.7 ========== -->
+          <article class="ac-lesson" id="lecon-3-7" data-lesson-id="3.7">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 3.7 · OpSec</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Créer une seed hors ligne</h2>
+            <p class="ac-tldr"><strong>En 30 secondes :</strong> Une seed phrase doit naître hors ligne, sur un appareil de confiance (idéalement un hardware wallet), loin de toute caméra, et être gravée sans jamais transiter par Internet.</p>
+            <p>La sécurité d’une seed phrase se joue dès sa première seconde d’existence. Générez-la toujours sur un <button type="button" class="ac-term" data-term="hardware-wallet">hardware wallet</button> neuf, acheté directement auprès du fabricant (ou revendeur officiel), dont le firmware est vérifié. L’appareil tire l’entropie en interne et affiche les 24 mots uniquement sur son petit écran isolé.</p>
+            <p>Installez-vous au calme, sans fenêtre ouverte derrière vous, sans caméra de surveillance ni téléphone pointé vers la table. Convertissez ensuite vos mots hors ligne à l’aide de la carte BIP39 binaire fournie dans le coffret SATONA (ou d’une page chargée en mode avion hors ligne), poinçonnez votre pièce en laiton, puis <strong>détruisez soigneusement le brouillon papier</strong> une fois la vérification terminée.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;"><strong>Règle d’or :</strong> une vraie seed ne touche jamais un clavier connecté, une imprimante Wi-Fi, un appareil photo ou un service cloud.</p>
+            </div>
+            <div class="ac-callout ac-callout--warn">
+              <p class="ac-callout-title">Piège à éviter</p>
+              <p style="margin:0;">N’utilisez jamais une carte de mots déjà pré-remplie trouvée dans une boîte : c’est une arnaque connue. Un hardware wallet légitime génère toujours une nouvelle seed vierge devant vos yeux.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.7">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 3.7</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Directement sur un hardware wallet neuf et hors ligne, jamais sur un site web." data-exp-err="Une vraie seed doit être générée hors ligne sur un hardware wallet de confiance, jamais sur un site web.">
+                  <p class="ac-q-prompt">1. Où devez-vous idéalement générer votre seed phrase de 24 mots ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Sur un générateur en ligne trouvé via un moteur de recherche.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Hors ligne sur un hardware wallet neuf dont vous contrôlez l’initialisation.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Dans une conversation WhatsApp envoyée à vous-même.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! C’est une arnaque : ne jamais utiliser une seed pré-imprimée." data-exp-err="Alerte arnaque ! Un fabricant légitime ne connaît jamais votre seed et ne la pré-imprime jamais.">
+                  <p class="ac-q-prompt">2. Que devez-vous faire si une carte avec 24 mots déjà imprimés se trouve dans la boîte d’un wallet neuf ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Ne jamais l’utiliser : c’est une arnaque, réinitialisez l’appareil ou retournez-le.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">L’utiliser tout de suite pour gagner du temps.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Envoyer une photo de la carte au support pour l’activer.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Les imprimantes réseau conservent souvent un historique ou un tampon mémoire et transitent par le réseau local." data-exp-err="Une imprimante connectée (et le PC qui envoie le fichier) expose la seed sur le réseau et parfois dans sa mémoire interne.">
+                  <p class="ac-q-prompt">3. Pourquoi éviter d’imprimer sa seed phrase sur une imprimante Wi-Fi ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce que l’encre d’imprimante est interdite par Bitcoin.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Parce que le fichier transite par un PC/réseau et peut rester dans la mémoire de l’imprimante.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce que BIP39 ne fonctionne pas en police Arial.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.7" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-8">Leçon suivante (3.8) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 3.8 ========== -->
+          <article class="ac-lesson" id="lecon-3-8" data-lesson-id="3.8">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 3.8 · Pratique</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Restaurer un wallet</h2>
+            <p class="ac-tldr"><strong>En 30 secondes :</strong> Une sauvegarde non testée n’est pas une sauvegarde : apprenez à vérifier votre gravure sans risque avant d’envoyer une épargne importante.</p>
+            <p>Beaucoup d’utilisateurs gravent ou recopient leurs 24 mots, les rangent… et ne les vérifient jamais. La méthode professionnelle consiste à effectuer un <strong>test de vérification à blanc</strong> juste après la gravure, avant d’envoyer de gros montants.</p>
+            <p>Deux approches sûres existent : soit utiliser l’application officielle <em>Recovery Check</em> directement sur votre hardware wallet (vous saisissez vos 24 mots lus depuis la pièce SATONA sur l’appareil, qui confirme « Phrase correcte » sans rien effacer), soit — avant tout dépôt majeur — noter votre première adresse de réception, réinitialiser le hardware wallet, restaurer à partir de votre pièce SATONA, et vérifier que <strong>la même adresse de réception</strong> réapparaît à l’identique.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">Si la restauration à partir de votre pièce SATONA régénère exactement la même adresse de réception, vous avez la <strong>preuve mathématique à 100 %</strong> que votre sauvegarde est parfaite.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.8">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 3.8</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Juste après la gravure et avant de transférer des montants importants." data-exp-err="Il faut toujours tester sa sauvegarde juste après l’avoir créée, avant d’y déposer une épargne importante.">
+                  <p class="ac-q-prompt">1. Quel est le meilleur moment pour tester sa sauvegarde SATONA ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Dix ans plus tard, le jour où le hardware wallet tombe en panne.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Juste après la gravure, avant de transférer des fonds importants.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Jamais, pour ne pas user la seed.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Si le wallet régénère exactement la même première adresse de réception, la seed restaurée est 100 % identique." data-exp-err="La preuve infaillible est que le wallet restauré génère exactement la même adresse de réception qu’avant la réinitialisation.">
+                  <p class="ac-q-prompt">2. Comment confirmer avec certitude qu’une restauration à blanc a réussi ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">En vérifiant que le wallet régénère exactement la même adresse de réception.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">En demandant au service client de vérifier votre solde.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">En photographiant l’écran du wallet.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Uniquement sur l’écran/boutons de votre hardware wallet hors ligne, jamais sur le clavier d’un ordinateur." data-exp-err="Saisissez toujours vos mots directement sur le hardware wallet, jamais sur le clavier d’un ordinateur ou d’un site web.">
+                  <p class="ac-q-prompt">3. Sur quel appareil devez-vous taper vos 24 mots lors d’un test de restauration ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Sur un site de test BIP39 en ligne.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Directement sur votre hardware wallet hors ligne.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Dans un tableur Excel.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.8" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#labo-11-bits">Ouvrir le Mini-labo 11 bits →</a>
+            </div>
+          </article>
+
+
+          <!-- ========== ATELIER INTERACTIF PALIER 3 : MINI-LABO 11 BITS BIP39 ========== -->
+          <section class="ac-sim" id="labo-11-bits" data-ac-lab11>
+            <div class="ac-sim-head">
+              <div>
+                <p class="eyebrow" style="margin:0 0 6px;">ATELIER INTERACTIF · 100 % LOCAL</p>
+                <h2>Mini-labo 11 bits BIP39</h2>
+                <p class="ac-sim-sub">Tapez un mot BIP39 (ou un index <code>0</code> à <code>2047</code>) ou cliquez directement sur les 11 cases binaires pour voir le lien exact entre un mot et une ligne poinçonnée sur la pièce SATONA.</p>
+              </div>
+              <span class="ac-badge ac-badge--dark">Liste officielle · 2 048 mots</span>
+            </div>
+
+            <div class="ac-lab11-controls">
+              <div class="ac-lab11-field">
+                <label for="lab11Input">Mot BIP39 (anglais) ou index (0 à 2047)</label>
+                <div class="ac-lab11-input-row">
+                  <input id="lab11Input" class="ac-lab11-input" type="text" value="satoshi" autocomplete="off" spellcheck="false" data-lab11-input placeholder="ex. satoshi, brass, 0217, vault…">
+                  <button type="button" class="btn-glass" data-lab11-random>Aléatoire</button>
+                  <button type="button" class="btn-glass" data-lab11-reset>Réinitialiser</button>
+                </div>
+                <p style="margin:6px 0 0;min-height:1.2em;font-size:0.8rem;color:#f7d288;" data-lab11-feedback aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="ac-lab11-presets" aria-label="Exemples de mots BIP39">
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="abandon">abandon (#0000)</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="brass">brass (#0217)</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="coin">coin (#0363)</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="gold">gold (#0802)</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="metal">metal (#1120)</button>
+              <button type="button" class="ac-lab11-preset is-active" data-lab11-preset="satoshi">satoshi (#1531)</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="seed">seed (#1559)</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="vault">vault (#1934)</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="zoo">zoo (#2047)</button>
+            </div>
+
+            <div class="ac-lab11-bits-wrap">
+              <div class="ac-lab11-bits-grid" role="group" aria-label="Les 11 bits de poids 1024 à 1">
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="1024" aria-pressed="false" aria-label="Bit de poids 1024">
+                  <span class="ac-lab11-bit-weight">1024</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="512" aria-pressed="false" aria-label="Bit de poids 512">
+                  <span class="ac-lab11-bit-weight">512</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="256" aria-pressed="false" aria-label="Bit de poids 256">
+                  <span class="ac-lab11-bit-weight">256</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="128" aria-pressed="false" aria-label="Bit de poids 128">
+                  <span class="ac-lab11-bit-weight">128</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="64" aria-pressed="false" aria-label="Bit de poids 64">
+                  <span class="ac-lab11-bit-weight">64</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="32" aria-pressed="false" aria-label="Bit de poids 32">
+                  <span class="ac-lab11-bit-weight">32</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="16" aria-pressed="false" aria-label="Bit de poids 16">
+                  <span class="ac-lab11-bit-weight">16</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="8" aria-pressed="false" aria-label="Bit de poids 8">
+                  <span class="ac-lab11-bit-weight">8</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="4" aria-pressed="false" aria-label="Bit de poids 4">
+                  <span class="ac-lab11-bit-weight">4</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="2" aria-pressed="false" aria-label="Bit de poids 2">
+                  <span class="ac-lab11-bit-weight">2</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+                <button type="button" class="ac-lab11-bit" data-lab11-bit="1" aria-pressed="false" aria-label="Bit de poids 1">
+                  <span class="ac-lab11-bit-weight">1</span>
+                  <span class="ac-lab11-bit-hole" aria-hidden="true"></span>
+                  <span class="ac-lab11-bit-val">0</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ac-lab11-out">
+              <div class="ac-lab11-stat">
+                <span>Mot BIP39</span>
+                <strong data-lab11-word>satoshi</strong>
+              </div>
+              <div class="ac-lab11-stat">
+                <span>Index décimal</span>
+                <strong data-lab11-index>#1531</strong>
+              </div>
+              <div class="ac-lab11-stat">
+                <span>Code binaire (11 bits)</span>
+                <strong data-lab11-bin>10111111011</strong>
+              </div>
+            </div>
+
+            <div class="ac-lab11-sum" data-lab11-sum></div>
+
+            <div class="ac-lab11-brass-strip" aria-label="Aperçu d'une ligne poinçonnée sur la pièce en laiton SATONA">
+              <span class="ac-lab11-brass-label">Ligne poinçonnée SATONA · Laiton massif</span>
+              <div class="ac-lab11-brass-cells">
+                <span class="ac-lab11-brass-cell" data-lab11-brass="0" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="1" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="2" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="3" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="4" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="5" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="6" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="7" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="8" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="9" aria-hidden="true"></span>
+                <span class="ac-lab11-brass-cell" data-lab11-brass="10" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="ac-wiz-links">
+              <a class="btn-gold" href="visualizer.html">Visualiseur complet 24 mots →</a>
+              <a class="btn-glass" href="bip39.html">Explorer les 2 048 mots BIP39</a>
+              <a class="btn-glass" href="binary.html">Convertisseur binaire dédié</a>
+            </div>
+          </section>
+
+
+          <!-- ========== EXAMEN PALIER 3 ========== -->
+          <section class="ac-exam" id="examen-p3" data-ac-exam="p3">
+            <div class="ac-exam-head">
+              <div>
+                <p class="eyebrow" style="margin:0 0 6px;">EXAMEN DE PALIER · +150 XP</p>
+                <h2>Valider le Palier 3</h2>
+              </div>
+              <span class="ac-badge ac-badge--dark">4 / 5 requis · Rang Inaltérable</span>
+            </div>
+            <p class="ac-exam-intro">Répondez aux 5 questions ci-dessous puis cliquez sur « Valider mon examen » pour débloquer le rang <strong>Inaltérable</strong> et enregistrer vos +150 XP localement.</p>
+
+            <div class="ac-q-list">
+              <div class="ac-q-card" data-exam-q data-exp="2²⁵⁶ combinaisons, un nombre astronomique comparable au nombre d’atomes dans l’univers observable.">
+                <p class="ac-q-prompt">1. Combien de combinaisons représente une entropie de 256 bits (seed de 24 mots) ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">2²⁵⁶ combinaisons (pratiquement impossible à deviner).</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">2 048 combinaisons au total.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">24 × 12 = 288 combinaisons.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Parce que 2¹¹ = 2 048 : chaque mot correspond exactement à un bloc de 11 bits.">
+                <p class="ac-q-prompt">2. Pourquoi la liste officielle BIP39 compte-t-elle exactement 2 048 mots ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Parce que c’est le nombre d’années depuis l’an 0.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Parce que 2¹¹ = 2 048, permettant d’encoder chaque mot sur exactement 11 bits.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Parce qu’un hardware wallet ne peut pas stocker plus de 2 048 octets.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="La liste BIP39 anglaise commence à #0000 « abandon » et se termine à #2047 « zoo ».">
+                <p class="ac-q-prompt">3. Sur une ligne SATONA (1024 à 1), quel mot correspond à l’index #0000 (aucune case poinçonnée) ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">« abandon » (#0000).</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">« zoo » (#2047).</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">« satoshi » (#1531).</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Le checksum SHA-256 (8 bits pour 24 mots) détecte quasi instantanément une erreur de recopie, d’ordre ou de poinçonnage.">
+                <p class="ac-q-prompt">4. À quoi sert le checksum intégré dans le dernier mot d’une seed BIP39 ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">À payer moins de frais sur la blockchain.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">À détecter immédiatement une erreur de saisie ou d’ordre lors de la restauration.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">À enregistrer votre adresse postale.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Un test de récupération (Recovery Check ou restauration à blanc sur hardware wallet hors ligne) confirme que les mêmes clés et adresses sont régénérées.">
+                <p class="ac-q-prompt">5. Comment prouver sans risque que votre sauvegarde gravée sur SATONA est 100 % exacte ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">En tapant vos 24 mots sur un site web de vérification.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">En envoyant une photo de la pièce au support technique.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">En effectuant un test de vérification hors ligne sur votre hardware wallet (Recovery Check ou restauration à blanc).</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+            </div>
+
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" class="btn-gold" data-exam-submit>Valider mon examen Palier 3</button>
+              <a class="btn-glass" href="academy-palier-4.html">Passer au Palier 4 — Protection →</a>
+              <a class="btn-glass" href="academy.html">Retour au Hub Academy</a>
+            </div>
+
+            <div class="ac-exam-result" data-exam-result aria-live="polite"></div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Glossary Popover -->
+  <div class="ac-glossary-pop" data-ac-glossary-pop role="dialog" aria-label="Définition du terme">
+    <div class="ac-glossary-pop-head">
+      <span class="ac-glossary-pop-title" data-pop-title>Terme</span>
+      <button type="button" class="ac-glossary-pop-close" data-pop-close aria-label="Fermer">✕</button>
+    </div>
+    <p data-pop-body></p>
+  </div>
+
+  <!-- ==================== FOOTER (UNIFIED V3) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Sauvegarde physique BIP39 en laiton massif. Hors ligne, binaire, permanente.</p>
+        </div>
+
+        <nav aria-label="Découvrir SATONA">
+          <h2>DÉCOUVRIR</h2>
+          <a href="index.html">Accueil</a>
+          <a href="howitworks.html">Mode d'emploi</a>
+          <a href="product.html">Le coffret</a>
+          <a href="academy.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Outils et sécurité">
+          <h2>OUTILS &amp; SÉCURITÉ</h2>
+          <a href="bip39.html">Liste BIP39</a>
+          <a href="binary.html">Code binaire</a>
+          <a href="visualizer.html">Visualiseur</a>
+          <a href="security.html">Sécurité</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>BESOIN D’AIDE ?</h2>
+          <p style="margin:0;">Une question sur votre coffret, la gravure ou votre commande ?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Télécharger le PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Informations légales">
+          <h2>LÉGAL</h2>
+          <a href="legal.html">Mentions légales</a>
+          <a href="privacy.html">Politique de confidentialité</a>
+          <a href="terms.html">Conditions générales de vente</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Tous droits réservés. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Langues">
+          <a href="../academy-palier-3.html" lang="en" data-lang-choice="en">EN</a>
+          <a href="./academy-palier-3.html" lang="fr" data-lang-choice="fr" aria-current="true">FR</a>
+          <a href="../de/academy-palier-3.html" lang="de" data-lang-choice="de">DE</a>
+          <a href="../it/academy-palier-3.html" lang="it" data-lang-choice="it">IT</a>
+          <a href="../es/academy-palier-3.html" lang="es" data-lang-choice="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../assets/accueil-v3/v3.js"></script>
+  <script defer src="../assets/accueil-v3/bip39-words.js"></script>
+  <script defer src="../assets/accueil-v3/academy-v3.js"></script>
+  <script defer src="../assets/accueil-v3/lang-detect.js"></script>
+</body>
+</html>
