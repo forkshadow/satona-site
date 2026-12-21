@@ -4,6 +4,7 @@
    ========================================================================== */
 (function () {
   'use strict';
+  const I18N = (window.SATONA_I18N && window.SATONA_I18N.product) || null;
 
   /* ---------- 1. Studio Gallery ---------- */
   const stageImg = document.getElementById('prodStageImg');
@@ -56,7 +57,7 @@
   }
 
   /* ---------- 2. Shipping Zone Selector (Verified Stripe Links) ---------- */
-  const ZONES = {
+  const ZONES = (I18N && I18N.zones) || {
     france: {
       href: 'https://buy.stripe.com/5kQaEX87h0m063F4dL0oM01',
       cta: 'Commander en France · 49,90 €',

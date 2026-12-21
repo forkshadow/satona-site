@@ -7,6 +7,7 @@
    ========================================================================== */
 (function () {
   'use strict';
+  const I18N = (window.SATONA_I18N && window.SATONA_I18N.faq) || null;
 
   function normalizeText(str) {
     return (str || '')
@@ -56,7 +57,7 @@
       if (!toggleAllBtn) return;
       const visible = index.filter((e) => !e.item.hidden);
       const allOpen = visible.length > 0 && visible.every((e) => e.item.classList.contains('is-open'));
-      toggleAllBtn.textContent = allOpen ? 'Tout replier' : 'Tout déplier';
+      toggleAllBtn.textContent = allOpen ? ((I18N && I18N.collapseAll) || 'Tout replier') : ((I18N && I18N.expandAll) || 'Tout déplier');
       toggleAllBtn.setAttribute('aria-pressed', String(allOpen));
     }
 
@@ -90,10 +91,10 @@
         if (rawQuery) {
           countEl.textContent =
             visibleCount === 0
-              ? 'Aucun résultat pour « ' + rawQuery + ' »'
-              : visibleCount + (visibleCount > 1 ? ' résultats' : ' résultat') + ' pour « ' + rawQuery + ' »';
+              ? (I18N && I18N.noResults ? I18N.noResults(rawQuery) : 'Aucun résultat pour « ' + rawQuery + ' »')
+              : (I18N && I18N.resultsFor ? I18N.resultsFor(visibleCount, rawQuery) : visibleCount + (visibleCount > 1 ? ' résultats' : ' résultat') + ' pour « ' + rawQuery + ' »');
         } else {
-          countEl.textContent = visibleCount + (visibleCount > 1 ? ' questions affichées' : ' question affichée');
+          countEl.textContent = I18N && I18N.questionsShown ? I18N.questionsShown(visibleCount) : (visibleCount + (visibleCount > 1 ? ' questions affichées' : ' question affichée'));
         }
       }
 
@@ -209,8 +210,8 @@
       if (statusEl) {
         statusEl.textContent =
           done === total
-            ? 'Prêt pour la gravure hors ligne (' + done + '/' + total + ')'
-            : done + ' / ' + total + ' vérifications cochées';
+            ? (I18N && I18N.secReady ? I18N.secReady(done, total) : 'Prêt pour la gravure hors ligne (' + done + '/' + total + ')')
+            : (I18N && I18N.secChecked ? I18N.secChecked(done, total) : done + ' / ' + total + ' vérifications cochées');
       }
     }
 

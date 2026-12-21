@@ -5,6 +5,7 @@
    ========================================================================== */
 (() => {
   'use strict';
+  const I18N = (window.SATONA_I18N && window.SATONA_I18N.tools) || null;
 
   const WORDS = Array.isArray(window.SATONA_BIP39_WORDS) ? window.SATONA_BIP39_WORDS : [];
   const WORD_TO_INDEX = new Map();
@@ -20,7 +21,7 @@
     for (let i = 0; i < 11; i++) {
       if (bits[i] === '1') parts.push(WEIGHTS[i]);
     }
-    if (!parts.length) return '0 = 0 (aucune case marquée)';
+    if (!parts.length) return (I18N && I18N.zeroSum) || '0 = 0 (aucune case marquée)';
     return `${parts.join(' + ')} = ${idx}`;
   };
 
@@ -82,7 +83,7 @@
       if (resIdx) resIdx.textContent = `#${pad4(idx)} (index ${idx})`;
       if (resBin) resBin.textContent = bits;
       if (resSum) resSum.textContent = formatSum(idx);
-      if (resCount) resCount.textContent = `${ones} case${ones > 1 ? 's' : ''} à marquer`;
+      if (resCount) resCount.textContent = I18N && I18N.casesToMark ? I18N.casesToMark(ones) : `${ones} case${ones > 1 ? 's' : ''} à marquer`;
       if (linkBin) linkBin.href = `test-binary-v3.html?word=${encodeURIComponent(word)}`;
       if (linkVis) linkVis.href = `test-visualizer-v3.html?w1=${encodeURIComponent(word)}`;
       if (resStrip) {
@@ -100,15 +101,15 @@
 
     const resolveInput = (raw) => {
       const clean = String(raw || '').trim().toLowerCase();
-      if (!clean) return { error: 'Saisissez un mot BIP39 ou un index entre 0 et 2047.' };
-      if (clean.includes(' ')) return { error: 'Saisissez un seul mot BIP39 à la fois (jamais votre phrase complète).' };
+      if (!clean) return { error: (I18N && I18N.errEmpty) || 'Saisissez un mot BIP39 ou un index entre 0 et 2047.' };
+      if (clean.includes(' ')) return { error: (I18N && I18N.errSingleWord) || 'Saisissez un seul mot BIP39 à la fois (jamais votre phrase complète).' };
       if (/^\d+$/.test(clean)) {
         const n = parseInt(clean, 10);
         if (n >= 0 && n < WORDS.length) return { idx: n };
-        return { error: 'L’index doit être compris entre 0 et 2047.' };
+        return { error: (I18N && I18N.errIndexRange) || 'L’index doit être compris entre 0 et 2047.' };
       }
       if (WORD_TO_INDEX.has(clean)) return { idx: WORD_TO_INDEX.get(clean) };
-      return { error: `« ${clean} » ne figure pas dans la liste anglaise BIP39.` };
+      return { error: I18N && I18N.errNotInBip39 ? I18N.errNotInBip39(clean) : `« ${clean} » ne figure pas dans la liste anglaise BIP39.` };
     };
 
     if (form && input) {
@@ -191,7 +192,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 't3-alpha-btn' + (L === activeLetter ? ' is-active' : '');
-        btn.textContent = L === 'ALL' ? 'Tous' : L;
+        btn.textContent = L === 'ALL' ? ((I18N && I18N.all) || 'Tous') : L;
         btn.setAttribute('aria-pressed', String(L === activeLetter));
         btn.addEventListener('click', () => {
           activeLetter = L;
@@ -239,9 +240,9 @@
             <span class="t3-word-bits-txt">${bits}</span>
           </div>
           <div class="t3-word-row-actions">
-            <button type="button" class="t3-word-link" data-inspect-idx="${idx}">Inspecter</button>
-            <a class="t3-word-link" href="test-binary-v3.html?word=${encodeURIComponent(w)}">Binaire →</a>
-            <a class="t3-word-link" href="test-visualizer-v3.html?w1=${encodeURIComponent(w)}">Pièce →</a>
+            <button type="button" class="t3-word-link" data-inspect-idx="${idx}">${(I18N && I18N.inspect) || 'Inspecter'}</button>
+            <a class="t3-word-link" href="test-binary-v3.html?word=${encodeURIComponent(w)}">${(I18N && I18N.binaryLink) || 'Binaire →'}</a>
+            <a class="t3-word-link" href="test-visualizer-v3.html?w1=${encodeURIComponent(w)}">${(I18N && I18N.coinLink) || 'Pièce →'}</a>
           </div>
         `;
         frag.appendChild(card);
@@ -251,17 +252,17 @@
 
       if (expCount) {
         if (!matches.length) {
-          expCount.textContent = 'Aucun mot trouvé dans la liste BIP39.';
+          expCount.textContent = (I18N && I18N.noWordFound) || 'Aucun mot trouvé dans la liste BIP39.';
         } else if (cap < matches.length) {
-          expCount.textContent = `Affichage de ${cap} sur ${matches.length} mots correspondants (liste complète : 2 048 mots, 0000 → 2047).`;
+          expCount.textContent = I18N && I18N.showingCap ? I18N.showingCap(cap, matches.length) : `Affichage de ${cap} sur ${matches.length} mots correspondants (liste complète : 2 048 mots, 0000 → 2047).`;
         } else {
-          expCount.textContent = `${matches.length} mot${matches.length > 1 ? 's' : ''} affiché${matches.length > 1 ? 's' : ''} sur 2 048.`;
+          expCount.textContent = I18N && I18N.wordsShown ? I18N.wordsShown(matches.length) : `${matches.length} mot${matches.length > 1 ? 's' : ''} affiché${matches.length > 1 ? 's' : ''} sur 2 048.`;
         }
       }
 
       if (expMoreBtn) {
         expMoreBtn.hidden = cap >= matches.length;
-        expMoreBtn.textContent = `Afficher tous les résultats (${matches.length})`;
+        expMoreBtn.textContent = I18N && I18N.showAllResults ? I18N.showAllResults(matches.length) : `Afficher tous les résultats (${matches.length})`;
       }
     };
 
@@ -322,7 +323,7 @@
       if (statIdx) statIdx.textContent = `#${pad4(currentIdx)} (${currentIdx})`;
       if (statBits) statBits.textContent = bits;
       if (sumEl) sumEl.textContent = formatSum(currentIdx);
-      if (punchEl) punchEl.textContent = `${ones} case${ones > 1 ? 's' : ''} poinçonnée${ones > 1 ? 's' : ''}`;
+      if (punchEl) punchEl.textContent = I18N && I18N.casesPunched ? I18N.casesPunched(ones) : `${ones} case${ones > 1 ? 's' : ''} poinçonnée${ones > 1 ? 's' : ''}`;
       if (msgEl) msgEl.textContent = '';
       if (linkVis) linkVis.href = `test-visualizer-v3.html?w1=${encodeURIComponent(word)}`;
       if (linkBip) linkBip.href = `test-bip39-v3.html?word=${encodeURIComponent(word)}`;
@@ -345,7 +346,7 @@
         btn.type = 'button';
         btn.className = 't3-bit-cell';
         btn.setAttribute('aria-pressed', 'false');
-        btn.setAttribute('aria-label', `Basculer le bit ${i + 1} (poids ${WEIGHTS[i]})`);
+        btn.setAttribute('aria-label', I18N && I18N.toggleBitAria ? I18N.toggleBitAria(i + 1, WEIGHTS[i]) : `Basculer le bit ${i + 1} (poids ${WEIGHTS[i]})`);
         btn.innerHTML = `<span class="t3-bit-weight">${WEIGHTS[i]}</span><span class="t3-bit-square" aria-hidden="true"></span><span class="t3-bit-val">0</span>`;
         btn.addEventListener('click', () => {
           const mask = 1 << (10 - i);
@@ -361,7 +362,7 @@
         if (WORD_TO_INDEX.has(q)) {
           syncAll(WORD_TO_INDEX.get(q), 'word');
         } else if (q && msgEl) {
-          msgEl.textContent = 'Continuez à taper ou choisissez un mot dans la liste BIP39.';
+          msgEl.textContent = (I18N && I18N.keepTyping) || 'Continuez à taper ou choisissez un mot dans la liste BIP39.';
         }
 
         if (!suggest) return;
@@ -413,7 +414,7 @@
         if (!raw) return;
         const n = Number(raw);
         if (!Number.isInteger(n) || n < 0 || n > 2047) {
-          if (msgEl) msgEl.textContent = 'Saisissez un nombre entier entre 0 et 2047.';
+          if (msgEl) msgEl.textContent = (I18N && I18N.errIntRange) || 'Saisissez un nombre entier entre 0 et 2047.';
           return;
         }
         syncAll(n, 'pos');
@@ -424,7 +425,7 @@
       bitsInput.addEventListener('input', () => {
         const raw = bitsInput.value.trim();
         if (!/^[01]{11}$/.test(raw)) {
-          if (msgEl) msgEl.textContent = 'Saisissez exactement 11 caractères composés uniquement de 0 et 1.';
+          if (msgEl) msgEl.textContent = (I18N && I18N.errBits11) || 'Saisissez exactement 11 caractères composés uniquement de 0 et 1.';
           return;
         }
         syncAll(parseInt(raw, 2), 'bits');
@@ -560,10 +561,10 @@
       });
       if (faceLabel) {
         faceLabel.innerHTML = isDualMode
-          ? 'Vue : <strong>RECTO (1–12) + VERSO (13–24)</strong>'
+          ? ((I18N && I18N.dualViewHtml) || 'Vue : <strong>RECTO (1–12) + VERSO (13–24)</strong>')
           : face === 'recto'
-            ? 'Face active : <strong>RECTO · Mots 1 à 12</strong>'
-            : 'Face active : <strong>VERSO · Mots 13 à 24</strong>';
+            ? ((I18N && I18N.activeFaceRectoHtml) || 'Face active : <strong>RECTO · Mots 1 à 12</strong>')
+            : ((I18N && I18N.activeFaceVersoHtml) || 'Face active : <strong>VERSO · Mots 13 à 24</strong>');
       }
     };
 
@@ -605,7 +606,7 @@
           class: 't3-arc-hit',
         });
         const t = elSvg('title');
-        t.textContent = `Mot #${w} (${spec.face === 'recto' ? 'Recto' : 'Verso'} · Anneau ${spec.ring})`;
+        t.textContent = I18N && I18N.wordSvgTitle ? I18N.wordSvgTitle(w, spec.face, spec.ring) : `Mot #${w} (${spec.face === 'recto' ? 'Recto' : 'Verso'} · Anneau ${spec.ring})`;
         arc.appendChild(t);
         arc.addEventListener('click', () => selectSlot(w));
         hitLayer.appendChild(arc);
@@ -618,7 +619,7 @@
             class: 't3-cell-hit',
           });
           const ct = elSvg('title');
-          ct.textContent = `Mot #${w} · Bit ${cell.bit + 1} (poids ${WEIGHTS[cell.bit]}) — cliquer pour basculer`;
+          ct.textContent = I18N && I18N.cellSvgTitle ? I18N.cellSvgTitle(w, cell.bit + 1, WEIGHTS[cell.bit]) : `Mot #${w} · Bit ${cell.bit + 1} (poids ${WEIGHTS[cell.bit]}) — cliquer pour basculer`;
           hit.appendChild(ct);
           hit.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -714,10 +715,10 @@
       if (inspWord) {
         inspWord.innerHTML = valid
           ? `<small>#${pad4(idx)}</small>${escapeHtml(word)}`
-          : `<small>Mot #${activeSlot}</small><span style="color:var(--steel)">Vide — saisissez un mot ou cliquez une case</span>`;
+          : (I18N && I18N.emptySlotHtml ? I18N.emptySlotHtml(activeSlot) : `<small>Mot #${activeSlot}</small><span style="color:var(--steel)">Vide — saisissez un mot ou cliquez une case</span>`);
       }
       if (inspMeta) {
-        inspMeta.textContent = `Emplacement #${activeSlot} · ${spec.face === 'recto' ? 'Recto' : 'Verso'} · Anneau ${spec.ring}`;
+        inspMeta.textContent = I18N && I18N.slotMeta ? I18N.slotMeta(activeSlot, spec.face, spec.ring) : `Emplacement #${activeSlot} · ${spec.face === 'recto' ? 'Recto' : 'Verso'} · Anneau ${spec.ring}`;
       }
       if (inspStrip) {
         inspStrip.innerHTML = '';
@@ -727,14 +728,14 @@
           btn.type = 'button';
           btn.className = 't3-bit-cell' + (on ? ' is-on' : '');
           btn.setAttribute('aria-pressed', String(on));
-          btn.setAttribute('aria-label', `Mot ${activeSlot}, bit ${i + 1} (poids ${WEIGHTS[i]})`);
+          btn.setAttribute('aria-label', I18N && I18N.slotBitAria ? I18N.slotBitAria(activeSlot, i + 1, WEIGHTS[i]) : `Mot ${activeSlot}, bit ${i + 1} (poids ${WEIGHTS[i]})`);
           btn.innerHTML = `<span class="t3-bit-weight">${WEIGHTS[i]}</span><span class="t3-bit-square" aria-hidden="true"></span><span class="t3-bit-val">${valid ? bits[i] : '0'}</span>`;
           btn.addEventListener('click', () => toggleBitOnSlot(activeSlot, i));
           inspStrip.appendChild(btn);
         }
       }
       if (inspSum) {
-        inspSum.textContent = valid ? `${formatSum(idx)} · binaire ${bits}` : 'Cliquez sur une case (1024 → 1) ou sur la pièce pour décoder en direct.';
+        inspSum.textContent = valid ? `${formatSum(idx)} · ${(I18N && I18N.binaryPrefix) || 'binaire'} ${bits}` : ((I18N && I18N.clickCellHint) || 'Cliquez sur une case (1024 → 1) ou sur la pièce pour décoder en direct.');
       }
     };
 
@@ -759,7 +760,7 @@
         }
       }
       if (statsLabel) {
-        statsLabel.innerHTML = `<strong>${validCount} / 24</strong> mots valides · <strong>${totalPunches}</strong> poinçons`;
+        statsLabel.innerHTML = I18N && I18N.statsHtml ? I18N.statsHtml(validCount, totalPunches) : `<strong>${validCount} / 24</strong> mots valides · <strong>${totalPunches}</strong> poinçons`;
       }
     };
 
@@ -787,7 +788,7 @@
         box.className = 't3-slot';
         box.innerHTML = `
           <span class="t3-slot-num">${String(w).padStart(2, '0')}</span>
-          <input type="text" class="t3-slot-input" name="word${w}" placeholder="Mot ${w}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Mot BIP39 numéro ${w}">
+          <input type="text" class="t3-slot-input" name="word${w}" placeholder="${I18N && I18N.wordPlaceholder ? I18N.wordPlaceholder(w) : 'Mot ' + w}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${I18N && I18N.wordInputAria ? I18N.wordInputAria(w) : 'Mot BIP39 numéro ' + w}">
           <span class="t3-slot-status" aria-hidden="true"></span>
           <div class="t3-suggest" hidden></div>
         `;
@@ -870,15 +871,15 @@
     };
 
     document.getElementById('visDemo12')?.addEventListener('click', () => {
-      loadWordArray(DEMO_12, 'Exemple pédagogique 12 mots chargé (Recto uniquement — mots publics de démonstration).');
+      loadWordArray(DEMO_12, (I18N && I18N.demo12) || 'Exemple pédagogique 12 mots chargé (Recto uniquement — mots publics de démonstration).');
     });
 
     document.getElementById('visDemo24')?.addEventListener('click', () => {
-      loadWordArray(DEMO_24, 'Exemple pédagogique 24 mots chargé (Recto 1–12 + Verso 13–24 — mots publics de démonstration).');
+      loadWordArray(DEMO_24, (I18N && I18N.demo24) || 'Exemple pédagogique 24 mots chargé (Recto 1–12 + Verso 13–24 — mots publics de démonstration).');
     });
 
     document.getElementById('visClearAll')?.addEventListener('click', () => {
-      loadWordArray([], 'Plaque réinitialisée.');
+      loadWordArray([], (I18N && I18N.plateReset) || 'Plaque réinitialisée.');
     });
 
     // Face & dual view controls
