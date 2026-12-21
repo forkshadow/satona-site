@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codificación binaria BIP39 de 11 bits — SATONA</title>
+  <meta name="description" content="Comprende cómo leer y decodificar tu pieza SATONA en binario de 11 bits (1024..1) sin ordenador, con convertidor interactivo 100 % local.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/tools-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · ES) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Inicio">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navegación principal">
+        <a href="test-accueil-v3.html">Inicio</a>
+        <a href="test-howitworks-v3.html">Cómo funciona</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html">Seguridad</a>
+        <a href="test-product-v3.html">El Kit</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy" href="test-academy-v3.html">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Idioma">
+        <a href="../test-binary-v3.html" lang="en">EN</a>
+        <a href="../fr/test-binary-v3.html" lang="fr">FR</a>
+        <a href="../de/test-binary-v3.html" lang="de">DE</a>
+        <a href="../it/test-binary-v3.html" lang="it">IT</a>
+        <a href="./test-binary-v3.html" lang="es" aria-current="true">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Pedir</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Abrir el menú" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html">Inicio</a>
+    <a href="test-howitworks-v3.html">Cómo funciona</a>
+    <a href="test-bip39-v3.html">BIP39</a>
+    <a href="test-security-v3.html">Seguridad</a>
+    <a href="test-product-v3.html">El Kit</a>
+    <a href="test-faq-v3.html">FAQ</a>
+    <a href="test-academy-v3.html" class="text-gold">SATONA ACADEMY</a>
+  </div>
+
+  <main id="main" class="p3-main">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="p3-hero">
+      <div class="v3-container">
+        <div class="p3-hero-inner">
+          <p class="eyebrow">BIP39 · CODIFICACIÓN BINARIA DE 11 BITS</p>
+          <h1>Cómo leer tu<br>pieza SATONA.</h1>
+          <p class="p3-hero-lead">
+            Ningún código propietario. Cada línea contiene simplemente la posición de una palabra BIP39 (<span class="mono">0</span> a <span class="mono">2 047</span>) escrita en binario de <strong class="text-gold">11 bits</strong>: <span class="mono">1024 · 512 · 256 · 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</span>.
+          </p>
+
+          <div class="p3-pills">
+            <a class="p3-pill" href="#convertisseur-binaire"><span class="p3-pill-num">01</span> Convertidor interactivo</a>
+            <a class="p3-pill" href="#principe"><span class="p3-pill-num">02</span> Una palabra → 11 bits</a>
+            <a class="p3-pill" href="#lecture"><span class="p3-pill-num">03</span> Leer sin ordenador</a>
+            <a class="p3-pill" href="#perennite"><span class="p3-pill-num">04</span> ¿Y dentro de 20 años?</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01. BIDIRECTIONAL INTERACTIVE CONVERTER ==================== -->
+    <section id="convertisseur-binaire" class="p3-section">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">01 · HERRAMIENTA BIDIRECCIONAL 100 % LOCAL</p>
+          <h2>Pruébalo tú mismo: Palabra ↔ Binario de 11 bits</h2>
+          <p>Escribe una palabra BIP39 para encender las casillas correspondientes, <strong>o haz clic directamente sobre las 11 casillas de abajo</strong> para marcarlas o desmarcarlas y ver la suma y la palabra BIP39 actualizarse al instante.</p>
+        </div>
+
+        <div class="t3-panel t3-panel--gold">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;margin-bottom:16px;">
+            <div class="t3-input-wrap">
+              <label class="t3-label" for="binWordInput">Modo Palabra → Binario (palabra BIP39)</label>
+              <input type="text" id="binWordInput" class="t3-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ej. approve, satoshi, zoo">
+              <div id="binWordSuggest" class="t3-suggest" hidden></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="t3-btn-chip" data-bin-preset="abandon">abandon</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="about">about</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="satoshi">satoshi</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="zoo">zoo</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="__random__">🎲 Aleatoria</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="__zero__">↺ Todo a 0</button>
+            </div>
+          </div>
+
+          <p class="t3-label" style="margin-top:20px;">Modo Binario → Palabra: haz clic en las 11 casillas (lectura MSB → LSB: de 1024 a 1)</p>
+          <div id="binInteractiveStrip" class="t3-bit-strip" role="group" aria-label="11 casillas binarias clicables"></div>
+
+          <div class="t3-sum-bar">
+            <span>Suma en directo: <strong id="binSumEquation" class="t3-sum-equation">64 + 16 + 4 + 2 = 86</strong></span>
+            <span id="binPunchCount">4 casillas punzonadas</span>
+          </div>
+
+          <div class="t3-readout-grid" style="margin-top:18px;margin-bottom:0;">
+            <div class="t3-stat-box">
+              <span>Palabra BIP39 decodificada</span>
+              <strong id="binStatWord" class="is-gold">approve</strong>
+            </div>
+            <div class="t3-stat-box">
+              <span>Posición en la lista</span>
+              <strong id="binStatIdx">#0086 (86)</strong>
+            </div>
+            <div class="t3-stat-box">
+              <span>Cadena binaria de 11 bits</span>
+              <strong id="binStatBits">00001010110</strong>
+            </div>
+          </div>
+
+          <div class="t3-sync-grid">
+            <div>
+              <label class="t3-label" for="binPosInput">Entrada directa · Posición decimal (0 a 2047)</label>
+              <input type="number" id="binPosInput" class="t3-input" min="0" max="2047" step="1" value="86" inputmode="numeric">
+            </div>
+            <div>
+              <label class="t3-label" for="binBitsInput">Entrada directa · Cadena binaria (11 dígitos 0 o 1)</label>
+              <input type="text" id="binBitsInput" class="t3-input" maxlength="11" value="00001010110" inputmode="numeric" spellcheck="false">
+            </div>
+          </div>
+
+          <p id="binConverterMsg" class="t3-error" aria-live="polite"></p>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+            <span class="t3-pill-badge">100 % local · 0 peticiones de red · ningún dato almacenado</span>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a id="binLinkVisualizer" class="t3-btn-gold t3-btn-sm" href="test-visualizer-v3.html?w1=approve">Ver esta palabra en la pieza 24 palabras →</a>
+              <a id="binLinkBip39" class="t3-btn-ghost t3-btn-sm" href="test-bip39-v3.html?word=approve">Explorar la lista BIP39</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. UN MOT -> 11 BITS ==================== -->
+    <section id="principe" class="p3-section p3-section--alt">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">02 · CORRESPONDENCIA DIRECTA</p>
+          <h2>Una palabra → una posición → 11 bits</h2>
+          <p>La lista oficial BIP39 en inglés contiene 2 048 palabras. Cada palabra ocupa una posición fija comprendida entre <span class="mono">0</span> y <span class="mono">2 047</span>. SATONA no transforma arbitrariamente la palabra: simplemente toma esa posición y la escribe en binario de 11 bits.</p>
+        </div>
+
+        <div class="t3-num-grid">
+          <div class="t3-num-card"><span>0</span><code>00000000000</code></div>
+          <div class="t3-num-card"><span>1</span><code>00000000001</code></div>
+          <div class="t3-num-card"><span>2</span><code>00000000010</code></div>
+          <div class="t3-num-card"><span>3</span><code>00000000011</code></div>
+          <div class="t3-num-card"><span>4</span><code>00000000100</code></div>
+        </div>
+
+        <div class="p3-grid-2" style="margin-top:26px;">
+          <article class="p3-card">
+            <span class="p3-card-tag">EJEMPLO CONCRETO</span>
+            <h3>ABOUT → posición 3 → 00000000011</h3>
+            <p>La palabra <strong class="mono text-gold">about</strong> ocupa el índice <strong class="mono">3</strong> en la lista BIP39 (tras <span class="mono">abandon = 0</span>, <span class="mono">ability = 1</span>, <span class="mono">able = 2</span>). En binario de 11 bits, <span class="mono">3 = 2 + 1</span>, es decir, únicamente las dos últimas casillas marcadas: <code class="mono text-gold">00000000011</code>.</p>
+          </article>
+
+          <article class="p3-card p3-card--accent">
+            <span class="p3-card-tag">¿POR QUÉ 11 CASILLAS?</span>
+            <h3>2¹¹ = 2 048 valores exactos</h3>
+            <p>Once bits permiten representar exactamente 2 048 valores distintos, el número exacto de entradas de la lista BIP39. Así, <strong>1 palabra BIP39 → 1 posición (0–2047) → 11 bits → 1 línea SATONA</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. READ WITHOUT COMPUTER ==================== -->
+    <section id="lecture" class="p3-section">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">03 · DECODIFICACIÓN MANUAL</p>
+          <h2>Recuperar una palabra desde tu pieza, sin ordenador</h2>
+          <p>Una casilla marcada (punzonada) representa <strong class="mono text-gold">1</strong>. Una casilla vacía representa <strong class="mono">0</strong>. Para hallar la posición de la palabra, lee de izquierda a derecha (del bit más significativo <span class="mono">1024</span> al menos significativo <span class="mono">1</span>) y suma simplemente los pesos de las casillas marcadas.</p>
+        </div>
+
+        <div class="t3-panel">
+          <p class="t3-label">Ejemplo de lectura manual: 00001010110</p>
+          <div class="t3-bit-strip" aria-label="Ejemplo binario 00001010110 = 86">
+            <div class="t3-bit-cell"><span class="t3-bit-weight">1024</span><span class="t3-bit-square"></span><span class="t3-bit-val">0</span></div>
+            <div class="t3-bit-cell"><span class="t3-bit-weight">512</span><span class="t3-bit-square"></span><span class="t3-bit-val">0</span></div>
+            <div class="t3-bit-cell"><span class="t3-bit-weight">256</span><span class="t3-bit-square"></span><span class="t3-bit-val">0</span></div>
+            <div class="t3-bit-cell"><span class="t3-bit-weight">128</span><span class="t3-bit-square"></span><span class="t3-bit-val">0</span></div>
+            <div class="t3-bit-cell is-on"><span class="t3-bit-weight">64</span><span class="t3-bit-square"></span><span class="t3-bit-val">1</span></div>
+            <div class="t3-bit-cell"><span class="t3-bit-weight">32</span><span class="t3-bit-square"></span><span class="t3-bit-val">0</span></div>
+            <div class="t3-bit-cell is-on"><span class="t3-bit-weight">16</span><span class="t3-bit-square"></span><span class="t3-bit-val">1</span></div>
+            <div class="t3-bit-cell"><span class="t3-bit-weight">8</span><span class="t3-bit-square"></span><span class="t3-bit-val">0</span></div>
+            <div class="t3-bit-cell is-on"><span class="t3-bit-weight">4</span><span class="t3-bit-square"></span><span class="t3-bit-val">1</span></div>
+            <div class="t3-bit-cell is-on"><span class="t3-bit-weight">2</span><span class="t3-bit-square"></span><span class="t3-bit-val">1</span></div>
+            <div class="t3-bit-cell"><span class="t3-bit-weight">1</span><span class="t3-bit-square"></span><span class="t3-bit-val">0</span></div>
+          </div>
+
+          <div class="t3-sum-bar">
+            <span>Cálculo manual: <strong class="t3-sum-equation">64 + 16 + 4 + 2 = 86</strong></span>
+            <span>Posición <strong>#0086</strong> en BIP39 → <strong class="text-gold">approve</strong></span>
+          </div>
+
+          <div class="p3-flow" style="margin-top:24px;">
+            <div class="p3-flow-step"><strong>11 CASILLAS</strong><small>Sobre la pieza</small></div>
+            <span class="p3-flow-arrow" aria-hidden="true">→</span>
+            <div class="p3-flow-step"><strong>NÚMERO BINARIO</strong><small>00001010110</small></div>
+            <span class="p3-flow-arrow" aria-hidden="true">→</span>
+            <div class="p3-flow-step"><strong>SUMA</strong><small>64 + 16 + 4 + 2 = 86</small></div>
+            <span class="p3-flow-arrow" aria-hidden="true">→</span>
+            <div class="p3-flow-step p3-flow-step--gold"><strong>PALABRA ORIGINAL</strong><small>Lista BIP39 #0086</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. IN 20 YEARS + OFFLINE NOTICE ==================== -->
+    <section id="perennite" class="p3-section p3-section--alt">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">04 · INDEPENDENCIA TOTAL</p>
+          <h2>¿Y si SATONA ya no existe dentro de 20 años?</h2>
+          <p>Tu pieza no depende de SATONA para ser decodificada. El binario es una notación matemática universal: no existe ninguna clave SATONA, ningún algoritmo propietario ni ningún servidor necesario para interpretar las 11 casillas.</p>
+        </div>
+
+        <div class="p3-flow" style="margin-bottom:28px;">
+          <div class="p3-flow-step"><strong>PIEZA SATONA</strong><small>Latón macizo</small></div>
+          <span class="p3-flow-arrow" aria-hidden="true">→</span>
+          <div class="p3-flow-step"><strong>POSICIÓN DE LA PALABRA</strong><small>Suma 1024..1</small></div>
+          <span class="p3-flow-arrow" aria-hidden="true">→</span>
+          <div class="p3-flow-step"><strong>LISTA BIP39</strong><small>Estándar público</small></div>
+          <span class="p3-flow-arrow" aria-hidden="true">→</span>
+          <div class="p3-flow-step p3-flow-step--gold"><strong>FRASE DE RECUPERACIÓN</strong><small>Restauración libre</small></div>
+        </div>
+
+        <div class="t3-security-banner t3-security-banner--warn">
+          <div class="t3-security-copy">
+            <p class="t3-security-title">Advertencia sin conexión</p>
+            <p>Esta herramienta pedagógica convierte una palabra aislada en local, sin peticiones de red. Para punzonar o restaurar tu frase de recuperación real, trabaja siempre sin conexión con la tabla PDF impresa.</p>
+          </div>
+          <div class="t3-security-actions">
+            <a class="t3-btn-gold t3-btn-sm" href="../assets/pdf/bip39binary.pdf" download>Descargar el PDF BIP39</a>
+            <a class="t3-btn-ghost t3-btn-sm" href="test-visualizer-v3.html">Abrir el visualizador 24 palabras →</a>
+            <a class="t3-btn-ghost t3-btn-sm" href="test-howitworks-v3.html">Cómo funciona</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== UNIFIED FOOTER (ES) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Copia de seguridad física BIP39 en latón macizo. Diseñada sin conexión en Europa para resistir al fuego, al agua y al paso de las décadas.</p>
+        </div>
+
+        <nav aria-label="Explorar">
+          <h2>EXPLORAR</h2>
+          <a href="test-accueil-v3.html">Inicio</a>
+          <a href="test-howitworks-v3.html">Cómo funciona</a>
+          <a href="test-product-v3.html">El Kit</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Herramientas y seguridad">
+          <h2>HERRAMIENTAS Y SEGURIDAD</h2>
+          <a href="test-bip39-v3.html">Lista BIP39</a>
+          <a href="test-binary-v3.html" aria-current="page">Código binario</a>
+          <a href="test-visualizer-v3.html">Visualizador</a>
+          <a href="test-security-v3.html">Seguridad</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>¿NECESITAS AYUDA?</h2>
+          <p style="margin:0;">¿Alguna duda sobre tu estuche, el punzonado o tu pedido?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Descargar el PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Información legal">
+          <h2>LEGAL</h2>
+          <a href="test-legal-v3.html">Aviso legal</a>
+          <a href="test-privacy-v3.html">Política de privacidad</a>
+          <a href="test-terms-v3.html">Condiciones generales de venta</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Todos los derechos reservados. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Idioma">
+        <a href="../test-binary-v3.html" lang="en">EN</a>
+        <a href="../fr/test-binary-v3.html" lang="fr">FR</a>
+        <a href="../de/test-binary-v3.html" lang="de">DE</a>
+        <a href="../it/test-binary-v3.html" lang="it">IT</a>
+        <a href="./test-binary-v3.html" lang="es" aria-current="true">ES</a>
+      </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../assets/accueil-v3/i18n/es.js"></script>
+  <script defer src="../assets/accueil-v3/bip39-words.js"></script>
+  <script defer src="../assets/accueil-v3/v3.js"></script>
+  <script defer src="../assets/accueil-v3/tools-v3.js"></script>
+</body>
+</html>
