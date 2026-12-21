@@ -380,3 +380,99 @@
       if(!v.src) return; if(inView){ tryPlay(); } else v.pause(); }); },{threshold:0.01}).observe(hero);
   }
 })();
+
+/* ===== Lazy 3D mechanical videos (poincon & percussion) on HomePage ===== */
+(function () {
+  var vids = document.querySelectorAll('video[data-v3-b64video]');
+  if (!vids.length) return;
+  var base = (document.documentElement.lang === 'en' ? 'assets/accueil-v3/video/' : '../assets/accueil-v3/video/');
+  var manifestPromise = null;
+  var blobCache = {};
+
+  function getBlobUrl(key) {
+    if (blobCache[key]) return blobCache[key];
+    if (!manifestPromise) {
+      manifestPromise = fetch(base + 'howitworks_videos.json').then(function (r) {
+        if (!r.ok) throw new Error('manifest');
+        return r.json();
+      });
+    }
+    blobCache[key] = manifestPromise.then(function (m) {
+      var list = m[key] || [];
+      if (!list.length) throw new Error('missing:' + key);
+      return Promise.all(list.map(function (f) {
+        return fetch(base + f).then(function (r) {
+          if (!r.ok) throw new Error(f);
+          return r.text();
+        });
+      }));
+    }).then(function (parts) {
+      var bin = atob(parts.join('').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+    });
+    return blobCache[key];
+  }
+
+  function setupVideo(v) {
+    var key = v.getAttribute('data-v3-b64video');
+    if (!key) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.loop = true;
+    v.autoplay = true;
+
+    var loaded = false;
+    var inView = false;
+
+    function tryPlay() {
+      if (!inView || !v.src) return;
+      v.muted = true;
+      var p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+
+    function reveal() {
+      v.classList.add('is-ready');
+      tryPlay();
+    }
+
+    function startLoad() {
+      if (loaded) return;
+      loaded = true;
+      getBlobUrl(key).then(function (blobUrl) {
+        v.addEventListener('loadeddata', reveal, { once: true });
+        v.addEventListener('canplay', reveal, { once: true });
+        v.addEventListener('playing', reveal, { once: true });
+        v.src = blobUrl;
+        v.load();
+        if (v.readyState >= 2) reveal();
+        else tryPlay();
+      }).catch(function () {});
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            inView = true;
+            startLoad();
+            tryPlay();
+          } else {
+            inView = false;
+            if (v.src && !v.paused) v.pause();
+          }
+        });
+      }, { rootMargin: '240px 0px', threshold: 0.01 }).observe(v);
+    } else {
+      inView = true;
+      startLoad();
+    }
+  }
+
+  for (var i = 0; i < vids.length; i++) setupVideo(vids[i]);
+})();

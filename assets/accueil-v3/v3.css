@@ -1772,3 +1772,208 @@ html.v3-noscroll,html.v3-noscroll body{overflow:hidden}
   .closing-media picture{display:block;position:absolute;left:0;right:0;top:-22%;height:122%}
   .closing-media img{object-position:center center!important}
 }
+
+/* ===== Mobile drawer language switcher, inline guide links & 3D mechanical duo ===== */
+.v3-mobile-drawer {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.v3-drawer-langs {
+  display: flex !important;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 18px;
+  padding-bottom: 12px;
+  border-top: 1px solid var(--gold-hairline);
+}
+
+.v3-drawer-langs-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--steel-muted);
+}
+
+.v3-drawer-langs-pills {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v3-mobile-drawer .v3-drawer-langs-pills a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--steel);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.v3-mobile-drawer .v3-drawer-langs-pills a:hover {
+  border-color: rgba(201, 169, 110, 0.55);
+  color: var(--ivory);
+}
+
+.v3-mobile-drawer .v3-drawer-langs-pills a[aria-current="true"] {
+  border-color: rgba(201, 169, 110, 0.72);
+  background: rgba(201, 169, 110, 0.16);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Subtle luxury inline link to howitworks.html */
+.v3-hero-guide-wrap {
+  margin-top: 16px;
+}
+
+.v3-inline-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: rgba(217, 189, 134, 0.9);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.28);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.v3-inline-guide-link:hover {
+  color: var(--gold);
+  border-bottom-color: rgba(201, 169, 110, 0.78);
+}
+
+.v3-inline-guide-link .v3-arrow {
+  display: inline-block;
+  transition: transform 0.22s ease;
+}
+
+.v3-inline-guide-link:hover .v3-arrow {
+  transform: translateX(4px);
+}
+
+/* Subtle 3D mechanical duo band on HomePage */
+.v3-mech-band {
+  position: relative;
+  padding: clamp(54px, 6.5vw, 88px) 0;
+  background:
+    radial-gradient(ellipse 68% 55% at 50% 0%, rgba(201, 169, 110, 0.055), transparent 72%),
+    var(--bg-obsidian, #050608);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.v3-mech-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto clamp(28px, 3.5vw, 40px);
+}
+
+.v3-mech-header .eyebrow {
+  margin-bottom: 8px;
+}
+
+.v3-mech-title {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  margin: 0;
+}
+
+.v3-mech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.v3-mech-card {
+  margin: 0;
+  background: rgba(12, 14, 19, 0.78);
+  border: 1px solid rgba(201, 169, 110, 0.2);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  transition: border-color 0.25s ease;
+}
+
+.v3-mech-card:hover {
+  border-color: rgba(201, 169, 110, 0.42);
+}
+
+.v3-mech-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #07080c;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.14);
+}
+
+.v3-mech-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.v3-mech-video.is-ready {
+  opacity: 1;
+}
+
+.v3-mech-caption {
+  padding: 16px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.v3-mech-caption strong {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--ivory);
+  letter-spacing: 0.005em;
+}
+
+.v3-mech-caption span {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--steel);
+}
+
+.v3-mech-footer {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .v3-hero-guide-wrap {
+    margin-top: 12px;
+  }
+
+  .v3-mech-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .v3-mech-caption {
+    padding: 14px 16px 16px;
+  }
+}
