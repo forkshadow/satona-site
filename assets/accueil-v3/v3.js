@@ -486,3 +486,28 @@
 
   for (var i = 0; i < vids.length; i++) setupVideo(vids[i]);
 })();
+
+/* iOS/Chrome iOS: no input zoom + reset zoom when keyboard closes */
+(function(){
+  if(!('ontouchstart' in window) && !(navigator.maxTouchPoints>0)) return;
+  var SEL='input, textarea, select';
+  function mobile(){ return window.innerWidth <= 768; }
+  document.addEventListener('focusin', function(e){
+    var el=e.target; if(!el || !el.matches || !el.matches(SEL) || !mobile()) return;
+    try{ if(parseFloat(getComputedStyle(el).fontSize) < 16) el.style.fontSize='16px'; }catch(_){}
+  }, true);
+  var t=null;
+  document.addEventListener('focusout', function(e){
+    var el=e.target; if(!el || !el.matches || !el.matches(SEL) || !mobile()) return;
+    clearTimeout(t);
+    t=setTimeout(function(){
+      var a=document.activeElement; if(a && a.matches && a.matches(SEL)) return;
+      var vv=window.visualViewport;
+      if(vv && !(vv.scale > 1.01)) return;
+      var m=document.querySelector('meta[name="viewport"]'); if(!m) return;
+      var orig=m.getAttribute('content') || 'width=device-width, initial-scale=1';
+      m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1');
+      setTimeout(function(){ m.setAttribute('content', orig); }, 150);
+    }, 60);
+  }, true);
+})();
