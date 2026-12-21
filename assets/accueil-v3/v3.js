@@ -7,6 +7,7 @@
    ========================================================================== */
 (function () {
   'use strict';
+  const I18N = (window.SATONA_I18N && window.SATONA_I18N.v3) || null;
 
   /* ---------- 1. Mobile Menu Drawer ---------- */
   const menuBtn = document.querySelector('[data-v3-menu]');
@@ -239,7 +240,7 @@
         activeWordEl.innerHTML = '<span>#' + pad4(currentIdx) + '</span>' + word.toUpperCase();
       }
       if (activeCountEl) {
-        activeCountEl.textContent = ones + ' case' + (ones > 1 ? 's' : '') + ' à frapper';
+        activeCountEl.textContent = I18N && I18N.casesToPunch ? I18N.casesToPunch(ones) : (ones + ' case' + (ones > 1 ? 's' : '') + ' à frapper');
       }
 
       sampleBtns.forEach((btn) => {
@@ -251,7 +252,7 @@
       if (timer) clearInterval(timer);
       playing = true;
       if (instrumentEl) instrumentEl.classList.remove('is-paused');
-      if (toggleBtn) toggleBtn.textContent = '❚❚ Pause';
+      if (toggleBtn) toggleBtn.textContent = (I18N && I18N.pause) || '❚❚ Pause';
       timer = setInterval(() => {
         renderIndex(currentIdx + 1);
       }, 620);
@@ -262,7 +263,7 @@
       timer = null;
       playing = false;
       if (instrumentEl) instrumentEl.classList.add('is-paused');
-      if (toggleBtn) toggleBtn.textContent = '▶ Lecture';
+      if (toggleBtn) toggleBtn.textContent = (I18N && I18N.play) || '▶ Lecture';
     }
 
     if (toggleBtn) {
@@ -330,7 +331,7 @@
 (function(){
   var v=document.getElementById('v3HeroVideo'); if(!v) return;
   var k=window.matchMedia('(max-width: 768px)').matches?'mobile':'desktop';
-  var base='../assets/accueil-v3/video/';
+  var base=(document.documentElement.lang==='en'?'assets/accueil-v3/video/':'../assets/accueil-v3/video/');
   v.muted=true; v.defaultMuted=true; v.setAttribute('muted','');
   v.playsInline=true; v.setAttribute('playsinline','');
   v.loop=true; v.autoplay=true;

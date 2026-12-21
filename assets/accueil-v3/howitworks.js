@@ -3,6 +3,7 @@
    100% offline in browser · Exact physical 4-ring concentric geometry
    ========================================================================== */
 (() => {
+  const I18N = (window.SATONA_I18N && window.SATONA_I18N.howitworks) || null;
   const WORDS = Array.isArray(window.SATONA_BIP39_WORDS) ? window.SATONA_BIP39_WORDS : [];
   const WORD_TO_INDEX = new Map();
   WORDS.forEach((w, i) => WORD_TO_INDEX.set(w, i));
@@ -126,14 +127,14 @@
   document.querySelectorAll('[data-hiw-video]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openVideoModal(btn.dataset.hiwVideo, btn.dataset.hiwPoster || '', btn.dataset.hiwTitle || 'Vidéo SATONA');
+      openVideoModal(btn.dataset.hiwVideo, btn.dataset.hiwPoster || '', btn.dataset.hiwTitle || (I18N && I18N.defaultVideoTitle) || 'Vidéo SATONA');
     });
   });
   const b64VideoCache = new Map();
   let b64ManifestPromise = null;
   const loadB64VideoUrl = async (key) => {
     if (b64VideoCache.has(key)) return b64VideoCache.get(key);
-    const vBase = '../assets/accueil-v3/video/';
+    const vBase = (document.documentElement.lang === 'en' ? 'assets/accueil-v3/video/' : '../assets/accueil-v3/video/');
     if (!b64ManifestPromise) {
       b64ManifestPromise = fetch(vBase + 'howitworks_videos.json').then((r) => {
         if (!r.ok) throw new Error('manifest');
@@ -209,7 +210,7 @@
   const updateChecklist = () => {
     const done = checkBtns.filter((b) => b.classList.contains('is-checked')).length;
     if (checkCountEl) {
-      checkCountEl.textContent = done === checkBtns.length ? `${done} / ${checkBtns.length} · Complet ✓` : `${done} / ${checkBtns.length} vérifiés`;
+      checkCountEl.textContent = done === checkBtns.length ? (I18N && I18N.checkComplete ? I18N.checkComplete(done, checkBtns.length) : `${done} / ${checkBtns.length} · Complet ✓`) : (I18N && I18N.checkProgress ? I18N.checkProgress(done, checkBtns.length) : `${done} / ${checkBtns.length} vérifiés`);
       checkCountEl.classList.toggle('is-complete', done === checkBtns.length);
     }
   };
@@ -275,7 +276,7 @@
         'data-hit-word': w,
       });
       const title = elSvg('title');
-      title.textContent = `Mot n° ${w} (${spec.face === 'recto' ? 'Recto' : 'Verso'} · Anneau ${spec.ring})`;
+      title.textContent = I18N && I18N.wordSvgTitle ? I18N.wordSvgTitle(w, spec.face, spec.ring) : `Mot n° ${w} (${spec.face === 'recto' ? 'Recto' : 'Verso'} · Anneau ${spec.ring})`;
       arc.appendChild(title);
       arc.addEventListener('click', () => selectSlot(w));
       hitLayer.appendChild(arc);
@@ -295,7 +296,7 @@
       btn.type = 'button';
       btn.className = 'hiw-slot-pill' + (w === activeSlot ? ' is-active' : '') + (slotWords.has(w) ? ' has-word' : '');
       btn.textContent = String(w);
-      btn.setAttribute('aria-label', `Sélectionner l'emplacement mot ${w}`);
+      btn.setAttribute('aria-label', I18N && I18N.selectSlotAria ? I18N.selectSlotAria(w) : `Sélectionner l'emplacement mot ${w}`);
       btn.addEventListener('click', () => selectSlot(w));
       slotGrid.appendChild(btn);
     }
@@ -389,7 +390,7 @@
         : `<small>Mot ${activeSlot}</small><span style="color:var(--steel)">En attente</span>`;
     }
     if (readoutMeta) {
-      readoutMeta.innerHTML = `Emplacement <strong>#${activeSlot}</strong> · ${spec.face === 'recto' ? 'Recto' : 'Verso'} · Anneau ${spec.ring}`;
+      readoutMeta.innerHTML = I18N && I18N.slotMetaHtml ? I18N.slotMetaHtml(activeSlot, spec.face, spec.ring) : `Emplacement <strong>#${activeSlot}</strong> · ${spec.face === 'recto' ? 'Recto' : 'Verso'} · Anneau ${spec.ring}`;
     }
     if (readoutStrip) {
       readoutStrip.innerHTML = '';
@@ -402,7 +403,7 @@
       }
     }
     if (punchCountEl) {
-      punchCountEl.textContent = valid ? `${ones} case${ones > 1 ? 's' : ''} à frapper · ${bits}` : 'Choisissez un mot BIP39';
+      punchCountEl.textContent = valid ? (I18N && I18N.punchCount ? I18N.punchCount(ones, bits) : `${ones} case${ones > 1 ? 's' : ''} à frapper · ${bits}`) : ((I18N && I18N.chooseWord) || 'Choisissez un mot BIP39');
     }
   };
 
@@ -413,8 +414,8 @@
     if (faceCaption) {
       faceCaption.innerHTML =
         face === 'recto'
-          ? 'Face active : <strong>RECTO · Mots 1 à 12</strong>'
-          : 'Face active : <strong>VERSO · Mots 13 à 24 (Seed Never Dies)</strong>';
+          ? ((I18N && I18N.faceCaptionRecto) || 'Face active : <strong>RECTO · Mots 1 à 12</strong>')
+          : ((I18N && I18N.faceCaptionVerso) || 'Face active : <strong>VERSO · Mots 13 à 24 (Seed Never Dies)</strong>');
     }
     renderSlotPills();
   };
@@ -568,8 +569,8 @@
     bipListEl.appendChild(frag);
     if (bipCountEl) {
       bipCountEl.textContent = q
-        ? `${count} résultat${count > 1 ? 's' : ''} sur 2 048 · cliquez pour graver`
-        : '2 048 mots affichés (0000 → 2047) · faites défiler ou filtrez';
+        ? (I18N && I18N.bipCountQuery ? I18N.bipCountQuery(count) : `${count} résultat${count > 1 ? 's' : ''} sur 2 048 · cliquez pour graver`)
+        : ((I18N && I18N.bipCountAll) || '2 048 mots affichés (0000 → 2047) · faites défiler ou filtrez');
     }
   };
 
@@ -616,7 +617,7 @@
       btn.type = 'button';
       btn.className = 'hiw-toggle-bit';
       btn.setAttribute('aria-pressed', 'false');
-      btn.setAttribute('aria-label', `Basculer case ${i + 1} (poids ${weights[i]})`);
+      btn.setAttribute('aria-label', I18N && I18N.toggleCellAria ? I18N.toggleCellAria(i + 1, weights[i]) : `Basculer case ${i + 1} (poids ${weights[i]})`);
       btn.innerHTML = `<span class="t-pos">${weights[i]}</span><span class="t-dimple"></span><span class="t-val">0</span>`;
       btn.addEventListener('click', () => {
         decBits[i] = decBits[i] ? 0 : 1;
