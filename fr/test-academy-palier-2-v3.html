@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palier 2 : Comprendre son wallet — SATONA Academy</title>
+  <meta name="description" content="6 leçons claires, l'assistant interactif « Quel wallet pour mon profil ? », 18 questions de quiz et un examen pour maîtriser vos clés et votre stockage à froid.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/academy-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Accueil">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navigation principale">
+        <a href="test-accueil-v3.html">Accueil</a>
+        <a href="test-howitworks-v3.html">Mode d'emploi</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html">Sécurité</a>
+        <a href="test-product-v3.html">Le coffret</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy is-current" href="test-academy-v3.html" aria-current="page">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Langues">
+        <a href="../academy/index.html" lang="en">EN</a>
+        <a href="test-academy-palier-0-v3.html" lang="fr" aria-current="true">FR</a>
+        <a href="../de/academy/index.html" lang="de">DE</a>
+        <a href="../it/academy/index.html" lang="it">IT</a>
+        <a href="../es/academy/index.html" lang="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Commander</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main data-ac-course="p2">
+
+    <!-- ==================== STICKY COURSE SUBNAV ==================== -->
+    <div class="ac-sticky-bar">
+      <div class="v3-container ac-sticky-inner">
+        <nav class="ac-sticky-pills" aria-label="Navigation dans le Palier 2">
+          <a class="ac-step-pill" href="#lecon-2-1" data-step-pill="2.1">2.1 Wallet</a>
+          <a class="ac-step-pill" href="#lecon-2-2" data-step-pill="2.2">2.2 Où sont-ils ?</a>
+          <a class="ac-step-pill" href="#lecon-2-3" data-step-pill="2.3">2.3 Exchange</a>
+          <a class="ac-step-pill" href="#lecon-2-4" data-step-pill="2.4">2.4 Hardware</a>
+          <a class="ac-step-pill" href="#lecon-2-5" data-step-pill="2.5">2.5 Ledger</a>
+          <a class="ac-step-pill" href="#lecon-2-6" data-step-pill="2.6">2.6 Perte</a>
+          <a class="ac-step-pill" href="#assistant-wallet">Assistant Wallet</a>
+          <a class="ac-step-pill" href="#examen-p2">Examen</a>
+        </nav>
+        <div class="ac-sticky-meta" data-ac-palier-meta>0 / 6 leçons · 0 XP</div>
+      </div>
+      <div class="ac-read-rail" aria-hidden="true">
+        <div class="ac-read-rail-fill" data-ac-read-fill></div>
+      </div>
+    </div>
+
+    <!-- ==================== HERO PALIER 2 ==================== -->
+    <section class="ac-hero">
+      <div class="ac-hero-media">
+        <img src="../assets/accueil-v3/academy/img/palier_2_wallet.svg" alt="Clé en laiton devant un coffre d'obsidienne — Palier 2 Comprendre son wallet" width="1536" height="864">
+      </div>
+      <div class="v3-container">
+        <div class="ac-hero-inner">
+          <div class="ac-breadcrumb">
+            <a href="test-academy-v3.html">← SATONA Academy</a>
+            <span>/</span>
+            <span>Palier 2 · Autonome</span>
+          </div>
+          <h1>Comprendre son wallet.</h1>
+          <p class="ac-hero-lead">Hot wallet, cold wallet, exchange, Ledger ou Trezor : clarifiez une fois pour toutes où sont vos cryptos, qui contrôle réellement vos clés et comment choisir une configuration adaptée à votre profil.</p>
+          <div class="ac-hero-actions">
+            <a class="btn-gold" href="#lecon-2-1">Démarrer la leçon 2.1</a>
+            <a class="btn-glass" href="#assistant-wallet">Ouvrir l’assistant Wallet</a>
+          </div>
+          <div class="ac-hero-meta">
+            <span><strong>6</strong> leçons</span>
+            <span><strong>18</strong> questions de quiz</span>
+            <span>Objectif : débloquer le rang <strong>Gardien</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LESSONS STREAM ==================== -->
+    <section class="ac-section">
+      <div class="v3-container">
+        <div class="ac-course-wrap">
+
+          <!-- ========== LEÇON 2.1 ========== -->
+          <article class="ac-lesson" id="lecon-2-1" data-lesson-id="2.1">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 2.1 · Modèle mental</span>
+              <span class="ac-lesson-time">4 min de lecture</span>
+            </div>
+            <h2>Qu’est-ce qu’un wallet ?</h2>
+            <p>Le mot anglais <em>wallet</em> (« portefeuille ») est sans doute le plus trompeur de toute la crypto. Un <button type="button" class="ac-term" data-term="wallet">wallet Bitcoin</button> ne contient pas réellement vos bitcoins : il ressemble bien davantage à un <strong>trousseau de clés</strong> qu’à un porte-monnaie rempli de billets.</p>
+            <p>Son rôle principal est de conserver et protéger vos <button type="button" class="ac-term" data-term="cle-privee">clés privées</button> — les informations secrètes qui vous permettent de signer une transaction et donc d’autoriser une dépense. Il interroge également la blockchain pour afficher votre solde et préparer vos envois proprement.</p>
+            <p>Imaginez un coffre-fort visible par tout le monde sur la place publique (la blockchain), que seule votre clé physique permet d’ouvrir : votre wallet est le porte-clés qui protège cette clé.</p>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;"><strong>Un wallet ne stocke pas vos bitcoins.</strong> Il gère les clés cryptographiques qui vous permettent de les utiliser.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="2.1">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 2.1</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Les bitcoins restent enregistrés sur la blockchain ; votre wallet gère les clés nécessaires pour autoriser vos transactions." data-exp-err="Pas exactement : les bitcoins sont sur la blockchain. Votre wallet gère surtout les clés secrètes qui vous permettent d’en disposer.">
+                  <p class="ac-q-prompt">1. Que contient principalement votre wallet Bitcoin ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Mes bitcoins eux-mêmes.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Les clés permettant de les contrôler et de signer des dépenses.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">La blockchain entière en format texte.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Le mot « porte-clés » décrit bien mieux son rôle réel que le mot « portefeuille »." data-exp-err="Un wallet fonctionne comme un porte-clés cryptographique : il détient les clés, pas les pièces.">
+                  <p class="ac-q-prompt">2. À quel objet du quotidien ressemble le plus un wallet crypto ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Un trousseau de clés qui ouvre vos coffres sur la blockchain.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un sac rempli de pièces d’or physiques.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Une imprimante à billets.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Un wallet léger consulte le réseau pour connaître les sorties liées à vos adresses sans télécharger toute la chaîne." data-exp-err="Non, un wallet classique n’a pas besoin de contenir toute la blockchain pour gérer vos clés.">
+                  <p class="ac-q-prompt">3. Un wallet classique a-t-il besoin de stocker toute la blockchain Bitcoin sur votre téléphone ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, obligatoirement.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Non, il lui suffit de gérer vos clés et d’interroger le réseau pour lire vos soldes.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, sinon vos bitcoins s’effacent.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="2.1" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-2-2">Leçon suivante (2.2) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 2.2 ========== -->
+          <article class="ac-lesson" id="lecon-2-2" data-lesson-id="2.2">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 2.2 · Localisation</span>
+              <span class="ac-lesson-time">4 min de lecture</span>
+            </div>
+            <h2>Où sont réellement vos bitcoins ?</h2>
+            <p>Une <button type="button" class="ac-term" data-term="adresse">adresse Bitcoin</button> est un identifiant public que vous communiquez pour recevoir un paiement. La <button type="button" class="ac-term" data-term="blockchain">blockchain</button> est le registre partagé qui conserve l’historique complet des transactions pour tout le réseau. Vos bitcoins sont inscrits <strong>exclusivement sur cette blockchain</strong>.</p>
+            <p>C’est une conséquence rassurante mais essentielle : si votre téléphone tombe en panne ou si votre <button type="button" class="ac-term" data-term="hardware-wallet">hardware wallet</button> est détruit, vos bitcoins n’ont absolument pas disparu ! Tant que vous possédez votre sauvegarde secrète (votre <button type="button" class="ac-term" data-term="seed">seed phrase</button>), vous pouvez reconstruire vos clés sur un autre appareil et retrouver immédiatement l’accès à vos fonds.</p>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">Posséder du Bitcoin signifie <strong>contrôler les clés nécessaires pour autoriser la dépense</strong> des bitcoins enregistrés sur la blockchain. L’appareil n’est qu’une interface.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="2.2">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 2.2</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Vos bitcoins restent intacts sur la blockchain ; la seed phrase permet de régénérer vos clés sur un nouvel appareil." data-exp-err="Non ! Les bitcoins ne sont pas dans l’appareil mais sur la blockchain. Avec votre seed phrase, vous retrouvez tout.">
+                  <p class="ac-q-prompt">1. Si votre hardware wallet est détruit mais que votre seed phrase est correctement sauvegardée, vos bitcoins ont-ils disparu ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, ils sont perdus à jamais.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Non, ils restent enregistrés sur la blockchain et accessibles via votre seed phrase.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Cela dépend du prix du Bitcoin.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! La blockchain est le registre partagé qui fait foi pour tout le réseau." data-exp-err="C’est la blockchain Bitcoin, répliquée sur des milliers de nœuds, qui conserve l’historique des fonds.">
+                  <p class="ac-q-prompt">2. Où est conservé l’historique qui prouve que vos fonds existent ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Dans la mémoire interne de votre carte SIM.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Sur la blockchain Bitcoin, partagée et vérifiée par les nœuds du réseau.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Sur le site web du fabricant de votre wallet.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Grâce au standard ouvert BIP39, vous ne dépendez d’aucun fabricant." data-exp-err="Le standard ouvert BIP39 permet de recalculer vos mêmes clés sur n’importe quel wallet compatible.">
+                  <p class="ac-q-prompt">3. Pourquoi pouvez-vous restaurer vos fonds sur un wallet d’une autre marque avec la même seed phrase BIP39 ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce que les marques s’échangent vos mots de passe par e-mail.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Parce que vos bitcoins sont sur la blockchain et que le standard BIP39 recalcule exactement les mêmes clés.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">C’est impossible, on est lié à vie à une seule marque.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="2.2" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-2-3">Leçon suivante (2.3) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 2.3 ========== -->
+          <article class="ac-lesson" id="lecon-2-3" data-lesson-id="2.3">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 2.3 · Garde</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Exchange ou wallet personnel ?</h2>
+            <p>Un <button type="button" class="ac-term" data-term="exchange">exchange</button> (comme Kraken, Coinbase ou Coinhouse) est une entreprise qui permet d’acheter et de vendre des cryptomonnaies contre des euros. C’est un service <button type="button" class="ac-term" data-term="custodial">custodial</button> : tant que vos bitcoins restent sur la plateforme, c’est l’entreprise qui détient les clés privées, et vous détenez une créance sur elle (un solde affiché dans votre espace client).</p>
+            <p>Un wallet personnel <button type="button" class="ac-term" data-term="non-custodial">non-custodial</button> vous rend, lui, le contrôle direct de vos clés. Aucune plateforme ne peut geler vos retraits, faire faillite avec vos fonds ou changer ses conditions du jour au lendemain. En contrepartie, <strong>vous devenez responsable de votre sauvegarde</strong>.</p>
+
+            <div class="ac-compare-3">
+              <div class="ac-mini-card">
+                <h4>Exchange (Custodial)</h4>
+                <p>Idéal pour <strong>acheter / vendre</strong> en euros. Simple, mais l’entreprise contrôle les clés. À éviter pour stocker une épargne long terme.</p>
+              </div>
+              <div class="ac-mini-card">
+                <h4>Hot Wallet personnel</h4>
+                <p>Appli mobile ou bureau (<button type="button" class="ac-term" data-term="hot-wallet">hot wallet</button>). Vous détenez les clés. Parfait pour de petits montants et l’apprentissage.</p>
+              </div>
+              <div class="ac-mini-card">
+                <h4>Cold Storage personnel</h4>
+                <p><button type="button" class="ac-term" data-term="cold-storage">Stockage à froid</button> (hardware wallet + gravure laiton). Le standard pour sécuriser durablement son épargne.</p>
+              </div>
+            </div>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir · La seule vraie question</p>
+              <p style="margin:0;">La question essentielle n’est pas « Où est mon bitcoin ? », mais : <strong>« Qui contrôle les clés ? »</strong></p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="2.3">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 2.3</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Sur un exchange custodial, c’est l’entreprise qui détient les clés ; vous disposez d’un compte chez elle." data-exp-err="Tant que vos fonds restent sur un exchange, c’est l’exchange qui contrôle les clés privées.">
+                  <p class="ac-q-prompt">1. Si vos bitcoins restent sur un exchange, qui contrôle généralement les clés privées ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Vous directement.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">L’exchange.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Les mineurs Bitcoin.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Non-custodial signifie auto-garde : aucun intermédiaire ne peut bloquer vos fonds." data-exp-err="Un wallet non-custodial est un wallet personnel dans lequel vous seul contrôlez vos clés.">
+                  <p class="ac-q-prompt">2. Que signifie un wallet « non-custodial » ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Un wallet où vous seul contrôlez vos clés privées et votre seed phrase.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un wallet gratuit sans frais de réseau.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un wallet géré par votre banque.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Un exchange est un bureau de change, pas un coffre-fort long terme." data-exp-err="L’exchange sert à acheter ou échanger ; l’épargne long terme a vocation à être sécurisée sur votre wallet personnel.">
+                  <p class="ac-q-prompt">3. Quelle bonne pratique résume l’usage sain d’un exchange ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Laisser 100 % de son épargne dessus pendant 10 ans.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Utiliser l’exchange pour acheter, puis transférer son épargne long terme vers son wallet personnel.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Partager son compte exchange avec ses proches.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="2.3" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-2-4">Leçon suivante (2.4) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 2.4 ========== -->
+          <article class="ac-lesson" id="lecon-2-4" data-lesson-id="2.4">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 2.4 · Isolation</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Comment fonctionne un hardware wallet ?</h2>
+            <p>Sur un ordinateur ou un smartphone connecté en permanence à Internet, un virus ou une extension de navigateur malveillante peut tenter de lire vos fichiers ou d’espionner votre clavier. Un <button type="button" class="ac-term" data-term="hardware-wallet">hardware wallet</button> résout ce problème par l’<strong>isolation matérielle</strong>.</p>
+            <p>C’est un petit appareil dédié, muni de son propre écran et de boutons physiques, conçu pour garder votre clé privée <strong>enfermée à l’intérieur</strong> sans jamais l’exposer à l’ordinateur. Quand vous souhaitez envoyer des bitcoins :</p>
+            <ol style="color:var(--ivory-soft);line-height:1.7;padding-left:20px;margin:0 0 18px;">
+              <li>Votre ordinateur prépare la transaction <em>non signée</em> et l’envoie au hardware wallet.</li>
+              <li>Le hardware wallet affiche les détails sur son propre écran et attend votre validation physique.</li>
+              <li>Il signe la transaction en interne avec votre clé privée, puis renvoie <strong>uniquement la transaction signée</strong> vers l’ordinateur pour diffusion.</li>
+            </ol>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">Le hardware wallet ne cache pas vos bitcoins : <strong>il isole votre clé privée d’Internet et signe les transactions en interne</strong>. Ni la clé privée ni la seed phrase ne quittent jamais l’appareil.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="2.4">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 2.4</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Seule la signature (la transaction signée) sort de l’appareil ; vos secrets restent isolés dedans." data-exp-err="Ni la clé privée ni la seed phrase ne doivent jamais sortir : seule la transaction signée quitte le hardware wallet.">
+                  <p class="ac-q-prompt">1. Lors d’une transaction normale, que doit quitter le hardware wallet vers l’ordinateur ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">La clé privée.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">La seed phrase de 24 mots.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Uniquement la transaction signée.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Même connecté à un ordinateur infecté, la clé privée reste protégée à l’intérieur de l’appareil." data-exp-err="Sa force vient de l’isolation physique : la clé privée ne touche jamais la mémoire de l’ordinateur connecté.">
+                  <p class="ac-q-prompt">2. Pourquoi un hardware wallet est-il plus sûr qu’un wallet logiciel sur un PC connecté ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Parce qu’il isole la clé privée des virus et logiciels malveillants présents sur l’ordinateur.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce qu’il augmente le prix du Bitcoin.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce qu’il supprime le besoin de seed phrase.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Un appareil déjà initialisé peut avoir une seed phrase connue par un escroc : générez toujours la vôtre vous-même." data-exp-err="Achetez toujours neuf auprès du fabricant officiel et générez votre propre seed phrase lors de la mise en route.">
+                  <p class="ac-q-prompt">3. Où devez-vous acheter votre hardware wallet ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">D’occasion sur un site de petites annonces déjà initialisé.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Neuf, directement sur le site officiel du fabricant (ou revendeur agréé).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Peu importe, un appareil déjà configuré fait gagner du temps.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="2.4" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-2-5">Leçon suivante (2.5) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 2.5 ========== -->
+          <article class="ac-lesson" id="lecon-2-5" data-lesson-id="2.5">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 2.5 · Pratique</span>
+              <span class="ac-lesson-time">4 min de lecture</span>
+            </div>
+            <h2>Comment fonctionne un Ledger ?</h2>
+            <p>On entend souvent dire « j’ai mis mes cryptos sur ma Ledger » comme on dit « un Frigidaire ». En réalité, <strong>Ledger est un fabricant de hardware wallets parmi d’autres</strong> (comme Trezor, BitBox02, Coldcard ou Jade) — ce n’est pas le nom universel de ces appareils.</p>
+            <p>Son fonctionnement repose exactement sur le principe d’isolation vu dans la leçon précédente : une puce sécurisée garde vos clés privées hors ligne, tandis que l’application compagnon (Ledger Live ou un autre logiciel compatible comme Sparrow) sert uniquement d’interface pour voir vos soldes et préparer les transactions.</p>
+            <p>La règle de sécurité la plus importante au quotidien ? <strong>Ne faites jamais aveuglément confiance à l’écran de votre ordinateur</strong> (qui peut être piraté). Vérifiez toujours le <strong>montant</strong> et l’<strong>adresse de destination</strong> directement sur le petit écran de votre hardware wallet avant d’appuyer sur les boutons physiques pour confirmer.</p>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir · Le réflexe qui sauve vos fonds</p>
+              <p style="margin:0;"><strong>Vérifiez toujours le montant et l’adresse sur l’écran de l’appareil</strong> avant de confirmer physiquement une transaction. Et ne saisissez jamais vos 24 mots dans une application ou un site web, même s’il porte le logo de la marque.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="2.5">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 2.5</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! L’écran de l’appareil est votre source de vérité contre les malwares qui remplacent une adresse dans le presse-papiers." data-exp-err="Vérifiez systématiquement le montant exact et l’adresse de destination directement sur l’écran du hardware wallet.">
+                  <p class="ac-q-prompt">1. Avant de confirmer une transaction avec un Ledger (ou tout hardware wallet), que faut-il vérifier sur l’écran de l’appareil ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Le cours du Bitcoin en dollars.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Le montant et l’adresse de destination.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Le niveau de batterie de votre téléphone.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Et tous les grands hardware wallets compatibles BIP39 fonctionnent avec une sauvegarde physique SATONA." data-exp-err="Ledger est l’un des fabricants de hardware wallets, aux côtés de Trezor, BitBox02, Coldcard ou Jade.">
+                  <p class="ac-q-prompt">2. Ledger est-il le seul fabricant de hardware wallets ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, c’est le nom officiel de tous les hardware wallets.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Non, c’est un fabricant parmi d’autres (Trezor, BitBox02, Coldcard, Jade…).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Non, Ledger est une banque française.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Aucun fabricant légitime ne vous demandera jamais de taper votre seed phrase sur un ordinateur ou un site web." data-exp-err="C’est une tentative de phishing classique : vos 24 mots ne doivent JAMAIS être tapés sur un ordinateur ou un site.">
+                  <p class="ac-q-prompt">3. Une fenêtre sur votre ordinateur affiche « Erreur critique Ledger : saisissez vos 24 mots pour réparer ». Que faites-vous ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Je tape mes 24 mots immédiatement.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Je ferme tout immédiatement : c’est une arnaque (phishing). Une seed ne se saisit jamais sur un ordinateur.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">J’envoie une photo de mes mots au support par e-mail.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="2.5" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-2-6">Leçon suivante (2.6) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 2.6 ========== -->
+          <article class="ac-lesson" id="lecon-2-6" data-lesson-id="2.6">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 2.6 · Résilience</span>
+              <span class="ac-lesson-time">4 min de lecture</span>
+            </div>
+            <h2>Que se passe-t-il si votre hardware wallet disparaît ?</h2>
+            <p>Votre hardware wallet tombe à la mer, grille dans un incendie, se casse dans 7 ans ou son fabricant disparaît : panique ? <strong>Absolument pas</strong>, à une seule condition — que votre <button type="button" class="ac-term" data-term="seed">seed phrase</button> soit sauvegardée en sécurité.</p>
+            <p>La seed phrase (12 ou 24 mots issus du standard ouvert BIP39) est la graine mathématique qui permet de <strong>reconstruire l’intégralité de vos clés privées</strong> sur un nouvel appareil, même d’une autre marque. En cas de vol de votre appareil, le code PIN bloque le voleur (qui échoue après quelques essais), vous laissant le temps de restaurer votre seed ailleurs et de déplacer vos fonds si nécessaire.</p>
+            <p>C’est précisément pour cela qu’un bout de papier dans un tiroir reste le maillon faible : il craint l’eau, le feu, l’humidité et le temps. Graver sa seed phrase en binaire sur un support en laiton massif hors ligne comme <strong>SATONA</strong> rend votre sauvegarde aussi durable que vos convictions.</p>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir · La phrase la plus importante du Palier 2</p>
+              <p style="margin:0;"><strong>Le hardware wallet est remplaçable. Votre seed phrase ne l’est pas.</strong></p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="2.6">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 2.6</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Vous rachetez un appareil compatible, vous restaurez votre seed phrase et vous retrouvez l’accès complet à vos fonds." data-exp-err="Vous ne perdez que l’appareil électronique : vos bitcoins sont sur la blockchain et votre seed reconstruit vos clés.">
+                  <p class="ac-q-prompt">1. Que perdez-vous si votre hardware wallet tombe dans la mer, mais que votre seed phrase reste sauvegardée ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Tous mes bitcoins.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Uniquement l’appareil (remplaçable).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Toute la blockchain.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Le standard BIP39 est ouvert et universel : vous ne dépendez d’aucune entreprise." data-exp-err="Grâce au standard ouvert BIP39, vous pouvez restaurer vos clés sur un wallet d’une tout autre marque.">
+                  <p class="ac-q-prompt">2. Si le fabricant de votre hardware wallet ferme boutique dans 10 ans, que deviennent vos bitcoins ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Ils disparaissent avec l’entreprise.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Ils restent intacts : vous pouvez restaurer votre seed BIP39 sur n’importe quel autre wallet compatible.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Il faut payer une taxe de récupération.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Une gravure métallique hors ligne protège votre seed phrase contre les accidents domestiques sur plusieurs décennies." data-exp-err="Le papier est fragile face au feu, à l’eau et au temps, d’où l’intérêt d’un support métallique permanent.">
+                  <p class="ac-q-prompt">3. Pourquoi la sauvegarde papier est-elle souvent le maillon faible d’une configuration hardware wallet ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Parce que le papier craint le feu, l’eau, l’humidité et l’effacement dans le temps.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce que le papier ne peut pas contenir 24 mots.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Parce que les hardware wallets interdisent le papier.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="2.6" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#assistant-wallet">Ouvrir l’assistant Wallet →</a>
+            </div>
+          </article>
+
+          <!-- ========== ASSISTANT INTERACTIF WALLET ========== -->
+          <section class="ac-sim" id="assistant-wallet" data-ac-wallet-wiz>
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Atelier interactif · 100 % local</span>
+              <span class="ac-lesson-time">Diagnostic instantané</span>
+            </div>
+            <h2>Assistant : « Quel wallet pour mon profil ? »</h2>
+            <p style="color:var(--ivory-soft);margin:0 0 20px;">Sélectionnez vos 4 critères ci-dessous : l’assistant calcule en direct la configuration de stockage la plus cohérente pour votre situation, votre niveau de souveraineté et les 3 règles d’or à appliquer.</p>
+
+            <div class="ac-wiz-grid">
+              <div class="ac-wiz-group" data-wiz-group="amount">
+                <p class="ac-wiz-label">1. Montant conservé</p>
+                <div class="ac-wiz-pills">
+                  <button type="button" class="ac-wiz-pill" data-wiz-val="small">Moins de 200 €</button>
+                  <button type="button" class="ac-wiz-pill is-active" data-wiz-val="medium">200 € à 2 000 €</button>
+                  <button type="button" class="ac-wiz-pill" data-wiz-val="large">Plus de 2 000 €</button>
+                </div>
+              </div>
+
+              <div class="ac-wiz-group" data-wiz-group="freq">
+                <p class="ac-wiz-label">2. Fréquence d’usage</p>
+                <div class="ac-wiz-pills">
+                  <button type="button" class="ac-wiz-pill" data-wiz-val="trade">Achat / trading fréquent</button>
+                  <button type="button" class="ac-wiz-pill is-active" data-wiz-val="dca">Épargne mensuelle (DCA)</button>
+                  <button type="button" class="ac-wiz-pill" data-wiz-val="hodl">Coffre long terme (5+ ans)</button>
+                </div>
+              </div>
+
+              <div class="ac-wiz-group" data-wiz-group="tech">
+                <p class="ac-wiz-label">3. Aisance technique</p>
+                <div class="ac-wiz-pills">
+                  <button type="button" class="ac-wiz-pill is-active" data-wiz-val="novice">Débutant complet</button>
+                  <button type="button" class="ac-wiz-pill" data-wiz-val="inter">Intermédiaire</button>
+                  <button type="button" class="ac-wiz-pill" data-wiz-val="pro">À l’aise</button>
+                </div>
+              </div>
+
+              <div class="ac-wiz-group" data-wiz-group="prio">
+                <p class="ac-wiz-label">4. Priorité principale</p>
+                <div class="ac-wiz-pills">
+                  <button type="button" class="ac-wiz-pill" data-wiz-val="simple">Simplicité immédiate</button>
+                  <button type="button" class="ac-wiz-pill is-active" data-wiz-val="balance">Équilibre autonomie / simplicité</button>
+                  <button type="button" class="ac-wiz-pill" data-wiz-val="sovereign">Souveraineté maximale</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-wiz-result" aria-live="polite">
+              <div class="ac-wiz-result-top">
+                <span class="ac-wiz-kicker">Recommandation personnalisée</span>
+                <span class="ac-wiz-sov" data-wiz-sov>Souveraineté : Élevée</span>
+              </div>
+              <h3 data-wiz-title></h3>
+              <p class="ac-wiz-summary" data-wiz-summary></p>
+              <ul class="ac-wiz-rules" data-wiz-rules></ul>
+              <div class="ac-wiz-links">
+                <a class="btn-gold" href="test-product-v3.html">Découvrir le coffret SATONA</a>
+                <a class="btn-glass" href="test-security-v3.html">Lire le guide Sécurité</a>
+                <a class="btn-glass" href="test-bip39-v3.html">Explorer le standard BIP39</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== EXAMEN P2 ========== -->
+          <section class="ac-exam" id="examen-p2" data-ac-exam="p2">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Examen final · +150 XP</span>
+              <span class="ac-lesson-time">Score requis : 4 / 5</span>
+            </div>
+            <h2>Examen Palier 2 — Débloquer le rang « Gardien »</h2>
+            <p style="color:var(--ivory-soft);margin:0 0 22px;">5 questions pour valider votre maîtrise des wallets, de la garde des clés et du stockage à froid. Un score de 4/5 minimum débloque le rang Gardien (+150 XP).</p>
+
+            <div class="ac-q-list">
+              <div class="ac-q-card" data-exam-q data-exp="Un wallet ne stocke jamais de bitcoins : il protège les clés qui autorisent leur dépense sur la blockchain.">
+                <p class="ac-q-prompt">1. Quelle est la véritable fonction d’un wallet Bitcoin ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Télécharger les bitcoins hors de la blockchain.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Conserver et gérer les clés cryptographiques qui autorisent les dépenses.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Assurer un rendement garanti chaque mois.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="La question décisive est toujours : qui contrôle les clés privées ?">
+                <p class="ac-q-prompt">2. Quelle différence fondamentale oppose un exchange à un wallet personnel non-custodial ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">La couleur de l’application.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">L’identité de celui qui contrôle les clés privées (la plateforme vs vous-même).</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">L’exchange fonctionne sans Internet.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Les secrets restent isolés dans l’appareil ; seule la transaction signée en sort.">
+                <p class="ac-q-prompt">3. Que transmet un hardware wallet à l’ordinateur lorsque vous confirmez un envoi ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Uniquement la transaction signée (jamais la clé privée ni la seed phrase).</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Votre seed phrase chiffrée en PDF.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Votre clé privée temporaire.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="L’écran physique du hardware wallet vous protège contre les malwares capables de modifier ce qu’affiche votre PC.">
+                <p class="ac-q-prompt">4. Quelle vérification est indispensable avant d’appuyer sur les boutons physiques de votre hardware wallet ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Vérifier la météo et le prix du Bitcoin.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Vérifier le montant et l’adresse de destination directement sur l’écran de l’appareil.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Désactiver son antivirus.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Le hardware wallet est remplaçable ; seule la seed phrase permet de régénérer vos clés privées.">
+                <p class="ac-q-prompt">5. Si votre hardware wallet est perdu ou détruit dans un incendie, quel élément unique permet de retrouver vos bitcoins ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Votre facture d’achat de l’appareil.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Votre sauvegarde secrète (seed phrase BIP39) restaurée sur un nouvel appareil compatible.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Le numéro de série gravé sur la boîte en carton.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+            </div>
+
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" class="btn-gold" data-exam-submit>Valider mon examen Palier 2</button>
+              <a class="btn-glass" href="test-academy-v3.html">Retour au Hub Academy</a>
+            </div>
+
+            <div class="ac-exam-result" data-exam-result aria-live="polite"></div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Glossary Popover -->
+  <div class="ac-glossary-pop" data-ac-glossary-pop role="dialog" aria-label="Définition du terme">
+    <div class="ac-glossary-pop-head">
+      <span class="ac-glossary-pop-title" data-pop-title>Terme</span>
+      <button type="button" class="ac-glossary-pop-close" data-pop-close aria-label="Fermer">✕</button>
+    </div>
+    <p data-pop-body></p>
+  </div>
+
+  <!-- ==================== FOOTER (UNIFIED V3) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Sauvegarde physique BIP39 en laiton massif. Hors ligne, binaire, permanente.</p>
+        </div>
+
+        <nav aria-label="Découvrir SATONA">
+          <h2>DÉCOUVRIR</h2>
+          <a href="test-accueil-v3.html">Accueil</a>
+          <a href="test-howitworks-v3.html">Mode d'emploi</a>
+          <a href="test-product-v3.html">Le coffret</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Outils et sécurité">
+          <h2>OUTILS &amp; SÉCURITÉ</h2>
+          <a href="test-bip39-v3.html">Liste BIP39</a>
+          <a href="test-binary-v3.html">Code binaire</a>
+          <a href="test-visualizer-v3.html">Visualiseur</a>
+          <a href="test-security-v3.html">Sécurité</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>BESOIN D’AIDE ?</h2>
+          <p style="margin:0;">Une question sur votre coffret, la gravure ou votre commande ?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Télécharger le PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Informations légales">
+          <h2>LÉGAL</h2>
+          <a href="test-legal-v3.html">Mentions légales</a>
+          <a href="test-privacy-v3.html">Politique de confidentialité</a>
+          <a href="test-terms-v3.html">Conditions générales de vente</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Tous droits réservés. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Langues">
+          <a href="../academy/index.html" lang="en">EN</a>
+          <a href="test-academy-palier-2-v3.html" lang="fr" aria-current="true">FR</a>
+          <a href="../de/academy/index.html" lang="de">DE</a>
+          <a href="../it/academy/index.html" lang="it">IT</a>
+          <a href="../es/academy/index.html" lang="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../assets/accueil-v3/v3.js"></script>
+  <script defer src="../assets/accueil-v3/academy-v3.js"></script>
+</body>
+</html>

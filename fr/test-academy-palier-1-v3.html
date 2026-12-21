@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palier 1 : Comprendre Bitcoin — SATONA Academy</title>
+  <meta name="description" content="6 leçons claires, un simulateur de blockchain SHA-256 en direct, 18 questions de quiz et un examen pour maîtriser le fonctionnement de Bitcoin.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/academy-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Accueil">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navigation principale">
+        <a href="test-accueil-v3.html">Accueil</a>
+        <a href="test-howitworks-v3.html">Mode d'emploi</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html">Sécurité</a>
+        <a href="test-product-v3.html">Le coffret</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy is-current" href="test-academy-v3.html" aria-current="page">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Langues">
+        <a href="../academy/index.html" lang="en">EN</a>
+        <a href="test-academy-palier-0-v3.html" lang="fr" aria-current="true">FR</a>
+        <a href="../de/academy/index.html" lang="de">DE</a>
+        <a href="../it/academy/index.html" lang="it">IT</a>
+        <a href="../es/academy/index.html" lang="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Commander</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main data-ac-course="p1">
+
+    <!-- ==================== STICKY COURSE SUBNAV ==================== -->
+    <div class="ac-sticky-bar">
+      <div class="v3-container ac-sticky-inner">
+        <nav class="ac-sticky-pills" aria-label="Navigation dans le Palier 1">
+          <a class="ac-step-pill" href="#lecon-1-1" data-step-pill="1.1">1.1 Pourquoi BTC</a>
+          <a class="ac-step-pill" href="#lecon-1-2" data-step-pill="1.2">1.2 Blockchain</a>
+          <a class="ac-step-pill" href="#simulateur-blockchain">Simulateur</a>
+          <a class="ac-step-pill" href="#lecon-1-3" data-step-pill="1.3">1.3 Réseau</a>
+          <a class="ac-step-pill" href="#lecon-1-4" data-step-pill="1.4">1.4 Posséder</a>
+          <a class="ac-step-pill" href="#lecon-1-5" data-step-pill="1.5">1.5 Clés</a>
+          <a class="ac-step-pill" href="#lecon-1-6" data-step-pill="1.6">1.6 Transaction</a>
+          <a class="ac-step-pill" href="#examen-p1">Examen</a>
+        </nav>
+        <div class="ac-sticky-meta" data-ac-palier-meta>0 / 6 leçons · 0 XP</div>
+      </div>
+      <div class="ac-read-rail" aria-hidden="true">
+        <div class="ac-read-rail-fill" data-ac-read-fill></div>
+      </div>
+    </div>
+
+    <!-- ==================== HERO PALIER 1 ==================== -->
+    <section class="ac-hero">
+      <div class="ac-hero-media">
+        <img src="../assets/accueil-v3/academy/img/palier_1_bitcoin.svg" alt="Cubes d'obsidienne chaînés par un filament de laiton — Palier 1 Comprendre Bitcoin" width="1536" height="864">
+      </div>
+      <div class="v3-container">
+        <div class="ac-hero-inner">
+          <div class="ac-breadcrumb">
+            <a href="test-academy-v3.html">← SATONA Academy</a>
+            <span>/</span>
+            <span>Palier 1 · Initié</span>
+          </div>
+          <h1>Comprendre Bitcoin.</h1>
+          <p class="ac-hero-lead">Maîtrisez le moteur du premier réseau monétaire décentralisé : pourquoi il existe, comment la blockchain lie les blocs par cryptographie, qui vérifie les règles et comment circule vraiment une transaction.</p>
+          <div class="ac-hero-actions">
+            <a class="btn-gold" href="#lecon-1-1">Démarrer la leçon 1.1</a>
+            <a class="btn-glass" href="#simulateur-blockchain">Tester le simulateur Blockchain</a>
+          </div>
+          <div class="ac-hero-meta">
+            <span><strong>6</strong> leçons</span>
+            <span><strong>18</strong> questions de quiz</span>
+            <span>Objectif : débloquer le rang <strong>Autonome</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LESSONS STREAM ==================== -->
+    <section class="ac-section">
+      <div class="v3-container">
+        <div class="ac-course-wrap">
+
+          <!-- ========== LEÇON 1.1 ========== -->
+          <article class="ac-lesson" id="lecon-1-1" data-lesson-id="1.1">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 1.1 · Genèse</span>
+              <span class="ac-lesson-time">4 min de lecture</span>
+            </div>
+            <h2>Pourquoi Bitcoin ?</h2>
+            <p>Avant de comprendre comment <button type="button" class="ac-term" data-term="bitcoin">Bitcoin</button> fonctionne sous le capot, commençons par le problème fondamental qu’il cherche à résoudre. Sur Internet, envoyer une information (un e-mail, une photo, un PDF) est devenu instantané et gratuit — parce qu’envoyer un fichier revient simplement à en faire une copie.</p>
+            <p>Envoyer de la <strong>valeur</strong> sans dépendre d’un intermédiaire de confiance est beaucoup plus difficile : si vous pouviez copier un billet numérique comme une photo, il ne vaudrait plus rien (c’est le problème de la « double dépense »). Jusqu’en 2009, seule une banque ou un opérateur central pouvait empêcher cette copie en tenant l’unique registre des soldes.</p>
+            <p>Bitcoin propose une architecture radicalement différente : c’est à la fois un <strong>réseau ouvert</strong>, un <strong>protocole</strong> aux règles communes (dont un plafond strict de 21 millions d’unités) et un <strong>système monétaire numérique</strong> dont chacun peut vérifier le registre. Il n’existe aucune entreprise ni banque centrale Bitcoin chargée de décider seule quelles transactions sont valides.</p>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir · Bitcoin n’est pas « juste une blockchain »</p>
+              <p style="margin:0;">Bitcoin est le système complet (réseau, règles économiques, cryptographie, incitations). La <button type="button" class="ac-term" data-term="blockchain">blockchain</button> n’est que l’historique structuré de blocs utilisé par Bitcoin pour maintenir un état partagé du registre sans autorité centrale.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="1.1">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 1.1</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Bitcoin n’est pas une entreprise : c’est un protocole ouvert et un système monétaire sans autorité centrale." data-exp-err="Bitcoin n’appartient à aucune entreprise ni banque : c’est un réseau, un protocole et un système monétaire numérique.">
+                  <p class="ac-q-prompt">1. Bitcoin est principalement…</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Une entreprise qui gère les comptes de ses clients.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Un réseau, un protocole et un système monétaire vérifiable par tous.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Une application bancaire classique.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Résoudre la double dépense sans intermédiaire de confiance est l’innovation fondatrice de Bitcoin." data-exp-err="Le défi central était d’empêcher la double dépense d’une valeur numérique sans s’en remettre à un intermédiaire unique.">
+                  <p class="ac-q-prompt">2. Quel problème majeur rendait l’envoi de valeur sur Internet si difficile avant Bitcoin ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Empêcher qu’une même unité numérique soit copiée et dépensée deux fois sans banque centrale.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">La lenteur des connexions fibre optique.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">L’absence de smartphones.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! La blockchain est une brique technique au service du système monétaire complet qu’est Bitcoin." data-exp-err="Bitcoin est le système complet ; la blockchain est simplement la structure de registre utilisée pour ordonner les transactions.">
+                  <p class="ac-q-prompt">3. Quelle est la différence entre Bitcoin et sa blockchain ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Aucune, les deux mots désignent exactement la même chose.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Bitcoin est le système complet ; la blockchain est l’historique de blocs qu’il utilise.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">La blockchain est l’entreprise qui fabrique Bitcoin.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="1.1" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-1-2">Leçon suivante (1.2) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 1.2 ========== -->
+          <article class="ac-lesson" id="lecon-1-2" data-lesson-id="1.2">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 1.2 · Registre</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Qu’est-ce qu’une blockchain ?</h2>
+            <p>Imaginez un grand livre comptable public dont des milliers de copies identiques existent simultanément partout sur la planète. Au lieu d’inscrire chaque paiement isolément, Bitcoin regroupe les nouvelles transactions par paquets appelés <strong>blocs</strong> (environ un bloc toutes les 10 minutes).</p>
+            <p>Comment empêcher quelqu’un de revenir en arrière pour falsifier une ligne d’hier ? Chaque bloc reçoit une empreinte numérique unique calculée par une fonction cryptographique appelée <button type="button" class="ac-term" data-term="hash">hash (SHA-256)</button>. Surtout, chaque nouveau bloc inclut dans son propre calcul le <strong>hash du bloc précédent</strong>.</p>
+            <p>Résultat : les blocs forment une <strong>chaîne mathématique</strong>. Modifier ne serait-ce qu’un centime ou une virgule dans un ancien bloc change immédiatement son empreinte, ce qui brise le lien avec le bloc suivant, puis avec tous ceux qui suivent — une tentative de fraude saute immédiatement aux yeux de tout le réseau.</p>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">La blockchain Bitcoin est un <strong>historique ordonné de blocs liés cryptographiquement</strong>. Grâce au chaînage par hash, altérer le passé sans être détecté est pratiquement impossible.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="1.2">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 1.2</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Les blocs sont enchaînés les uns aux autres dans un ordre vérifiable par tous." data-exp-err="La blockchain Bitcoin est un historique ordonné de blocs reliés cryptographiquement entre eux.">
+                  <p class="ac-q-prompt">1. Une blockchain Bitcoin est principalement…</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Une liste secrète de 24 mots.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Un historique ordonné de blocs liés cryptographiquement.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un serveur privé hébergé dans une banque.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! C’est l’effet avalanche du SHA-256 combiné au chaînage des blocs." data-exp-err="Modifier un seul caractère change complètement le hash SHA-256 du bloc, brisant la chaîne en cascade.">
+                  <p class="ac-q-prompt">2. Que se passe-t-il si quelqu’un modifie un seul caractère dans un ancien bloc ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Rien, l’empreinte reste identique.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Le hash de ce bloc change totalement et rompt le lien avec tous les blocs suivants.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Le bloc est automatiquement effacé par Internet.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Chaque bloc scelle en lui l’empreinte exacte du bloc qui le précède." data-exp-err="C’est le hash cryptographique du bloc précédent qui sert de maillon entre deux blocs consécutifs.">
+                  <p class="ac-q-prompt">3. Quel élément relie concrètement le Bloc #2 au Bloc #1 ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Le Bloc #2 intègre le hash SHA-256 du Bloc #1.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Le nom de famille du mineur.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un mot de passe choisi par l’utilisateur.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="1.2" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#simulateur-blockchain">Tester le simulateur en direct →</a>
+            </div>
+          </article>
+
+          <!-- ========== SIMULATEUR BLOCKCHAIN & HASH SHA-256 ========== -->
+          <section class="ac-sim" id="simulateur-blockchain" data-ac-sim-chain>
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Atelier interactif · 100 % local</span>
+              <span class="ac-lesson-time">SHA-256 réel en direct</span>
+            </div>
+            <h2>Simulateur de Blockchain &amp; Hash en direct</h2>
+            <p style="color:var(--ivory-soft);margin:0 0 18px;">Voici une mini-blockchain de 3 blocs chaînés. Modifiez une seule lettre ou un chiffre dans la transaction du <strong>Bloc #1</strong> (ou cliquez sur « Simuler une fraude ») et observez la cascade SHA-256 sur les Blocs #2 et #3.</p>
+
+            <div class="ac-chain-status" data-chain-status>
+              <div class="ac-chain-status-badge">
+                <span class="ac-chain-dot" aria-hidden="true"></span>
+                <span data-chain-status-text>Chaîne valide · 3 blocs scellés et vérifiés par SHA-256</span>
+              </div>
+              <div class="ac-chain-actions">
+                <button type="button" class="ac-chain-btn ac-chain-btn--danger" data-chain-tamper>Simuler une fraude (Bloc #1)</button>
+                <button type="button" class="ac-chain-btn" data-chain-reset>Rétablir la chaîne valide</button>
+              </div>
+            </div>
+
+            <div class="ac-chain-grid">
+              <div class="ac-block-card" data-chain-block="1">
+                <div class="ac-block-head">
+                  <span class="ac-block-num">Bloc #1 · Genèse</span>
+                  <span class="ac-block-pill" data-block-pill>Chaîne valide</span>
+                </div>
+                <div class="ac-block-field">
+                  <label for="sim-tx-1">Transaction enregistrée</label>
+                  <input id="sim-tx-1" type="text" class="ac-block-input" data-block-tx value="Alice envoie 0,25 BTC à Bob" autocomplete="off">
+                </div>
+                <div class="ac-block-field">
+                  <label>Hash précédent</label>
+                  <div class="ac-hash-box ac-hash-box--prev" data-block-prev>0000000000000000000000000000000000000000000000000000000000000000</div>
+                </div>
+                <div class="ac-block-field">
+                  <label>Hash SHA-256 du Bloc #1</label>
+                  <div class="ac-hash-box" data-block-hash></div>
+                </div>
+              </div>
+
+              <div class="ac-block-card" data-chain-block="2">
+                <div class="ac-block-head">
+                  <span class="ac-block-num">Bloc #2 · Chaîné</span>
+                  <span class="ac-block-pill" data-block-pill>Chaîne valide</span>
+                </div>
+                <div class="ac-block-field">
+                  <label for="sim-tx-2">Transaction enregistrée</label>
+                  <input id="sim-tx-2" type="text" class="ac-block-input" data-block-tx value="Bob envoie 0,10 BTC à Claire" autocomplete="off">
+                </div>
+                <div class="ac-block-field">
+                  <label>Hash précédent (Bloc #1)</label>
+                  <div class="ac-hash-box ac-hash-box--prev" data-block-prev></div>
+                </div>
+                <div class="ac-block-field">
+                  <label>Hash SHA-256 du Bloc #2</label>
+                  <div class="ac-hash-box" data-block-hash></div>
+                </div>
+              </div>
+
+              <div class="ac-block-card" data-chain-block="3">
+                <div class="ac-block-head">
+                  <span class="ac-block-num">Bloc #3 · Chaîné</span>
+                  <span class="ac-block-pill" data-block-pill>Chaîne valide</span>
+                </div>
+                <div class="ac-block-field">
+                  <label for="sim-tx-3">Transaction enregistrée</label>
+                  <input id="sim-tx-3" type="text" class="ac-block-input" data-block-tx value="Claire paie 0,04 BTC à Atelier SATONA" autocomplete="off">
+                </div>
+                <div class="ac-block-field">
+                  <label>Hash précédent (Bloc #2)</label>
+                  <div class="ac-hash-box ac-hash-box--prev" data-block-prev></div>
+                </div>
+                <div class="ac-block-field">
+                  <label>Hash SHA-256 du Bloc #3</label>
+                  <div class="ac-hash-box" data-block-hash></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-chain-explain" data-chain-explain aria-live="polite"></div>
+          </section>
+
+          <!-- ========== LEÇON 1.3 ========== -->
+          <article class="ac-lesson" id="lecon-1-3" data-lesson-id="1.3">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 1.3 · Gouvernance</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Qui fait fonctionner Bitcoin ?</h2>
+            <p>S’il n’existe pas de banque Bitcoin ni de PDG, qui fait tourner la machine 24 h/24 depuis 2009 ? La réponse n’est pas « personne », mais <strong>des milliers de participants indépendants aux rôles complémentaires</strong> :</p>
+
+            <div class="ac-compare-3">
+              <div class="ac-mini-card">
+                <h4>1. Les utilisateurs</h4>
+                <p>Ils choisissent le logiciel et les règles qu’ils acceptent. Ce sont eux qui créent et signent les transactions.</p>
+              </div>
+              <div class="ac-mini-card">
+                <h4>2. Les nœuds (Nodes)</h4>
+                <p>Un <button type="button" class="ac-term" data-term="noeud">nœud</button> conserve une copie des règles du protocole et <strong>vérifie indépendamment</strong> chaque transaction et chaque bloc. Si un bloc triche, il le rejette instantanément.</p>
+              </div>
+              <div class="ac-mini-card">
+                <h4>3. Les mineurs</h4>
+                <p>Par le <button type="button" class="ac-term" data-term="minage">minage</button> et la <button type="button" class="ac-term" data-term="preuve-de-travail">preuve de travail</button>, ils regroupent les transactions et proposent de nouveaux blocs candidats en dépensant une réelle puissance de calcul.</p>
+              </div>
+            </div>
+
+            <p>Point fondamental : <strong>les mineurs ne dictent pas les règles</strong>. Même si un mineur très puissant fabriquait un bloc créant 1000 bitcoins illégitimes, tous les nœuds indépendants du réseau le rejetteraient automatiquement. Les règles ne peuvent évoluer que si les participants choisissent volontairement d’adopter un logiciel compatible.</p>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir · « Don’t trust, verify »</p>
+              <p style="margin:0;">Utilisateurs, nœuds et mineurs jouent des rôles distincts. Un nœud n’a jamais besoin de faire confiance à un mineur : il vérifie lui-même chaque bloc reçu.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="1.3">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 1.3</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! N’importe quel nœud indépendant vérifie lui-même chaque bloc sans faire confiance au mineur." data-exp-err="Ce sont les nœuds qui vérifient indépendamment que chaque bloc respecte strictement les règles Bitcoin.">
+                  <p class="ac-q-prompt">1. Qui peut vérifier qu’un bloc respecte bien les règles du protocole Bitcoin ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Uniquement les mineurs.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Les nœuds qui exécutent les règles du protocole.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un comité central chez SATONA.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Les mineurs ordonnent les transactions en blocs candidats sécurisés par la preuve de travail." data-exp-err="Les mineurs regroupent les transactions dans des blocs candidats grâce à la preuve de travail.">
+                  <p class="ac-q-prompt">2. Quel est le rôle principal des mineurs sur le réseau Bitcoin ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Décider seuls du prix du Bitcoin.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Regrouper les transactions et fournir une preuve de travail pour proposer de nouveaux blocs.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Conserver les mots de passe des utilisateurs.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Les nœuds rejettent immédiatement tout bloc non conforme, quelle que soit la puissance du mineur." data-exp-err="Les nœuds vérifient chaque règle mathématiquement et rejettent immédiatement tout bloc invalide.">
+                  <p class="ac-q-prompt">3. Que se passe-t-il si un mineur propose un bloc qui viole les règles (par exemple en créant trop de bitcoins) ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Le bloc est automatiquement rejeté par les nœuds du réseau.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Le bloc est accepté si le mineur est le plus rapide.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Les utilisateurs doivent voter par e-mail.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="1.3" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-1-4">Leçon suivante (1.4) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 1.4 ========== -->
+          <article class="ac-lesson" id="lecon-1-4" data-lesson-id="1.4">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 1.4 · Propriété</span>
+              <span class="ac-lesson-time">4 min de lecture</span>
+            </div>
+            <h2>Que signifie posséder du Bitcoin ?</h2>
+            <p>Posons une question simple mais piégeuse : <strong>où sont vos bitcoins ?</strong> Dans votre téléphone ? Dans votre clé USB hardware wallet ? Quelque part sur le cloud ? En réalité, aucune de ces réponses n’est exacte.</p>
+            <p>Un <button type="button" class="ac-term" data-term="wallet">wallet</button> ne contient pas de bitcoins comme un portefeuille en cuir contient des billets. Les bitcoins existent sous forme d’enregistrements dans le registre partagé de la blockchain. Plus précisément, Bitcoin ne fonctionne pas avec des « comptes » bancaires mais avec un modèle appelé <button type="button" class="ac-term" data-term="utxo">UTXO</button> (sorties de transactions non encore dépensées).</p>
+            <p>Votre wallet gère en réalité vos <strong>clés cryptographiques</strong> : ce sont elles qui permettent de repérer vos UTXO sur la blockchain et de produire les preuves nécessaires pour autoriser une dépense. Contrôler du Bitcoin ne signifie donc pas stocker des fichiers-pièces chez soi, mais <strong>contrôler les clés qui autorisent leur dépense</strong>.</p>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir · La règle d’or de la souveraineté</p>
+              <p style="margin:0;">Posséder du Bitcoin signifie <strong>contrôler les clés privées</strong> qui autorisent la dépense des sorties (UTXO) associées sur le registre Bitcoin — pas simplement voir un chiffre affiché sur un site web.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="1.4">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 1.4</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! Vos bitcoins restent inscrits sur la blockchain ; l’appareil protège uniquement les clés qui permettent d’en disposer." data-exp-err="Non ! Les bitcoins ne quittent jamais la blockchain : votre wallet gère exclusivement les clés cryptographiques.">
+                  <p class="ac-q-prompt">1. Un hardware wallet contient-il littéralement vos bitcoins à l’intérieur de sa puce ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, ils sont stockés dedans comme des fichiers MP3.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Non : il garde les clés secrètes, tandis que les sorties dépensables sont suivies par la blockchain.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, mais seulement quand il est branché en USB.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Le registre Bitcoin suit les UTXO (Unspent Transaction Outputs) que vos clés peuvent déverrouiller." data-exp-err="Bitcoin utilise le modèle UTXO (Unspent Transaction Output), un ensemble de sorties non encore dépensées.">
+                  <p class="ac-q-prompt">2. Comment appelle-t-on le modèle utilisé par Bitcoin pour suivre les fonds disponibles (au lieu de comptes classiques) ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Le modèle UTXO (sorties de transactions non dépensées).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Le modèle IBAN.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Le modèle PDF.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Sans contrôle des clés, on dépend d’un intermédiaire ; avec les clés, on est souverain." data-exp-err="Sur Bitcoin, la propriété effective repose sur le contrôle des clés privées autorisant la dépense.">
+                  <p class="ac-q-prompt">3. Que signifie concrètement « posséder » du Bitcoin ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Avoir un compte avec e-mail et mot de passe sur un forum.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Contrôler les clés cryptographiques qui autorisent la dépense des fonds associés.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Télécharger le logo Bitcoin sur son téléphone.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="1.4" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-1-5">Leçon suivante (1.5) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 1.5 ========== -->
+          <article class="ac-lesson" id="lecon-1-5" data-lesson-id="1.5">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 1.5 · Cryptographie</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Clé privée, clé publique et adresse</h2>
+            <p>Voici l’une des idées les plus élégantes de Bitcoin : pour recevoir des fonds sans jamais exposer votre secret, la cryptographie sépare trois éléments liés à sens unique — comme une boîte aux lettres transparente dont tout le monde connaît l’adresse, mais dont vous seul possédez la clé.</p>
+
+            <div class="ac-compare-3">
+              <div class="ac-mini-card">
+                <h4>1. Clé privée (secrète)</h4>
+                <p>La <button type="button" class="ac-term" data-term="cle-privee">clé privée</button> est le grand secret. Elle permet de générer une <button type="button" class="ac-term" data-term="signature">signature numérique</button> autorisant une dépense. Elle ne doit <strong>jamais</strong> être partagée.</p>
+              </div>
+              <div class="ac-mini-card">
+                <h4>2. Clé publique (dérivée)</h4>
+                <p>La <button type="button" class="ac-term" data-term="cle-publique">clé publique</button> est calculée mathématiquement à partir de la clé privée, mais il est impossible de remonter dans l’autre sens.</p>
+              </div>
+              <div class="ac-mini-card">
+                <h4>3. Adresse (publique)</h4>
+                <p>L’<button type="button" class="ac-term" data-term="adresse">adresse Bitcoin</button> (ex. <code>bc1q…</code>) est construite à partir des informations publiques. Vous pouvez la partager librement pour recevoir un paiement.</p>
+              </div>
+            </div>
+
+            <p style="font-size:0.88rem;color:var(--steel);"><em>Note pédagogique :</em> ce schéma est volontairement simplifié. Selon le type d’adresse (Legacy, SegWit, Taproot) et le script utilisé, la construction exacte de l’adresse varie, mais le principe de sens unique reste toujours absolu.</p>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">On peut donner son <strong>adresse Bitcoin</strong> à n’importe qui pour recevoir un paiement, exactement comme un IBAN. En revanche, la <strong>clé privée</strong> (et la seed phrase qui la génère) reste strictement secrète.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="1.5">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 1.5</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! La dérivation est à sens unique : une adresse ne permet que de recevoir (ou de consulter l’historique), jamais de dépenser." data-exp-err="Non ! Une adresse est faite pour être partagée ; seule la clé privée permet de signer une dépense.">
+                  <p class="ac-q-prompt">1. Quelqu’un connaît votre adresse Bitcoin. Peut-il dépenser vos bitcoins ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, dès qu’il connaît l’adresse.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Non : connaître une adresse ne révèle jamais la clé privée nécessaire pour signer.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Oui, s’il utilise le même téléphone.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Il est facile d’aller de la clé privée vers l’adresse, mais mathématiquement impossible de faire le chemin inverse." data-exp-err="La dérivation va uniquement de la clé privée vers la clé publique puis l’adresse, jamais dans le sens inverse.">
+                  <p class="ac-q-prompt">2. Dans quel sens fonctionne la dérivation cryptographique ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Clé privée → Clé publique → Adresse (à sens unique).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Adresse → Clé privée.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Dans les deux sens librement.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! Quiconque possède votre clé privée peut dépenser vos fonds instantanément." data-exp-err="C’est la clé privée (et la seed phrase) qui doit rester absolument secrète.">
+                  <p class="ac-q-prompt">3. Lequel de ces trois éléments ne doit JAMAIS être partagé avec qui que ce soit ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">L’adresse de réception.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">La clé privée (et la seed phrase associée).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">L’identifiant d’une transaction publique.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="1.5" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-1-6">Leçon suivante (1.6) →</a>
+            </div>
+          </article>
+
+          <!-- ========== LEÇON 1.6 ========== -->
+          <article class="ac-lesson" id="lecon-1-6" data-lesson-id="1.6">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Leçon 1.6 · Cycle de vie</span>
+              <span class="ac-lesson-time">5 min de lecture</span>
+            </div>
+            <h2>Comment fonctionne une transaction Bitcoin ?</h2>
+            <p>Une transaction Bitcoin ne « déplace » pas une pièce numérique d’un téléphone vers un autre. Elle consiste à <strong>créer, signer puis diffuser une nouvelle instruction de dépense</strong> que tout le réseau peut vérifier en quelques millisecondes. Voici les 5 étapes clés :</p>
+            <ol style="color:var(--ivory-soft);line-height:1.7;padding-left:20px;margin:0 0 18px;">
+              <li><strong>Construction :</strong> votre wallet sélectionne les UTXO à dépenser, indique l’adresse du destinataire, le montant et les <button type="button" class="ac-term" data-term="frais">frais de réseau</button>.</li>
+              <li><strong>Signature numérique :</strong> votre clé privée signe cette instruction. La <button type="button" class="ac-term" data-term="signature">signature</button> prouve votre autorisation <em>sans jamais révéler la clé privée</em>.</li>
+              <li><strong>Diffusion dans la mempool :</strong> la transaction signée est envoyée aux nœuds voisins et rejoint la <button type="button" class="ac-term" data-term="mempool">mempool</button> (la salle d’attente).</li>
+              <li><strong>Vérification par les nœuds :</strong> chaque nœud vérifie que la signature est valide et que les fonds n’ont pas déjà été dépensés.</li>
+              <li><strong>Inclusion dans un bloc :</strong> un mineur sélectionne la transaction et l’intègre dans un nouveau bloc. Elle obtient alors sa <strong>1<sup>re</sup> confirmation</strong> (et chaque bloc suivant renforce encore sa finalité).</li>
+            </ol>
+
+            <div class="ac-callout">
+              <p class="ac-callout-title">À retenir</p>
+              <p style="margin:0;">Une transaction est une <strong>instruction de dépense signée, diffusée, vérifiée puis incluse dans un bloc</strong>. Et grâce à la cryptographie, la signature autorise la dépense sans jamais exposer votre secret.</p>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="1.6">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Leçon 1.6</p>
+                <span class="ac-quiz-score" data-quiz-score>Score : 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Exact ! La signature prouve mathématiquement que vous possédez la clé privée, tout en gardant cette clé secrète." data-exp-err="La signature numérique prouve que vous autorisez la dépense sans jamais dévoiler votre clé privée.">
+                  <p class="ac-q-prompt">1. À quoi sert la signature numérique dans une transaction Bitcoin ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">À chiffrer toute la blockchain.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">À prouver l’autorisation de dépenser sans révéler la clé privée.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">À créer une nouvelle seed phrase.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Bravo ! Les transactions valides attendent dans la mempool qu’un mineur les inclue dans un bloc." data-exp-err="Les transactions diffusées patientent dans la mempool avant d’être minées dans un bloc.">
+                  <p class="ac-q-prompt">2. Où patiente une transaction valide après sa diffusion, avant d’être incluse dans un bloc ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Dans la mempool (la salle d’attente des nœuds).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Dans le disque dur de la banque centrale.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Dans votre boîte e-mail.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Parfait ! L’inclusion dans un bloc valide donne la 1re confirmation, puis chaque bloc ajouté ensuite en ajoute une de plus." data-exp-err="Une transaction reçoit sa première confirmation lorsqu’elle est incluse dans un bloc validé par le réseau.">
+                  <p class="ac-q-prompt">3. Quand une transaction obtient-elle sa première confirmation ?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Dès que vous appuyez sur Envoyer.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Lorsqu’un mineur l’inclut dans un bloc accepté par la chaîne.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Uniquement 30 jours plus tard.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="1.6" aria-pressed="false">Marquer la leçon comme terminée (+50 XP)</button>
+              <a class="ac-tool-link" href="#examen-p1">Passer l’examen Palier 1 →</a>
+            </div>
+          </article>
+
+          <!-- ========== EXAMEN P1 ========== -->
+          <section class="ac-exam" id="examen-p1" data-ac-exam="p1">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Examen final · +150 XP</span>
+              <span class="ac-lesson-time">Score requis : 4 / 5</span>
+            </div>
+            <h2>Examen Palier 1 — Débloquer le rang « Autonome »</h2>
+            <p style="color:var(--ivory-soft);margin:0 0 22px;">5 questions pour valider votre maîtrise de Bitcoin, de la blockchain, des nœuds, des clés et des transactions. Un score de 4/5 minimum débloque le rang Autonome (+150 XP).</p>
+
+            <div class="ac-q-list">
+              <div class="ac-q-card" data-exam-q data-exp="Chaque bloc intégrant le hash du bloc précédent, toute altération d’un bloc invalide toute la chaîne qui suit.">
+                <p class="ac-q-prompt">1. Pourquoi le chaînage des blocs par hash SHA-256 rend-il la falsification du passé immédiatement détectable ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Parce que modifier un bloc change son hash et rompt en cascade le lien avec tous les blocs suivants.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Parce qu’un administrateur lit chaque transaction à la main.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Parce que les blocs sont effacés toutes les 24 heures.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Les nœuds vérifient eux-mêmes chaque bloc et rejettent tout bloc non conforme, même produit par un grand mineur.">
+                <p class="ac-q-prompt">2. Sur le réseau Bitcoin, qui vérifie indépendamment que chaque bloc respecte les règles du protocole ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Uniquement les banques partenaires.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Les nœuds complets exécutés par les participants du réseau.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Personne, on fait confiance aux mineurs.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Les bitcoins restent enregistrés sur la blockchain ; votre wallet gère les clés qui autorisent les dépenses.">
+                <p class="ac-q-prompt">3. Que contient réellement un wallet Bitcoin ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Des pièces numériques téléchargées hors de la blockchain.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Les clés cryptographiques permettant de signer et d’autoriser la dépense de vos UTXO.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Uniquement le cours du Bitcoin en euros.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="La dérivation est à sens unique : connaître une adresse ne permet jamais de retrouver la clé privée ni de dépenser.">
+                <p class="ac-q-prompt">4. Si vous envoyez votre adresse Bitcoin (bc1q…) à un ami pour qu’il vous rembourse, quel risque prenez-vous ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Il peut vider tout votre wallet.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Aucun pour la dépense : une adresse sert à recevoir et ne révèle jamais votre clé privée.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Votre seed phrase est envoyée avec l’adresse.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="La signature numérique prouve l’autorisation de dépense tout en gardant la clé privée strictement secrète.">
+                <p class="ac-q-prompt">5. Lors d’une transaction Bitcoin, quel élément prouve votre autorisation sans exposer votre secret ?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Votre adresse e-mail.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">La signature numérique produite avec votre clé privée.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Votre code postal.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+            </div>
+
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" class="btn-gold" data-exam-submit>Valider mon examen Palier 1</button>
+              <a class="btn-glass" href="test-academy-v3.html">Retour au Hub Academy</a>
+            </div>
+
+            <div class="ac-exam-result" data-exam-result aria-live="polite"></div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Glossary Popover -->
+  <div class="ac-glossary-pop" data-ac-glossary-pop role="dialog" aria-label="Définition du terme">
+    <div class="ac-glossary-pop-head">
+      <span class="ac-glossary-pop-title" data-pop-title>Terme</span>
+      <button type="button" class="ac-glossary-pop-close" data-pop-close aria-label="Fermer">✕</button>
+    </div>
+    <p data-pop-body></p>
+  </div>
+
+  <!-- ==================== FOOTER (UNIFIED V3) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Sauvegarde physique BIP39 en laiton massif. Hors ligne, binaire, permanente.</p>
+        </div>
+
+        <nav aria-label="Découvrir SATONA">
+          <h2>DÉCOUVRIR</h2>
+          <a href="test-accueil-v3.html">Accueil</a>
+          <a href="test-howitworks-v3.html">Mode d'emploi</a>
+          <a href="test-product-v3.html">Le coffret</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Outils et sécurité">
+          <h2>OUTILS &amp; SÉCURITÉ</h2>
+          <a href="test-bip39-v3.html">Liste BIP39</a>
+          <a href="test-binary-v3.html">Code binaire</a>
+          <a href="test-visualizer-v3.html">Visualiseur</a>
+          <a href="test-security-v3.html">Sécurité</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>BESOIN D’AIDE ?</h2>
+          <p style="margin:0;">Une question sur votre coffret, la gravure ou votre commande ?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Télécharger le PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Informations légales">
+          <h2>LÉGAL</h2>
+          <a href="test-legal-v3.html">Mentions légales</a>
+          <a href="test-privacy-v3.html">Politique de confidentialité</a>
+          <a href="test-terms-v3.html">Conditions générales de vente</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Tous droits réservés. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Langues">
+          <a href="../academy/index.html" lang="en">EN</a>
+          <a href="test-academy-palier-1-v3.html" lang="fr" aria-current="true">FR</a>
+          <a href="../de/academy/index.html" lang="de">DE</a>
+          <a href="../it/academy/index.html" lang="it">IT</a>
+          <a href="../es/academy/index.html" lang="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../assets/accueil-v3/v3.js"></script>
+  <script defer src="../assets/accueil-v3/academy-v3.js"></script>
+</body>
+</html>
