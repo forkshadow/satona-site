@@ -77,6 +77,70 @@
     frais: {
       title: 'Frais de réseau',
       def: 'Petite commission versée aux participants qui sécurisent la blockchain pour valider et inscrire votre transaction dans un bloc.'
+    },
+    hash: {
+      title: 'Hash (empreinte SHA-256)',
+      def: 'Empreinte numérique unique de 64 caractères calculée à partir d’un bloc de données. Modifier une seule lettre change entièrement le hash : c’est l’effet avalanche.'
+    },
+    noeud: {
+      title: 'Nœud (Node)',
+      def: 'Ordinateur exécutant le logiciel Bitcoin pour vérifier indépendamment chaque transaction et chaque bloc selon les règles du protocole, sans faire confiance à personne.'
+    },
+    minage: {
+      title: 'Minage & Mineurs',
+      def: 'Activité consistant à regrouper les transactions en blocs candidats et à prouver une dépense de calcul (preuve de travail) pour les proposer à la blockchain.'
+    },
+    'preuve-de-travail': {
+      title: 'Preuve de travail (Proof of Work)',
+      def: 'Mécanisme qui impose aux mineurs un effort de calcul réel et coûteux pour sceller chaque bloc, rendant toute falsification passée économiquement dissuasive.'
+    },
+    'cle-privee': {
+      title: 'Clé privée',
+      def: 'Secret cryptographique qui permet de produire une signature autorisant une dépense. Elle ne doit jamais être partagée ni saisie sur un site web.'
+    },
+    'cle-publique': {
+      title: 'Clé publique',
+      def: 'Clé dérivée mathématiquement de la clé privée (à sens unique). Elle sert à vérifier vos signatures et à construire vos adresses de réception.'
+    },
+    adresse: {
+      title: 'Adresse Bitcoin',
+      def: 'Identifiant public (comme un IBAN) que vous pouvez partager pour recevoir des bitcoins. Connaître une adresse ne permet jamais de dépenser les fonds.'
+    },
+    signature: {
+      title: 'Signature numérique',
+      def: 'Preuve cryptographique créée par votre clé privée pour autoriser une transaction, sans jamais révéler cette clé privée au réseau.'
+    },
+    utxo: {
+      title: 'UTXO (sortie non dépensée)',
+      def: 'Unspent Transaction Output : Bitcoin ne fonctionne pas avec des soldes bancaires classiques mais avec des « pièces » issues de transactions précédentes que votre wallet assemble quand vous dépensez.'
+    },
+    mempool: {
+      title: 'Mempool (salle d’attente)',
+      def: 'Zone mémoire où patientent les transactions Bitcoin valides déjà diffusées sur le réseau, en attendant qu’un mineur les inclue dans un bloc.'
+    },
+    exchange: {
+      title: 'Exchange (plateforme d’échange)',
+      def: 'Entreprise (ex. Kraken, Coinbase, Coinhouse) qui permet d’acheter ou vendre des cryptos contre des euros. Tant que vos fonds y restent, c’est elle qui détient les clés.'
+    },
+    custodial: {
+      title: 'Custodial (dépositaire)',
+      def: 'Service où un tiers (exchange, banque, appli) conserve les clés privées à votre place. Pratique pour débuter, mais vous dépendez de cet intermédiaire.'
+    },
+    'non-custodial': {
+      title: 'Non-custodial (auto-garde)',
+      def: 'Wallet personnel dans lequel vous seul contrôlez vos clés privées et votre seed phrase. Aucune entreprise ne peut bloquer vos fonds.'
+    },
+    'hot-wallet': {
+      title: 'Hot wallet (portefeuille connecté)',
+      def: 'Wallet logiciel (mobile ou ordinateur) connecté à Internet. Pratique pour de petits montants du quotidien, mais plus exposé aux malwares qu’un hardware wallet.'
+    },
+    'cold-storage': {
+      title: 'Cold storage (stockage à froid)',
+      def: 'Conservation des clés privées hors ligne (hardware wallet + sauvegarde physique gravée en métal), à l’abri des piratages à distance.'
+    },
+    'hardware-wallet': {
+      title: 'Hardware wallet',
+      def: 'Petit appareil électronique dédié (ex. Ledger, Trezor, BitBox02) qui garde vos clés privées isolées hors ligne et signe vos transactions en toute sécurité.'
     }
   };
 
@@ -196,8 +260,12 @@
         var cta = card.querySelector('[data-palier-cta]');
         if (txt) txt.textContent = info.done + ' / ' + info.total + ' leçons';
         if (bar) bar.style.width = info.pct + '%';
-        if (cta && pid === 'p0' && info.done > 0) {
-          cta.textContent = info.done >= info.total ? 'Revoir le Palier 0' : 'Continuer le Palier 0 (' + info.done + '/5)';
+        var palierHref = card.getAttribute('data-palier-href');
+        if (cta && palierHref && info.done > 0) {
+          var pNum = pid.replace('p', '');
+          cta.textContent = info.done >= info.total
+            ? 'Revoir le Palier ' + pNum
+            : 'Continuer le Palier ' + pNum + ' (' + info.done + '/' + info.total + ')';
         }
       });
     }
@@ -494,13 +562,40 @@
           saveState(st);
           syncCourseUI();
 
+          var EXAM_META = {
+            p0: {
+              rank: 'Initié',
+              summary: 'Vous maîtrisez désormais les fondations de la monnaie numérique, les grandes familles de crypto, la volatilité et les pièges à éviter lors d’un premier achat.',
+              nextHref: 'test-academy-palier-1-v3.html',
+              nextLabel: 'Passer au Palier 1 — Bitcoin →',
+              altHref: 'test-academy-v3.html',
+              altLabel: 'Voir mon rang sur le Hub'
+            },
+            p1: {
+              rank: 'Autonome',
+              summary: 'Vous comprenez le fonctionnement interne de Bitcoin : blockchain chaînée par SHA-256, rôle des nœuds et mineurs, clés cryptographiques et cycle de vie d’une transaction.',
+              nextHref: 'test-academy-palier-2-v3.html',
+              nextLabel: 'Passer au Palier 2 — Wallets →',
+              altHref: 'test-academy-v3.html',
+              altLabel: 'Voir mon rang sur le Hub'
+            },
+            p2: {
+              rank: 'Gardien',
+              summary: 'Vous savez exactement où se trouvent vos bitcoins, pourquoi le contrôle des clés est décisif et comment un hardware wallet protège vos signatures hors ligne.',
+              nextHref: 'test-academy-v3.html',
+              nextLabel: 'Retour au Hub Academy (Palier 3 bientôt)',
+              altHref: 'test-security-v3.html',
+              altLabel: 'Consulter le guide Sécurité'
+            }
+          };
+          var meta = EXAM_META[examId] || EXAM_META.p0;
           if (passed) {
             resultBox.className = 'ac-exam-result is-visible is-pass';
             resultBox.innerHTML =
               '<p style="margin:0 0 8px;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#9be8bc;">Examen réussi · ' + score + ' / 5 · +150 XP</p>' +
-              '<h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.65rem;color:var(--ivory);">Félicitations ! Vous débloquez le rang « Initié ».</h3>' +
-              '<p style="margin:0 0 16px;color:var(--ivory-soft);font-size:0.93rem;">Vous maîtrisez désormais les fondations de la monnaie numérique, les grandes familles de crypto, la volatilité et les pièges à éviter lors d’un premier achat.</p>' +
-              '<div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn-gold" href="test-academy-v3.html">Voir mon rang sur le Hub Academy</a><a class="btn-glass" href="test-bip39-v3.html">Explorer l’outil BIP39</a></div>';
+              '<h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.65rem;color:var(--ivory);">Félicitations ! Vous débloquez le rang « ' + meta.rank + ' ».</h3>' +
+              '<p style="margin:0 0 16px;color:var(--ivory-soft);font-size:0.93rem;">' + meta.summary + '</p>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn-gold" href="' + meta.nextHref + '">' + meta.nextLabel + '</a><a class="btn-glass" href="' + meta.altHref + '">' + meta.altLabel + '</a></div>';
           } else {
             resultBox.className = 'ac-exam-result is-visible is-fail';
             resultBox.innerHTML =
@@ -656,6 +751,287 @@
       });
 
       renderSim();
+    }
+
+    // Pure-JS SHA-256 (synchronous, works on HTTP local & HTTPS live)
+    function sha256Hex(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      var maxWord = Math.pow(2, 32);
+      var i, j;
+      var result = '';
+      var words = [];
+      var utf8 = unescape(encodeURIComponent(ascii));
+      var bitLength = utf8.length * 8;
+      var hash = [];
+      var k = [];
+      var primeCounter = 0;
+      var isComposite = {};
+      for (var candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      utf8 += '\x80';
+      while (utf8.length % 64 - 56) utf8 += '\x00';
+      for (i = 0; i < utf8.length; i++) {
+        j = utf8.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = (bitLength / maxWord) | 0;
+      words[words.length] = bitLength;
+      for (j = 0; j < words.length;) {
+        var w = words.slice(j, (j += 16));
+        var oldHash = hash.slice(0, 8);
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          var w15 = w[i - 15], w2 = w[i - 2];
+          var a = hash[0], e = hash[4];
+          var temp1 = hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ ((~e) & hash[6])) +
+            k[i] +
+            (w[i] = (i < 16) ? w[i] : (
+              w[i - 16] +
+              (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+              w[i - 7] +
+              (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          var b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    // Simulator Palier 1: Live SHA-256 Blockchain (3 chained blocks)
+    var chainSim = document.querySelector('[data-ac-sim-chain]');
+    if (chainSim) {
+      var GENESIS_PREV = '0000000000000000000000000000000000000000000000000000000000000000';
+      var DEFAULTS = [
+        'Alice envoie 0,25 BTC à Bob',
+        'Bob envoie 0,10 BTC à Claire',
+        'Claire paie 0,04 BTC à Atelier SATONA'
+      ];
+      var NONCES = ['48291', '71034', '95412'];
+      var blockEls = Array.prototype.slice.call(chainSim.querySelectorAll('[data-chain-block]'));
+      var statusEl = chainSim.querySelector('[data-chain-status]');
+      var statusTextEl = chainSim.querySelector('[data-chain-status-text]');
+      var explainEl = chainSim.querySelector('[data-chain-explain]');
+      var resetBtn = chainSim.querySelector('[data-chain-reset]');
+      var tamperBtn = chainSim.querySelector('[data-chain-tamper]');
+
+      var sealedPrev = [];
+      var sealedHash = [];
+      for (var s = 0; s < DEFAULTS.length; s++) {
+        var sp = s === 0 ? GENESIS_PREV : sealedHash[s - 1];
+        sealedPrev.push(sp);
+        sealedHash.push(sha256Hex('BLOC#' + (s + 1) + '|' + sp + '|' + DEFAULTS[s] + '|' + NONCES[s]));
+      }
+
+      function renderChain() {
+        var prev = GENESIS_PREV;
+        var anyBroken = false;
+        var firstBrokenIdx = -1;
+
+        blockEls.forEach(function (el, idx) {
+          var input = el.querySelector('[data-block-tx]');
+          var prevOut = el.querySelector('[data-block-prev]');
+          var hashOut = el.querySelector('[data-block-hash]');
+          var pill = el.querySelector('[data-block-pill]');
+          var txVal = input ? input.value : DEFAULTS[idx];
+
+          var currentHash = sha256Hex('BLOC#' + (idx + 1) + '|' + prev + '|' + txVal + '|' + NONCES[idx]);
+          var isDirectTamper = txVal !== DEFAULTS[idx];
+          var isPrevChanged = prev !== sealedPrev[idx];
+          var isBroken = isDirectTamper || isPrevChanged || currentHash !== sealedHash[idx];
+
+          if (isBroken) {
+            anyBroken = true;
+            if (firstBrokenIdx === -1) firstBrokenIdx = idx;
+          }
+
+          el.classList.toggle('is-broken', isBroken);
+          if (prevOut) {
+            prevOut.textContent = prev;
+            prevOut.classList.toggle('is-changed', isPrevChanged);
+          }
+          if (hashOut) hashOut.textContent = currentHash;
+          if (pill) {
+            if (!isBroken) pill.textContent = 'Chaîne valide';
+            else if (isDirectTamper) pill.textContent = 'Bloc falsifié';
+            else pill.textContent = 'Rompu en cascade';
+          }
+          prev = currentHash;
+        });
+
+        if (statusEl) statusEl.classList.toggle('is-broken', anyBroken);
+        if (statusTextEl) {
+          statusTextEl.textContent = anyBroken
+            ? 'Chaîne rompue / falsifiée — détection instantanée à partir du Bloc #' + (firstBrokenIdx + 1)
+            : 'Chaîne valide · 3 blocs scellés et vérifiés par SHA-256';
+        }
+        if (explainEl) {
+          if (!anyBroken) {
+            explainEl.innerHTML = '<strong>Chaîne intègre :</strong> chaque bloc intègre dans son calcul le hash SHA-256 du bloc précédent. Essayez de modifier un seul chiffre ou une seule lettre dans le <strong>Bloc #1</strong> (par exemple remplacer 0,25 par 0,26) pour voir l’effet domino.';
+          } else {
+            explainEl.innerHTML = '<strong>Effet domino cryptographique détecté !</strong> En modifiant le Bloc #' + (firstBrokenIdx + 1) + ', son empreinte SHA-256 a totalement changé. Comme le bloc suivant dépend de cette empreinte, toute la suite de la chaîne devient immédiatement invalide aux yeux des nœuds Bitcoin.';
+          }
+        }
+      }
+
+      blockEls.forEach(function (el) {
+        var input = el.querySelector('[data-block-tx]');
+        if (input) input.addEventListener('input', renderChain);
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          blockEls.forEach(function (el, idx) {
+            var input = el.querySelector('[data-block-tx]');
+            if (input) input.value = DEFAULTS[idx];
+          });
+          renderChain();
+        });
+      }
+
+      if (tamperBtn) {
+        tamperBtn.addEventListener('click', function () {
+          var firstInput = blockEls[0] && blockEls[0].querySelector('[data-block-tx]');
+          if (firstInput) firstInput.value = 'Alice envoie 2,50 BTC à Bob';
+          renderChain();
+        });
+      }
+
+      renderChain();
+    }
+
+    // Simulator Palier 2: Interactive Wallet Assistant ("Quel wallet pour mon profil ?")
+    var wiz = document.querySelector('[data-ac-wallet-wiz]');
+    if (wiz) {
+      var wizState = {
+        amount: 'medium',
+        freq: 'dca',
+        tech: 'novice',
+        prio: 'balance'
+      };
+
+      var outTitle = wiz.querySelector('[data-wiz-title]');
+      var outSov = wiz.querySelector('[data-wiz-sov]');
+      var outSummary = wiz.querySelector('[data-wiz-summary]');
+      var outRules = wiz.querySelector('[data-wiz-rules]');
+
+      function computeWalletAdvice() {
+        var a = wizState.amount;
+        var f = wizState.freq;
+        var t = wizState.tech;
+        var p = wizState.prio;
+
+        if (a === 'large' || (a === 'medium' && (p === 'sovereign' || f === 'hodl'))) {
+          if (f === 'trade') {
+            return {
+              title: 'Architecture hybride : poche liquide (10–20 %) + Hardware Wallet & plaque SATONA (80–90 %)',
+              sov: 'Souveraineté : Maximale sur l’épargne',
+              summary: 'Avec un capital significatif et une activité régulière, ne mélangez jamais votre poche de trading et votre épargne de fond. Gardez uniquement le strict nécessaire sur un exchange régulé, et verrouillez le cœur de votre patrimoine hors ligne sur un hardware wallet sauvegardé sur laiton massif.',
+              rules: [
+                'Ne laissez jamais plus de 10 à 20 % de votre patrimoine sur un exchange, même réputé.',
+                'Générez votre seed phrase hors ligne sur votre hardware wallet et gravez-la sur support métallique SATONA (jamais en photo ni dans le cloud).',
+                'Vérifiez systématiquement l’adresse et le montant sur l’écran physique de l’appareil avant chaque transfert.'
+              ]
+            };
+          }
+          return {
+            title: 'Hardware Wallet hors ligne + sauvegarde physique en laiton massif SATONA',
+            sov: 'Souveraineté : Maximale (Cold Storage)',
+            summary: 'Votre priorité est la protection long terme. Un hardware wallet (Ledger, Trezor, BitBox02…) isole vos clés privées d’Internet, tandis que la gravure binaire BIP39 sur laiton SATONA protège votre seed phrase contre le feu, l’eau et l’oubli pendant des décennies.',
+            rules: [
+              'Achetez votre hardware wallet uniquement sur le site officiel du fabricant, jamais d’occasion.',
+              'Considérez l’appareil comme remplaçable et la seed phrase comme irremplaçable : testez une réception d’un petit montant avant de transférer le gros de votre épargne.',
+              'Stockez votre plaque SATONA dans un lieu sûr, à l’abri des regards, et ne saisissez jamais vos 24 mots sur un clavier d’ordinateur.'
+            ]
+          };
+        }
+
+        if (a === 'small' && p === 'simple' && t === 'novice') {
+          return {
+            title: 'Software Wallet mobile non-custodial réputé (ex. BlueWallet / Green) — apprentissage progressif',
+            sov: 'Souveraineté : Élevée (auto-garde mobile)',
+            summary: 'Pour moins de 200 € et une prise en main sans friction, inutile d’acheter tout de suite un matériel dédié. Un bon wallet mobile non-custodial vous apprend à contrôler vos clés et votre seed phrase dès aujourd’hui, avec un risque financier limité.',
+            rules: [
+              'Notez immédiatement vos 12 ou 24 mots sur papier hors ligne (jamais de capture d’écran).',
+              'Activez le verrouillage biométrique et un code PIN distinct sur votre téléphone.',
+              'Dès que votre épargne dépasse quelques centaines d’euros, passez sur un hardware wallet + sauvegarde métallique.'
+            ]
+          };
+        }
+
+        if (f === 'trade' && a !== 'large') {
+          return {
+            title: 'Répartition 2 poches : Exchange régulé (PSAN/MiCA) pour les ordres + Wallet personnel pour sécuriser les gains',
+            sov: 'Souveraineté : Hybride maîtrisée',
+            summary: 'Pour acheter et vendre souvent sur des montants modérés, un exchange régulé évite de payer des frais réseau à chaque mouvement. Prenez toutefois l’habitude de rapatrier régulièrement vos gains vers votre propre wallet non-custodial.',
+            rules: [
+              'Activez une double authentification forte (application TOTP ou clé physique, jamais par SMS seul) sur votre exchange.',
+              'Fixez-vous un seuil de retrait automatique (ex. dès 500 € accumulés, transfert vers votre wallet personnel).',
+              'Rappelez-vous la règle d’or : tant que vos fonds sont sur l’exchange, c’est lui qui contrôle les clés.'
+            ]
+          };
+        }
+
+        return {
+          title: 'Épargne DCA progressive : Wallet non-custodial aujourd’hui → Hardware Wallet + SATONA dès le seuil atteint',
+          sov: 'Souveraineté : Élevée & évolutive',
+          summary: 'Un équilibre idéal entre simplicité et autonomie : vous achetez calmement à rythme régulier, puis vous consolidez vos bitcoins sur un wallet dont vous seul détenez les clés, avant de passer au stockage à froid (hardware wallet + plaque laiton) dès que la somme compte vraiment pour vous.',
+          rules: [
+            'Regroupez vos retraits depuis l’exchange (par exemple une fois par trimestre) pour limiter les frais de réseau et garder des UTXO propres.',
+            'Ne partagez jamais votre seed phrase : aucun support technique ne vous la demandera jamais.',
+            'Anticipez le passage au hardware wallet + sauvegarde métal SATONA avant que votre solde ne devienne trop important pour un simple téléphone.'
+          ]
+        };
+      }
+
+      function renderWiz() {
+        wiz.querySelectorAll('[data-wiz-group]').forEach(function (group) {
+          var key = group.getAttribute('data-wiz-group');
+          group.querySelectorAll('[data-wiz-val]').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn.getAttribute('data-wiz-val') === wizState[key]);
+          });
+        });
+
+        var res = computeWalletAdvice();
+        if (outTitle) outTitle.textContent = res.title;
+        if (outSov) outSov.textContent = res.sov;
+        if (outSummary) outSummary.textContent = res.summary;
+        if (outRules) {
+          outRules.innerHTML = res.rules.map(function (r) {
+            return '<li>' + r + '</li>';
+          }).join('');
+        }
+      }
+
+      wiz.querySelectorAll('[data-wiz-group]').forEach(function (group) {
+        var key = group.getAttribute('data-wiz-group');
+        group.querySelectorAll('[data-wiz-val]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            wizState[key] = btn.getAttribute('data-wiz-val');
+            renderWiz();
+          });
+        });
+      });
+
+      renderWiz();
     }
 
     syncCourseUI();
