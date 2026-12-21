@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SATONA Genesis Edition — Backup fisico BIP39 in ottone massiccio</title>
+  <meta name="description" content="Codifica fino a 24 parole BIP39 in binario a 11 bit su una moneta in ottone massiccio (Ø 40 mm × 3 mm, 31 g, ≈ 930 °C). 100% offline, meccanico, progettato per durare decenni.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · IT) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Home">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navigazione principale">
+        <a href="test-accueil-v3.html" aria-current="page">Home</a>
+        <a href="test-howitworks-v3.html">Come funziona</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html">Sicurezza</a>
+        <a href="test-product-v3.html">Il Kit</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy" href="test-academy-v3.html">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Lingua">
+        <a href="../test-accueil-v3.html" lang="en">EN</a>
+        <a href="../fr/test-accueil-v3.html" lang="fr">FR</a>
+        <a href="../de/test-accueil-v3.html" lang="de">DE</a>
+        <a href="./test-accueil-v3.html" lang="it" aria-current="true">IT</a>
+        <a href="../es/test-accueil-v3.html" lang="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Ordina</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Apri il menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html" aria-current="page">Home</a>
+    <a href="test-howitworks-v3.html">Come funziona</a>
+    <a href="test-bip39-v3.html">BIP39</a>
+    <a href="test-security-v3.html">Sicurezza</a>
+    <a href="test-product-v3.html">Il Kit</a>
+    <a href="test-faq-v3.html">FAQ</a>
+    <a href="test-academy-v3.html" class="text-gold">SATONA ACADEMY</a>
+  </div>
+
+  <main>
+    <section class="hero-stage" id="top">
+      <div class="hero-backdrop" aria-hidden="true">
+        <picture class="hero-media">
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/01_hero_mobile.svg">
+          <img src="../assets/accueil-v3/img/01_hero_desktop.svg" alt="Moneta SATONA Genesis Edition in ottone massiccio, punzone automatico e cofanetto magnetico" fetchpriority="high">
+        </picture>
+        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
+        <canvas id="emberCanvas"></canvas>
+        <div class="hero-scrim-base"></div>
+        <div class="hero-scrim-scroll"></div>
+      </div>
+
+      <div class="hero-foreground">
+        <div class="v3-container hero-screen">
+          <div class="hero-copy">
+            <p class="eyebrow">SATONA · GENESIS EDITION</p>
+            <h1 class="hero-title">Le parole svaniscono.<br><span class="text-gold">Il tuo backup resta.</span></h1>
+            <p class="hero-subtitle">Codifica fino a 24 parole BIP39 in binario a 11 bit su una moneta in ottone massiccio. Offline, meccanico, progettato per resistere ai decenni.</p>
+            <div class="hero-actions">
+              <a class="btn-gold" href="test-product-v3.html">Ordina · 49,90 €</a>
+              <a class="btn-glass" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Guarda il video</a>
+            </div>
+          </div>
+
+          <div class="hero-scroll-cue" aria-hidden="true">
+            <span>Scorri</span>
+            <span class="arrow">↓</span>
+          </div>
+        </div>
+
+        <div class="v3-container manifesto-screen">
+          <div class="manifesto-inner">
+            <p class="manifesto-line">La carta sbiadisce. Gli strumenti online espongono. <em>L’ottone massiccio resiste.</em></p>
+            <p class="manifesto-line">Nessuna parola appare mai in chiaro sulla moneta — solo un <em>codice binario universale a 11 bit</em>, impresso per sempre nel metallo.</p>
+            <p class="manifesto-line">Un backup fisico offline, realizzato con la precisione essenziale di uno <em>strumento di orologeria</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase showcase--left" id="piece">
+      <div class="showcase-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/02_piece_macro_mobile.svg">
+          <img src="../assets/accueil-v3/img/02_piece_macro_desktop.svg" alt="Dettaglio macro della moneta SATONA in ottone massiccio da 40 mm per 3 mm">
+        </picture>
+      </div>
+
+      <div class="v3-container showcase-content">
+        <div class="showcase-panel">
+          <p class="eyebrow">01 — LA MONETA</p>
+          <h2 class="section-title">Ottone massiccio.<br>Precisione orologiera.</h2>
+          <p class="section-lead">Lavorata da un disco di ottone massiccio da 3 mm, la moneta SATONA accoglie fino a 24 parole BIP39 — 12 sul Fronte, 12 sul Retro — in un formato compatto, discreto e inalterabile.</p>
+
+          <div class="spec-grid">
+            <div class="spec-cell"><span class="spec-val">Ø 40 mm</span><span class="spec-label">Diametro della moneta</span></div>
+            <div class="spec-cell"><span class="spec-val">3 mm</span><span class="spec-label">Spessore ottone massiccio</span></div>
+            <div class="spec-cell"><span class="spec-val">31 g</span><span class="spec-label">Peso della moneta</span></div>
+            <div class="spec-cell"><span class="spec-val">24 parole</span><span class="spec-label">12 Fronte · 12 Retro</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase showcase--left" id="resistance">
+      <div class="showcase-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/03_resistance_mobile.svg">
+          <img src="../assets/accueil-v3/img/03_resistance_desktop.svg" alt="Moneta SATONA in ottone massiccio messa alla prova su acqua e pietra scura">
+        </picture>
+      </div>
+
+      <div class="v3-container showcase-content">
+        <div class="showcase-panel">
+          <p class="eyebrow">02 — RESISTENZA</p>
+          <h2 class="section-title">Costruita per resistere<br>agli elementi.</h2>
+          <p class="section-lead">Un backup fisico progettato per resistere a fuoco, corrosione, schiacciamento e tempo — all’aria aperta o in immersione prolungata.</p>
+
+          <div class="spec-grid">
+            <div class="spec-cell"><span class="spec-val">≈ 930 °C</span><span class="spec-label">Punto di fusione dell’ottone</span></div>
+            <div class="spec-cell"><span class="spec-val">≈ 100 MPa</span><span class="spec-label">Resistenza a urti e schiacciamento</span></div>
+            <div class="spec-cell"><span class="spec-val">Inossidabile</span><span class="spec-label">L’ottone non arrugginisce</span></div>
+            <div class="spec-cell"><span class="spec-val">0 elettronica</span><span class="spec-label">Nessuna batteria, nessun chip, 100% offline</span></div>
+          </div>
+
+          <p class="illustration-caption">Immagine illustrativa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bip39-section" id="bip39">
+      <div class="v3-container">
+        <div class="bip39-header">
+          <p class="eyebrow">03 — IL PRINCIPIO BIP39</p>
+          <h2 class="section-title">Ogni parola diventa un codice.<br><span class="text-gold">Mai testo in chiaro leggibile.</span></h2>
+          <p class="section-lead" style="margin-bottom:0;">Lo standard BIP39 si basa su una lista immutabile di 2.048 parole inglesi numerate da 0000 a 2047. Ogni posizione si esprime su 11 bit: punzoni solo le caselle «1», mai la parola stessa.</p>
+        </div>
+
+        <div class="bip39-grid">
+          <div>
+            <div class="macro-frame">
+              <picture>
+                <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/04_gravure_macro_mobile.svg">
+                <img src="../assets/accueil-v3/img/04_gravure_macro_desktop.svg" alt="Dettaglio macro delle caselle incise e delle impronte coniche del punzone nell’ottone massiccio">
+              </picture>
+              <div class="macro-legend">
+                <span>Lettura binaria diretta su 11 caselle</span>
+                <div class="macro-legend-pills">
+                  <span class="dot-legend"><i class="dot-cell"></i> Casella vuota = 0</span>
+                  <span class="dot-legend"><i class="dot-cell dot-cell--punched"></i> Casella punzonata = 1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="steps-trio">
+              <div class="step-card">
+                <span class="step-card-num">01 · CONVERTI</span>
+                <strong>Indice a 11 bit</strong>
+                <p>Trova l’indice di ogni parola (0000–2047) sulla tabella PDF BIP39 offline.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-card-num">02 · PUNZONA</span>
+                <strong>Marca gli 1</strong>
+                <p>Punzona solo le caselle corrispondenti a 1 con il punzone automatico a percussione.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-card-num">03 · PROTEGGI</span>
+                <strong>Offline</strong>
+                <p>Ricontrolla ogni riga, poi custodisci la moneta in un luogo discreto e sicuro.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reel-instrument" id="reelInstrument">
+            <div class="reel-topbar">
+              <div class="reel-title">
+                <span class="reel-pulse" aria-hidden="true"></span>
+                <span>LISTA BIP39 · 0000 → 2047</span>
+              </div>
+              <button class="reel-toggle" type="button" id="reelToggle">❚❚ Pausa</button>
+            </div>
+
+            <div class="reel-viewport" aria-live="off">
+              <div class="reel-loupe" aria-hidden="true"></div>
+              <div class="reel-rows" id="reelRows"></div>
+            </div>
+
+            <div class="punch-strip-box">
+              <div class="punch-strip-head">
+                <div class="punch-active-word" id="punchActiveWord"><span>#1491</span>RIVER</div>
+                <div class="punch-active-count" id="punchActiveCount">6 caselle da punzonare</div>
+              </div>
+              <div class="punch-cells" id="punchCells"></div>
+            </div>
+
+            <div class="reel-controls">
+              <div class="reel-search-row">
+                <input class="reel-input" id="reelSearch" type="text" autocomplete="off" spellcheck="false" placeholder="Prova una parola BIP39 o un indice (es. river, 0000, zoo)" aria-label="Prova una parola BIP39">
+              </div>
+              <div class="reel-samples">
+                <button class="sample-btn" type="button" data-word="abandon">0000 · ABANDON</button>
+                <button class="sample-btn" type="button" data-word="candle">0265 · CANDLE</button>
+                <button class="sample-btn" type="button" data-word="river">1491 · RIVER</button>
+                <button class="sample-btn" type="button" data-word="zoo">2047 · ZOO</button>
+              </div>
+              <p class="reel-note">Dimostrazione 100% locale nel browser (zero chiamate di rete). Per una vera frase di recupero, utilizza sempre la tabella PDF offline.</p>
+            </div>
+
+            <div class="reel-links">
+              <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">↓ Lista Binaria BIP39 (PDF Offline)</a>
+              <a href="test-academy-v3.html">→ SATONA Academy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase showcase--right" id="poincon">
+      <div class="showcase-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/05_poincon_mobile.svg">
+          <img src="../assets/accueil-v3/img/05_poincon_desktop.svg" alt="Punzone automatico SATONA in acciaio zigrinato con due punte temprate intercambiabili">
+        </picture>
+      </div>
+
+      <div class="v3-container showcase-content">
+        <div class="showcase-panel">
+          <p class="eyebrow">04 — IL PUNZONE AUTOMATICO</p>
+          <h2 class="section-title">Meccanica pura.<br>Senza martello.</h2>
+          <p class="section-lead">Svita il puntale conico, inserisci una delle due punte temprate incluse e richiudi: il tuo punzone in acciaio zigrinato è pronto a incidere l’ottone con pressione calibrata.</p>
+
+          <div class="spec-grid">
+            <div class="spec-cell"><span class="spec-val">105 mm</span><span class="spec-label">Corpo in acciaio zigrinato antiscivolo</span></div>
+            <div class="spec-cell"><span class="spec-val">Senza martello</span><span class="spec-label">Percussione interna a molla calibrata</span></div>
+            <div class="spec-cell"><span class="spec-val">2 punte</span><span class="spec-label">Punte in acciaio temprato intercambiabili</span></div>
+            <div class="spec-cell"><span class="spec-val">Manutenibile</span><span class="spec-label">100% meccanico, zero batterie</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase showcase--left" id="percussion">
+      <div class="showcase-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/06_percussion_mobile.svg">
+          <img src="../assets/accueil-v3/img/06_percussion_desktop.svg" alt="Punta del punzone automatico posizionata verticalmente su una casella in ottone massiccio">
+        </picture>
+      </div>
+
+      <div class="v3-container showcase-content">
+        <div class="showcase-panel">
+          <p class="eyebrow">05 — PERCUSSIONE</p>
+          <h2 class="section-title">Una pressione. Uno scatto.<br>Un’impronta indelebile.</h2>
+
+          <ul class="beat-list">
+            <li class="beat-item">
+              <span class="beat-num">01</span>
+              <div>
+                <strong>Corsa da 13 mm</strong>
+                <span>Centra la punta nella casella: resta ferma sul bersaglio mentre il corpo zigrinato scorre lungo il proprio asse.</span>
+              </div>
+            </li>
+            <li class="beat-item">
+              <span class="beat-num">02</span>
+              <div>
+                <strong>Scatto meccanico netto</strong>
+                <span>A fine compressione, la molla interna libera un colpo secco direttamente nell’ottone — senza martello né corrente.</span>
+              </div>
+            </li>
+            <li class="beat-item">
+              <span class="beat-num">03</span>
+              <div>
+                <strong>Fino a 8 colpi per casella</strong>
+                <span>Ripeti sulla stessa casella per approfondire un’impronta nitida e inconfondibile, progettata per durare decenni.</span>
+              </div>
+            </li>
+          </ul>
+
+          <a class="cta-3d-card" href="#video" data-v3-video>
+            <span class="cta-3d-badge">▶</span>
+            <span class="cta-3d-text">
+              <strong>Guarda il video: unboxing &amp; percussione →</strong>
+              <small>Il filmato SATONA Genesis Edition in condizioni reali</small>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section" id="coffret">
+      <div class="v3-container">
+        <div class="kit-card">
+          <div class="kit-visual">
+            <picture>
+              <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/07_kit_produit_mobile.svg">
+              <img src="../assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="Kit SATONA Genesis Edition aperto con moneta in ottone massiccio, punzone automatico, due punte e guida">
+            </picture>
+          </div>
+
+          <div class="kit-buy">
+            <p class="eyebrow">06 — IL KIT COMPLETO</p>
+            <h2 class="section-title" style="margin-bottom:6px;">SATONA Genesis Edition</h2>
+
+            <div class="kit-price-row">
+              <span class="kit-price">49,90 €</span>
+              <span class="kit-badge">Kit completo</span>
+            </div>
+
+            <ul class="kit-checklist">
+              <li><span class="kit-check">✓</span><span><strong>1 moneta SATONA in ottone massiccio</strong> (Ø 40 mm × 3 mm · 31 g)</span></li>
+              <li><span class="kit-check">✓</span><span><strong>1 punzone automatico in acciaio zigrinato</strong> (senza martello)</span></li>
+              <li><span class="kit-check">✓</span><span><strong>2 punte temprate</strong> intercambiabili, incluse</span></li>
+              <li><span class="kit-check">✓</span><span><strong>1 cofanetto magnetico premium</strong> (13 × 8 × 2,8 cm)</span></li>
+              <li><span class="kit-check">✓</span><span><strong>1 guida cartacea illustrata</strong> passo dopo passo</span></li>
+              <li><span class="kit-check">✓</span><span><strong>1 codice QR</strong> verso la guida interattiva</span></li>
+            </ul>
+
+            <div class="kit-ctas">
+              <a class="btn-gold" href="test-product-v3.html">Ordina · 49,90 €</a>
+              <a class="btn-glass" href="test-academy-v3.html">SATONA Academy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs-block">
+          <div class="specs-block-head">
+            <h3>Specifiche tecniche</h3>
+            <span class="mono" style="font-size:0.76rem;color:var(--steel-muted);">GENESIS EDITION · BIP39</span>
+          </div>
+          <dl class="specs-table">
+            <div class="specs-row"><dt>Materiale della moneta</dt><dd>Ottone massiccio</dd></div>
+            <div class="specs-row"><dt>Diametro × Spessore</dt><dd>40 mm × 3 mm</dd></div>
+            <div class="specs-row"><dt>Peso della moneta</dt><dd>31 g</dd></div>
+            <div class="specs-row"><dt>Peso del kit completo</dt><dd>175 g</dd></div>
+            <div class="specs-row"><dt>Dimensioni del cofanetto</dt><dd>13 × 8 × 2,8 cm</dd></div>
+            <div class="specs-row"><dt>Capacità di codifica</dt><dd>Fino a 24 parole BIP39 (12 Fronte · 12 Retro)</dd></div>
+            <div class="specs-row"><dt>Formato di codifica</dt><dd>11 bit per parola BIP39 (2.048 parole)</dd></div>
+            <div class="specs-row"><dt>Resistenza calore / urti</dt><dd>Fusione ≈ 930 °C · ≈ 100 MPa</dd></div>
+          </dl>
+        </div>
+
+        <div class="faq-block">
+          <p class="eyebrow">DOMANDE FREQUENTI</p>
+          <h3 class="section-title" style="font-size:clamp(1.6rem,2.8vw,2.3rem);margin-bottom:0;">L’essenziale prima di eseguire il backup.</h3>
+
+          <div class="faq-grid">
+            <details class="faq-item">
+              <summary>SATONA è un wallet elettronico?</summary>
+              <p>No. SATONA è un supporto fisico di backup progettato per custodire una frase di recupero BIP39 in forma binaria. Non contiene alcun asset digitale né alcuna chiave privata elettronica.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Qual è la differenza rispetto a un Ledger o un Trezor?</summary>
+              <p>Un Hardware Wallet custodisce e usa le chiavi private per firmare le transazioni. SATONA salva fisicamente la frase di recupero BIP39 che permette di ripristinare il wallet in caso di smarrimento o rottura.</p>
+            </details>
+            <details class="faq-item">
+              <summary>SATONA è compatibile con il mio wallet?</summary>
+              <p>SATONA funziona con tutti i wallet che adottano la lista inglese standard BIP39 fino a 24 parole (Ledger, Trezor, BitBox02, Coldcard, Sparrow, MetaMask, BlueWallet, ecc.).</p>
+            </details>
+            <details class="faq-item">
+              <summary>Devo incidere direttamente le parole inglesi?</summary>
+              <p>No. Punzoni l’indice binario a 11 bit di ogni parola (da 0000 a 2047) — mai la parola in chiaro.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Quante parole posso salvare?</summary>
+              <p>SATONA codifica fino a 24 parole BIP39: le parole da 1 a 12 sul lato Fronte e le parole da 13 a 24 sul lato Retro.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Posso usare SATONA completamente offline?</summary>
+              <p>Sì. Una volta scaricato il PDF BIP39, l’intera conversione e la punzonatura si svolgono completamente offline — il metodo raccomandato per ogni vera frase di recupero.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-band">
+      <div class="closing-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/08_cloture_mobile.svg">
+          <img src="../assets/accueil-v3/img/08_cloture_desktop.svg" alt="Cofanetto magnetico SATONA Genesis Edition chiuso su pietra scura">
+        </picture>
+      </div>
+
+      <div class="v3-container closing-content">
+        <div class="closing-panel">
+          <p class="eyebrow">SATONA · GENESIS EDITION</p>
+          <h2 class="closing-motto">Seed Never Dies.</h2>
+          <p class="section-lead">Ancora definitivamente la tua frase di recupero nell’ottone massiccio — progettato per sopravvivere a qualsiasi dispositivo.</p>
+          <div class="hero-actions">
+            <a class="btn-gold" href="test-product-v3.html">Ordina · 49,90 €</a>
+            <a class="btn-glass" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Guarda il video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="v3-vmodal" id="v3VideoModal" role="dialog" aria-modal="true" aria-label="Video SATONA Genesis Edition" hidden>
+    <div class="v3-vmodal-backdrop" data-v3-vclose></div>
+    <div class="v3-vmodal-frame">
+      <button class="v3-vmodal-close" type="button" data-v3-vclose aria-label="Chiudi il video">×</button>
+      <video class="v3-vmodal-video" controls playsinline preload="none" poster="../assets/media/satonagenesisFR-poster.jpg">
+        <source src="../assets/media/satonagenesisFR.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- ==================== UNIFIED FOOTER (IT) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Backup fisico BIP39 in ottone massiccio. Progettato offline in Europa per resistere a fuoco, acqua e decenni.</p>
+        </div>
+
+        <nav aria-label="Esplora">
+          <h2>ESPLORA</h2>
+          <a href="test-accueil-v3.html">Home</a>
+          <a href="test-howitworks-v3.html">Come funziona</a>
+          <a href="test-product-v3.html">Il Kit</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Strumenti e sicurezza">
+          <h2>STRUMENTI &amp; SICUREZZA</h2>
+          <a href="test-bip39-v3.html">Lista BIP39</a>
+          <a href="test-binary-v3.html">Codice Binario</a>
+          <a href="test-visualizer-v3.html">Visualizzatore</a>
+          <a href="test-security-v3.html">Sicurezza</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>SERVE AIUTO?</h2>
+          <p style="margin:0;">Domande sul kit, sulla punzonatura o sul tuo ordine?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Scarica il PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Informazioni legali">
+          <h2>LEGALE</h2>
+          <a href="test-legal-v3.html">Note legali</a>
+          <a href="test-privacy-v3.html">Informativa sulla privacy</a>
+          <a href="test-terms-v3.html">Condizioni di vendita</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Tutti i diritti riservati. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Lingua">
+          <a href="../test-accueil-v3.html" lang="en">EN</a>
+          <a href="../fr/test-accueil-v3.html" lang="fr">FR</a>
+          <a href="../de/test-accueil-v3.html" lang="de">DE</a>
+          <a href="./test-accueil-v3.html" lang="it" aria-current="true">IT</a>
+          <a href="../es/test-accueil-v3.html" lang="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/accueil-v3/i18n/it.js"></script>
+  <script src="../assets/accueil-v3/bip39-words.js"></script>
+  <script src="../assets/accueil-v3/v3.js"></script>
+</body>
+</html>
