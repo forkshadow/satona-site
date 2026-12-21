@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <link rel="canonical" href="https://satona.fr/it/academy-palier-6.html">
+  <link rel="alternate" hreflang="en" href="https://satona.fr/academy-palier-6.html">
+  <link rel="alternate" hreflang="fr" href="https://satona.fr/fr/academy-palier-6.html">
+  <link rel="alternate" hreflang="de" href="https://satona.fr/de/academy-palier-6.html">
+  <link rel="alternate" hreflang="it" href="https://satona.fr/it/academy-palier-6.html">
+  <link rel="alternate" hreflang="es" href="https://satona.fr/es/academy-palier-6.html">
+  <link rel="alternate" hreflang="x-default" href="https://satona.fr/academy-palier-6.html">
+  <title>Livello 6 — Mercati & Trading · SATONA Academy</title>
+  <meta name="description" content="8 lezioni didattiche, 24 domande di quiz, Laboratorio Trading 100% locale (calcolatore R:R / liquidazione + candele SVG), Esame finale e Certificato SVG.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/academy-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · IT) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="index.html" aria-label="SATONA Home">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navigazione principale">
+        <a href="index.html">Home</a>
+        <a href="howitworks.html">Come funziona</a>
+        <a href="bip39.html">BIP39</a>
+        <a href="security.html">Sicurezza</a>
+        <a href="product.html">Il Kit</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-academy" href="academy.html" aria-current="page">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Lingua">
+        <a href="../academy-palier-6.html" lang="en" data-lang-choice="en">EN</a>
+        <a href="../fr/academy-palier-6.html" lang="fr" data-lang-choice="fr">FR</a>
+        <a href="../de/academy-palier-6.html" lang="de" data-lang-choice="de">DE</a>
+        <a href="./academy-palier-6.html" lang="it" data-lang-choice="it" aria-current="true">IT</a>
+        <a href="../es/academy-palier-6.html" lang="es" data-lang-choice="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="product.html">Ordina</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Apri il menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="index.html">Home</a>
+    <a href="howitworks.html">Come funziona</a>
+    <a href="bip39.html">BIP39</a>
+    <a href="security.html">Sicurezza</a>
+    <a href="product.html">Il Kit</a>
+    <a href="faq.html">FAQ</a>
+    <a href="academy.html" class="text-gold" aria-current="page">SATONA ACADEMY</a>
+  </div>
+
+  <main id="main" class="ac-main" data-ac-course="p6">
+    <div class="ac-sticky-bar">
+      <div class="v3-container ac-sticky-inner">
+        <nav class="ac-sticky-pills" aria-label="Navigazione Livello 6 · Trader esperto">
+          <a class="ac-step-pill" href="#lecon-6-1" data-step-pill="6.1">6.1 Order Book</a>
+          <a class="ac-step-pill" href="#lecon-6-2" data-step-pill="6.2">6.2 Ordini</a>
+          <a class="ac-step-pill" href="#lecon-6-3" data-step-pill="6.3">6.3 Candele</a>
+          <a class="ac-step-pill" href="#lecon-6-4" data-step-pill="6.4">6.4 Struttura</a>
+          <a class="ac-step-pill" href="#labo-trading">Lab Trading</a>
+          <a class="ac-step-pill" href="#lecon-6-5" data-step-pill="6.5">6.5 Cicli</a>
+          <a class="ac-step-pill" href="#lecon-6-6" data-step-pill="6.6">6.6 Rischio &amp; R:R</a>
+          <a class="ac-step-pill" href="#lecon-6-7" data-step-pill="6.7">6.7 Disciplina</a>
+          <a class="ac-step-pill" href="#lecon-6-8" data-step-pill="6.8">6.8 Trappole</a>
+          <a class="ac-step-pill" href="#examen-p6">Esame Finale</a>
+          <a class="ac-step-pill" href="#certificat-satona">Certificato</a>
+        </nav>
+        <div class="ac-sticky-meta" data-ac-palier-meta>0 / 8 lezioni · 0 XP</div>
+      </div>
+      <div class="ac-read-rail" aria-hidden="true">
+        <div class="ac-read-rail-fill" data-ac-read-fill></div>
+      </div>
+    </div>
+
+    <section class="ac-hero">
+      <div class="ac-hero-media">
+        <img src="../assets/accueil-v3/academy/img/palier_6_trading.svg" alt="Grafico a candele oro e ossidiana — Livello 6 Mercati & Trading" width="1536" height="864">
+      </div>
+      <div class="v3-container">
+        <div class="ac-hero-inner">
+          <div class="ac-breadcrumb">
+            <a href="academy.html">← SATONA Academy</a>
+            <span>/</span>
+            <span>Livello 6 · Diploma Finale</span>
+          </div>
+          <h1>Comprendere mercati, rischio e disciplina di trading.</h1>
+          <p class="ac-hero-lead">Contenuto esclusivamente educativo — non è una consulenza finanziaria. Scopri come funzionano gli order book, come leggere con chiarezza le candele giapponesi, come i professionisti gestiscono il rischio e perché separare il trading attivo dal cold storage offline su SATONA protegge il tuo patrimonio.</p>
+          <div class="ac-hero-actions">
+            <a class="btn-gold" href="#lecon-6-1">Inizia la Lezione 6.1</a>
+            <a class="btn-glass" href="#labo-trading">Apri Laboratorio Trading</a>
+          </div>
+          <div class="ac-hero-meta">
+            <span><strong>8</strong> lezioni</span>
+            <span><strong>24</strong> domande di quiz</span>
+            <span>Obiettivo: sbloccare il rango <strong>Trader esperto</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-section">
+      <div class="v3-container">
+        <div class="ac-course-wrap">
+          <article class="ac-lesson" id="lecon-6-1" data-lesson-id="6.1">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lezione 6.1 · Microstruttura di mercato</span>
+              <span class="ac-lesson-time">5 min di lettura</span>
+            </div>
+            <h2>Come funziona un mercato crypto: order book e liquidità</h2>
+            <p class="ac-disclaimer">Nota educativa: il Livello 6 ha finalità esclusivamente didattiche e non costituisce consulenza finanziaria o in materia di investimenti.</p>
+            <p>Ogni prezzo crypto viene determinato in tempo reale da un motore di abbinamento che incrocia compratori e venditori all’interno di un <button type="button" class="ac-term" data-term="carnet-ordres">Order Book</button> (book ordini). I compratori inseriscono i <strong>Bid</strong> (prezzo massimo che sono disposti a pagare); i venditori inseriscono gli <strong>Ask</strong> (prezzo minimo che accettano). Il divario tra il miglior Bid e il miglior Ask è lo <button type="button" class="ac-term" data-term="spread">Spread</button>.</p>
+            <p>Una <button type="button" class="ac-term" data-term="liquidite">liquidità</button> profonda consente di eseguire ordini grandi vicino al prezzo quotato; una liquidità sottile provoca <button type="button" class="ac-term" data-term="slippage">slippage</button>, peggiorando sensibilmente il prezzo medio di esecuzione.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Punti chiave</p>
+              <ul>
+                <li>Bid = compratori in attesa; Ask = venditori in attesa; Spread = divario tra miglior Bid e miglior Ask.</li>
+                <li>Una liquidità profonda mantiene lo Spread stretto e riduce al minimo lo slippage.</li>
+                <li>Evita grandi ordini Market su coppie poco liquide.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="6.1">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lezione 6.1</p>
+                <span class="ac-quiz-score" data-quiz-score>Punteggio: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Corretto! Spread ridotti indicano mercati liquidi ed efficienti." data-exp-err="Lo Spread è la differenza tra il miglior Bid e il miglior Ask.">
+                  <p class="ac-q-prompt">1. Che cos’è lo «Spread» in un order book?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Il divario di prezzo tra il miglior Bid (ordine di acquisto più alto) e il miglior Ask (ordine di vendita più basso).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Il profitto giornaliero di un miner.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un tipo di Hardware Wallet.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Utilizzare ordini Limit ti protegge da slippage imprevisti." data-exp-err="Lo slippage si verifica quando la profondità disponibile al primo prezzo è inferiore al tuo ordine.">
+                  <p class="ac-q-prompt">2. Cosa provoca lo «slippage» quando esegui un grande ordine Market?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Il tuo ordine consuma più livelli di prezzo in un book sottile, venendo eseguito a un prezzo medio peggiore.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Il tuo cavo Internet è troppo corto.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Bitcoin cambia il suo limite massimo di offerta.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Le coppie principali offrono una qualità di esecuzione nettamente superiore." data-exp-err="Le coppie ad alto volume come BTC/EUR offrono i book più profondi e lo slippage minore.">
+                  <p class="ac-q-prompt">3. Quale mercato presenta di norma lo Spread più stretto e la liquidità più profonda?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Coppie principali come BTC/EUR o BTC/USD su exchange affidabili e regolamentati.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un token micro-cap appena lanciato e illiquido.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Una moneta privata non quotata.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="6.1" aria-pressed="false">Segna lezione come completata (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-6-2">Lezione successiva (6.2) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-6-2" data-lesson-id="6.2">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lezione 6.2 · Esecuzione</span>
+              <span class="ac-lesson-time">5 min di lettura</span>
+            </div>
+            <h2>Ordini Market, Limit e Stop-Loss: eseguire con pulizia</h2>
+            <p>Un <strong>ordine Market</strong> viene eseguito subito al miglior prezzo disponibile — pratico, ma agisci da <button type="button" class="ac-term" data-term="maker-taker">Taker</button> pagando commissioni più alte e rischiando slippage. Un <strong>ordine Limit</strong> ti permette di fissare il prezzo esatto e attendere nel book come <strong>Maker</strong> (spesso commissioni più basse e zero slippage negativo).</p>
+            <p>Prima di aprire qualsiasi operazione attiva, i professionisti definiscono sia l’uscita in caso di errore (<button type="button" class="ac-term" data-term="stop-loss">Stop-Loss</button>) sia l’obiettivo di profitto (<button type="button" class="ac-term" data-term="take-profit">Take-Profit</button>).</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Punti chiave</p>
+              <ul>
+                <li>Gli ordini Limit controllano il prezzo esatto di esecuzione e di solito offrono commissioni Maker inferiori.</li>
+                <li>Definisci sempre il tuo Stop-Loss prima di entrare — mai dopo che la posizione è in rosso.</li>
+                <li>Gli ordini Take-Profit consolidano i profitti in modo sistematico senza cedere all’avidità.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="6.2">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lezione 6.2</p>
+                <span class="ac-quiz-score" data-quiz-score>Punteggio: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Corretto! Gli ordini Limit ti offrono precisione sul prezzo e commissioni più contenute." data-exp-err="Gli ordini Limit garantiscono il tuo prezzo (o uno migliore) e aggiungono liquidità come Maker.">
+                  <p class="ac-q-prompt">1. Qual è il vantaggio principale di un ordine Limit rispetto a un ordine Market?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Imposti il prezzo massimo di acquisto (o minimo di vendita), evitando slippage e pagando in genere commissioni Maker inferiori.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Garantisce l’esecuzione istantanea a qualsiasi prezzo.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Elimina ogni rischio di mercato.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Uno Stop-Loss limita la perdita massima prima che subentrino le emozioni." data-exp-err="Gli ordini Stop-Loss proteggono il capitale fissando il tetto massimo di perdita per operazione.">
+                  <p class="ac-q-prompt">2. A cosa serve un ordine Stop-Loss?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">A chiudere automaticamente un’operazione a un livello di invalidazione predefinito, così che un singolo trade errato non comprometta il conto.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">A raddoppiare automaticamente la leva.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">A impedire all’exchange di applicare commissioni.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Gli exchange premiano i Maker che rendono più profondo l’order book." data-exp-err="I Maker beneficiano generalmente di commissioni inferiori rispetto ai Taker.">
+                  <p class="ac-q-prompt">3. Chi paga generalmente commissioni di trading più basse sui principali exchange?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">I Maker (ordini Limit che aggiungono liquidità al book).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">I Taker (ordini Market che rimuovono liquidità).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Chi clicca più velocemente.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="6.2" aria-pressed="false">Segna lezione come completata (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-6-3">Lezione successiva (6.3) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-6-3" data-lesson-id="6.3">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lezione 6.3 · Price Action</span>
+              <span class="ac-lesson-time">6 min di lettura</span>
+            </div>
+            <h2>Leggere un grafico a candele giapponesi</h2>
+            <p>Ogni <button type="button" class="ac-term" data-term="chandelier">candela giapponese</button> riassume quattro prezzi su un determinato orizzonte temporale (15m, 4H, Giornaliero, Settimanale): il <strong>corpo</strong> pieno mostra Apertura e Chiusura (verde = chiusura più alta, rossa = chiusura più bassa), mentre le sottili <strong>ombre (wick)</strong> superiore e inferiore rivelano il massimo e il minimo respinti durante quel periodo.</p>
+            <p>I timeframe più alti (Giornaliero, Settimanale) filtrano il rumore e mostrano il vero trend; i timeframe molto bassi (1m, 5m) sono pieni di falsi segnali che intrappolano i principianti impazienti.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Punti chiave</p>
+              <ul>
+                <li>Corpo = Apertura e Chiusura; Ombre = massimi e minimi respinti nel periodo.</li>
+                <li>Una lunga ombra superiore su una resistenza segnala una forte pressione in vendita.</li>
+                <li>I timeframe alti (4H, Giornaliero, Settimanale) contengono molto più segnale del rumore a 1 minuto.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="6.3">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lezione 6.3</p>
+                <span class="ac-quiz-score" data-quiz-score>Punteggio: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Corretto! Le lunghe ombre superiori mostrano un’offerta che sovrasta la domanda ai prezzi più alti." data-exp-err="Un’ombra superiore riflette una spinta rialzista respinta con forza dai venditori.">
+                  <p class="ac-q-prompt">1. Cosa indica spesso una lunga ombra superiore su una candela vicino a una resistenza importante?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">I compratori hanno spinto il prezzo in alto, ma i venditori hanno respinto con forza i prezzi superiori prima della chiusura.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Non c’è stato alcun volume di scambio.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">L’exchange era offline.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Allargare lo sguardo elimina il rumore di breve periodo." data-exp-err="I timeframe alti filtrano le oscillazioni casuali intraday.">
+                  <p class="ac-q-prompt">2. Quali timeframe offrono la visione strutturale più pulita e affidabile di un mercato?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Timeframe più alti come 4H, Giornaliero e Settimanale.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Grafici tick a 1 secondo.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Solo candele da 1 minuto.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! OHLC racconta l’intera battaglia tra compratori e venditori in quel periodo." data-exp-err="Ogni candela mostra Apertura, Massimo, Minimo e Chiusura.">
+                  <p class="ac-q-prompt">3. Quali quattro dati racchiude ogni singola candela giapponese?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Apertura, Massimo, Minimo e Chiusura (OHLC).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Nome, e-mail, commissione e wallet.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Solo il prezzo di chiusura.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="6.3" aria-pressed="false">Segna lezione come completata (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-6-4">Lezione successiva (6.4) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-6-4" data-lesson-id="6.4">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lezione 6.4 · Struttura di mercato</span>
+              <span class="ac-lesson-time">5 min di lettura</span>
+            </div>
+            <h2>Trend, supporti, resistenze e volumi</h2>
+            <p>Evita di riempire lo schermo con 15 indicatori in ritardo. Una lettura pulita del mercato parte da tre pilastri: <strong>Trend</strong> (massimi e minimi crescenti = trend rialzista; massimi e minimi decrescenti = trend ribassista), <strong>Zone di supporto e resistenza</strong> (aree di prezzo dove compratori o venditori intervengono ripetutamente) e <strong>Volumi</strong> (partecipazione reale che conferma se una rottura è autentica o una falsa rottura).</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Punti chiave</p>
+              <ul>
+                <li>Massimi crescenti + minimi crescenti definiscono un trend rialzista; decrescenti un trend ribassista.</li>
+                <li>Supporti e resistenze sono zone, non linee rigide al singolo euro.</li>
+                <li>Volumi forti confermano le rotture reali; volumi deboli avvertono di possibili fakeout.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="6.4">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lezione 6.4</p>
+                <span class="ac-quiz-score" data-quiz-score>Punteggio: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Corretto! Volumi + chiusura confermata distinguono le vere rotture dalle trappole." data-exp-err="Le rotture autentiche mostrano di norma volumi sostenuti e una chiusura confermata.">
+                  <p class="ac-q-prompt">1. Cosa conferma che una rottura sopra una resistenza importante ha una reale convinzione?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Una chiusura decisa della candela sopra la zona accompagnata da volumi di scambio elevati.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Una piccola ombra con volumi quasi nulli.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Una voce sui social network.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! L’inversione di polarità supporto/resistenza è uno schema classico della struttura di mercato." data-exp-err="Una resistenza rotta si trasforma spesso in supporto durante un ritest sano.">
+                  <p class="ac-q-prompt">2. Quale classico scambio di ruolo avviene spesso dopo che una resistenza viene rotta con pulizia?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">La precedente resistenza viene spesso ritestata come nuovo supporto.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Il prezzo non può mai più tornare in quella zona.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">I volumi scendono permanentemente a zero.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Struttura del prezzo e volumi battono sempre il caos degli indicatori." data-exp-err="Prezzo pulito, zone chiave e volumi portano a decisioni molto più chiare.">
+                  <p class="ac-q-prompt">3. Perché i trader esperti mantengono grafici puliti anziché sovrapporre 15 indicatori?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">La maggior parte degli indicatori deriva da prezzo e volumi: sovrapporne troppi crea segnali contraddittori e paralisi.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Perché le app di grafici fanno pagare per ogni indicatore.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Perché il prezzo non conta.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="6.4" aria-pressed="false">Segna lezione come completata (+50 XP)</button>
+              <a class="ac-tool-link" href="#labo-trading">Apri il Laboratorio Trading SATONA →</a>
+            </div>
+          </article>
+
+          <section class="ac-sim" id="labo-trading" data-ac-trading-lab aria-label="Laboratorio Trading SATONA 100% Locale">
+            <div class="ac-sim-head">
+              <p class="eyebrow">LABORATORIO INTERATTIVO · LIVELLO 6 · 100% LOCALE</p>
+              <h2>Laboratorio Trading SATONA</h2>
+              <p>Due simulatori pratici senza server: calcola dimensione posizione, R:R e rischio di liquidazione — poi analizza 3 scenari classici di candele giapponesi e order book.</p>
+            </div>
+
+            <div class="ac-tlab-tabs" role="tablist" aria-label="Schede del Laboratorio Trading">
+              <button type="button" class="ac-tlab-tab is-active" data-tlab-tab="calc" role="tab" aria-selected="true">1. Size posizione, R:R &amp; Liquidazione</button>
+              <button type="button" class="ac-tlab-tab" data-tlab-tab="chart" role="tab" aria-selected="false">2. Lettore Candele &amp; Order Book</button>
+            </div>
+
+            <!-- Scheda 1: Calcolatore -->
+            <div class="ac-tlab-panel is-active" data-tlab-panel="calc">
+              <div class="ac-tlab-calc-grid">
+                <div class="ac-tlab-inputs">
+                  <div class="ac-tlab-row-2">
+                    <div class="ac-tlab-field">
+                      <label for="tlabCapital">Capitale di trading (€)</label>
+                      <input id="tlabCapital" type="number" min="10" step="100" value="5000" data-calc-capital>
+                    </div>
+                    <div class="ac-tlab-field">
+                      <label for="tlabRisk">Rischio max / trade (%)</label>
+                      <input id="tlabRisk" type="number" min="0.1" max="100" step="0.1" value="1" data-calc-risk>
+                      <div class="ac-tlab-pills" aria-label="Preset di rischio">
+                        <button type="button" class="ac-tlab-pill" data-risk-preset="0.5">0,5%</button>
+                        <button type="button" class="ac-tlab-pill is-active" data-risk-preset="1">1%</button>
+                        <button type="button" class="ac-tlab-pill" data-risk-preset="2">2%</button>
+                        <button type="button" class="ac-tlab-pill" data-risk-preset="5">5%</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ac-tlab-row-3">
+                    <div class="ac-tlab-field">
+                      <label for="tlabEntry">Prezzo di ingresso (€)</label>
+                      <input id="tlabEntry" type="number" min="1" step="100" value="80000" data-calc-entry>
+                    </div>
+                    <div class="ac-tlab-field">
+                      <label for="tlabSl">Stop-Loss (€)</label>
+                      <input id="tlabSl" type="number" min="1" step="100" value="77600" data-calc-sl>
+                    </div>
+                    <div class="ac-tlab-field">
+                      <label for="tlabTp">Take-Profit (€)</label>
+                      <input id="tlabTp" type="number" min="1" step="100" value="86000" data-calc-tp>
+                    </div>
+                  </div>
+
+                  <div class="ac-tlab-field">
+                    <label>Leva finanziaria (confronto didattico)</label>
+                    <div class="ac-tlab-pills" aria-label="Preset di leva">
+                      <button type="button" class="ac-tlab-pill is-active" data-lev-preset="1">×1 Spot</button>
+                      <button type="button" class="ac-tlab-pill" data-lev-preset="2">×2</button>
+                      <button type="button" class="ac-tlab-pill" data-lev-preset="5">×5</button>
+                      <button type="button" class="ac-tlab-pill" data-lev-preset="10">×10</button>
+                      <button type="button" class="ac-tlab-pill" data-lev-preset="20">×20</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ac-tlab-results" aria-live="polite">
+                  <div class="ac-tlab-verdict" data-out-verdict>
+                    <span class="ac-tlab-verdict-tag" data-out-verdict-tag>Disciplina solida</span>
+                    <p data-out-verdict-text></p>
+                  </div>
+
+                  <div class="ac-tlab-metrics">
+                    <div class="ac-tlab-metric"><span>Perdita max se SL colpito</span><strong class="ac-tlab-metric-v" data-out-risk-eur>50,00 €</strong><small>Distanza Stop-Loss: <span data-out-sl-dist>3,00%</span></small></div>
+                    <div class="ac-tlab-metric"><span>Dimensione posizione</span><strong class="ac-tlab-metric-v is-gold" data-out-pos-size>1 667 €</strong><small data-out-pos-units>0,0208 unità · Spot ×1</small></div>
+                    <div class="ac-tlab-metric"><span>Rischio / Rendimento (R:R)</span><strong class="ac-tlab-metric-v is-ok" data-out-rr>2,50 : 1</strong><small>Win rate di pareggio: <span data-out-winrate>28,6%</span></small></div>
+                    <div class="ac-tlab-metric"><span>Profitto obiettivo (TP)</span><strong class="ac-tlab-metric-v is-ok" data-out-gain>+125,00 €</strong><small>Al lordo delle commissioni exchange</small></div>
+                    <div class="ac-tlab-metric"><span>Prezzo di liquidazione stim.</span><strong class="ac-tlab-metric-v is-ok" data-out-liq>Nessuna (Spot)</strong><small data-out-liq-sub>In Spot ×1 l’exchange non può liquidare la tua posizione.</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scheda 2: Candele & Order Book -->
+            <div class="ac-tlab-panel" data-tlab-panel="chart">
+              <div class="ac-scen-bar" role="group" aria-label="Scegli uno scenario grafico">
+                <button type="button" class="ac-scen-pill is-active" data-scen-btn="breakout" aria-pressed="true">1. Breakout con volumi</button>
+                <button type="button" class="ac-scen-pill" data-scen-btn="rejection" aria-pressed="false">2. Rifiuto su resistenza</button>
+                <button type="button" class="ac-scen-pill" data-scen-btn="squeeze" aria-pressed="false">3. Trappola FOMO / Fakeout</button>
+              </div>
+
+              <div class="ac-scen-head">
+                <h3 data-scen-title>Breakout con volumi elevati</h3>
+                <span data-scen-tf>Esempio didattico · 4H</span>
+              </div>
+
+              <div class="ac-scen-grid">
+                <div class="ac-scen-chart" data-scen-svg></div>
+                <div class="ac-scen-book" data-scen-book></div>
+              </div>
+
+              <div class="ac-scen-notes">
+                <div><strong>Cosa mostra il grafico</strong><p data-scen-shows></p></div>
+                <div><strong>Errore tipico del principiante</strong><p data-scen-novice></p></div>
+                <div><strong>Approccio disciplinato</strong><p data-scen-pro></p></div>
+              </div>
+            </div>
+          </section>
+
+          <article class="ac-lesson" id="lecon-6-5" data-lesson-id="6.5">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lezione 6.5 · Ritmo macro</span>
+              <span class="ac-lesson-time">5 min di lettura</span>
+            </div>
+            <h2>Cicli Bitcoin, Halving e psicologia di mercato</h2>
+            <p>Ogni quattro anni circa (210.000 blocchi), l’<button type="button" class="ac-term" data-term="halving">Halving</button> di Bitcoin dimezza la nuova emissione destinata ai miner. Storicamente Bitcoin ha attraversato cicli emotivi pluriennali: accumulazione silenziosa nell’indifferenza generale, espansione, euforia mediatica (in cui tutti si sentono geni) e capitolazione dolorosa.</p>
+            <p>Riconoscere la psicologia della folla evita la classica trappola retail: acquistare in modo aggressivo sui picchi di euforia e vendere nello sconforto sui minimi di ciclo.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Punti chiave</p>
+              <ul>
+                <li>L’Halving di Bitcoin dimezza la nuova offerta ogni ~4 anni.</li>
+                <li>Le emozioni della folla oscillano ciclicamente tra euforia e capitolazione.</li>
+                <li>Non estrapolare mai i rendimenti passati come garanzia di risultati futuri.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="6.5">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lezione 6.5</p>
+                <span class="ac-quiz-score" data-quiz-score>Punteggio: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Corretto! Viene dimezzata solo la nuova emissione: i saldi esistenti non cambiano mai." data-exp-err="L’Halving dimezza la ricompensa di blocco dei miner, rallentando la nuova offerta.">
+                  <p class="ac-q-prompt">1. Cosa succede durante un Halving di Bitcoin?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">La ricompensa in nuovi bitcoin emessa per ogni blocco minato viene dimezzata (ogni 210.000 blocchi).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Il saldo del wallet di tutti viene dimezzato.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Le commissioni di transazione raddoppiano automaticamente.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! La FOMO emotiva raggiunge il picco proprio quando il rischio è più alto." data-exp-err="L’euforia attira gli acquirenti emotivi proprio in prossimità dei massimi locali.">
+                  <p class="ac-q-prompt">2. Quando i principianti sono statisticamente più tentati di comprare in modo impulsivo?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Vicino ai picchi di euforia, quando media e amici parlano tutti di profitti facili.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Durante le fasi calme e noiose di accumulazione in mercato ribassista.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Subito dopo aver studiato la gestione del rischio.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! I cicli offrono contesto, mai garanzie." data-exp-err="I mercati finanziari non garantiscono mai che le performance passate si ripetano in modo identico.">
+                  <p class="ac-q-prompt">3. La storia passata dei cicli quadriennali garantisce rendimenti futuri identici?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">No: liquidità macro, regolamentazione e maturità del mercato evolvono; non trattare mai la storia come certezza.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Sì, date e prezzi esatti si ripetono al 100%.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Sì, è garantito dal protocollo.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="6.5" aria-pressed="false">Segna lezione come completata (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-6-6">Lezione successiva (6.6) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-6-6" data-lesson-id="6.6">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lezione 6.6 · Matematica di sopravvivenza</span>
+              <span class="ac-lesson-time">6 min di lettura</span>
+            </div>
+            <h2>Gestione del rischio: il vero segreto dei trader che durano</h2>
+            <p>I principianti sono ossessionati dai segnali di ingresso; i professionisti dalla matematica della sopravvivenza. Due numeri governano tutto: rischiare solo dallo <strong>0,5% al 2% del capitale di trading per operazione</strong> e cercare un <button type="button" class="ac-term" data-term="ratio-rr">rapporto Rischio/Rendimento (R:R)</button> asimmetrico di almeno 2:1 (dove basta vincere il 34% delle operazioni per essere in pareggio!).</p>
+            <p>Rispetta l’asimmetria del <button type="button" class="ac-term" data-term="drawdown">drawdown</button>: una perdita del −10% richiede +11% per recuperare, una perdita del −50% richiede +100% e una del −80% richiede +400% solo per tornare a zero.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Punti chiave</p>
+              <ul>
+                <li>Rischia al massimo lo 0,5%–2% per operazione affinché 5 perdite consecutive restino del tutto sostenibili.</li>
+                <li>Con un R:R di 2:1 puoi sbagliare il 60% delle volte e chiudere comunque in profitto.</li>
+                <li>I drawdown sono matematicamente asimmetrici: −50% richiede +100% solo per tornare in pari.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="6.6">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lezione 6.6</p>
+                <span class="ac-quiz-score" data-quiz-score>Punteggio: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Corretto! È questa matematica severa il motivo per cui preservare il capitale viene sempre prima." data-exp-err="Scendere da 1.000 € a 500 € richiede +100% (500 € → 1.000 €) per tornare in pari.">
+                  <p class="ac-q-prompt">1. Dopo aver subito un drawdown del −50% su un conto di trading, quale guadagno percentuale serve solo per tornare in pari?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">+100% (raddoppiare il capitale rimasto).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">+50%.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">+25%.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Non serve predire il futuro: serve un R:R asimmetrico." data-exp-err="Win rate di pareggio = 1 / (1 + R:R) = 1 / 3 = 33,3%.">
+                  <p class="ac-q-prompt">2. Con un rapporto Rischio/Rendimento costante di 2:1, quale percentuale minima di operazioni vincenti serve per il pareggio (al lordo delle commissioni)?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">33,3% (1 operazione vincente copre 2 perdite).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">90%.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">75%.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Perdite piccole e controllate ti mantengono lucido e in gioco." data-exp-err="Limitare il rischio per operazione protegge sia il capitale sia la psicologia durante le serie negative.">
+                  <p class="ac-q-prompt">3. Perché i trader disciplinati limitano il rischio all’1–2% del capitale di trading per operazione?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Affinché un’inevitabile serie negativa non distrugga il conto né scateni revenge trading emotivo.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Perché gli exchange vietano ordini più grandi.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Per pagare commissioni più alte.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="6.6" aria-pressed="false">Segna lezione come completata (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-6-7">Lezione successiva (6.7) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-6-7" data-lesson-id="6.7">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lezione 6.7 · Piano personale</span>
+              <span class="ac-lesson-time">5 min di lettura</span>
+            </div>
+            <h2>DCA, Swing o Trading attivo: costruire un piano realistico</h2>
+            <p>Scegli una disciplina coerente con il tuo tempo e il tuo temperamento: <strong>DCA</strong> (10 minuti al mese, zero stress da schermo — ideale per il 90% dei risparmiatori), <strong>Swing Trading</strong> (operazioni da alcuni giorni a settimane su grafici 4H/Giornalieri) oppure <strong>Trading attivo</strong> (alta competenza, alto stress, forte peso delle commissioni — dove la maggioranza dei retail sottoperforma un semplice acquisto di lungo periodo).</p>
+            <p>Qualunque stile tu scelga, mantieni due compartimenti rigorosamente separati: una piccola tasca attiva (max 10–20%) e il tuo caveau intoccabile di lungo periodo in cold storage (80–90%) protetto su ottone massiccio SATONA.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Punti chiave</p>
+              <ul>
+                <li>Per chi ha un lavoro a tempo pieno, un DCA disciplinato batte quasi sempre il day-trading attivo.</li>
+                <li>Scrivi le tue regole PRIMA che il mercato si muova: non improvvisare mai a candela aperta.</li>
+                <li>Non mescolare mai la tasca di trading attivo con i risparmi di lungo periodo in cold storage.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="6.7">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lezione 6.7</p>
+                <span class="ac-quiz-score" data-quiz-score>Punteggio: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Corretto! Semplicità e disciplina battono l’ossessione da schermo." data-exp-err="Il DCA elimina lo stress da schermo e si adatta molto meglio agli impegni quotidiani rispetto allo scalping.">
+                  <p class="ac-q-prompt">1. Per chi ha un lavoro impegnativo a tempo pieno e desidera un’esposizione serena a Bitcoin nel lungo periodo, quale approccio è più adatto?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">DCA programmato + prelievi periodici verso Hardware Wallet e ottone massiccio SATONA.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Scalping su grafici a 1 minuto con leva ×20 durante la pausa pranzo.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">All-in inseguendo avvisi casuali sui social.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Trasferisci regolarmente i profitti di trading nel tuo cold storage offline." data-exp-err="Una separazione netta protegge il patrimonio principale dagli errori di trading e dal rischio exchange.">
+                  <p class="ac-q-prompt">2. Perché i trader attivi dovrebbero separare la tasca di trading dal caveau di lungo periodo in cold storage?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Affinché un mese negativo o il fallimento di un exchange non possano mai mettere a rischio i risparmi principali.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Perché gli Hardware Wallet non possono contenere più di 500 €.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Per raddoppiare le commissioni dell’exchange.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Una revisione onesta post-operazione trasforma l’esperienza in vera competenza." data-exp-err="Un diario traccia la disciplina esecutiva e mette in luce i comportamenti emotivi.">
+                  <p class="ac-q-prompt">3. A cosa serve tenere un semplice diario di trading?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">A individuare gli errori emotivi ricorrenti e verificare se le tue regole offrono davvero un vantaggio.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">A fare colpo sugli amici.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">È obbligatorio per la rete Bitcoin.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="6.7" aria-pressed="false">Segna lezione come completata (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-6-8">Lezione successiva (6.8) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-6-8" data-lesson-id="6.8">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lezione 6.8 · Trappole mortali</span>
+              <span class="ac-lesson-time">5 min di lettura</span>
+            </div>
+            <h2>Trappole che azzerano i conti: leva, FOMO e truffe</h2>
+            <p>Tre trappole bruciano il 90% dei principianti: <strong><button type="button" class="ac-term" data-term="effet-de-levier">leva finanziaria</button> elevata</strong> (a ×20 una normale oscillazione del 5% su Bitcoin innesca la <button type="button" class="ac-term" data-term="liquidation">liquidazione</button> immediata), <strong>FOMO e revenge trading</strong> (inseguire candele verdi verticali o raddoppiare il rischio dopo una perdita) e <strong>gruppi segnali VIP a pagamento / finti bot di trading</strong> che promettono profitti giornalieri senza sforzo.</p>
+            <p>Il tuo vantaggio definitivo resta la pazienza, la disciplina Spot ×1 e il trasferimento sistematico dei profitti realizzati fuori dagli exchange, nella custodia offline definitiva del tuo Hardware Wallet + moneta in ottone massiccio SATONA.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Punti chiave</p>
+              <ul>
+                <li>Con leva ×10 o ×20, la normale volatilità giornaliera di Bitcoin provoca liquidazioni istantanee.</li>
+                <li>Non inseguire mai candele verticali (FOMO) né raddoppiare il rischio dopo una perdita (revenge trading).</li>
+                <li>Trasferisci i profitti realizzati fuori dagli exchange verso il tuo Hardware Wallet offline + backup in ottone SATONA.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="6.8">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lezione 6.8</p>
+                <span class="ac-quiz-score" data-quiz-score>Punteggio: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Corretto! La leva alta trasforma la normale volatilità nell’azzeramento immediato del margine." data-exp-err="La distanza approssimativa di liquidazione è ~95% / leva: meno del 5% a ×20!">
+                  <p class="ac-q-prompt">1. Con leva ×20 su una posizione long, quanto basta che scenda il prezzo per innescare la liquidazione?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Circa il 4,7%–5%: normale rumore di un singolo pomeriggio sulle crypto.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">50%.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">La liquidazione è impossibile a ×20.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! Stai lontano dai gruppi segnali a pagamento e dai bot «miracolosi»." data-exp-err="Nessun trader legittimo ha un 98% di win rate né vende segnali garantiti su Telegram.">
+                  <p class="ac-q-prompt">2. Un gruppo Telegram chiede 199 €/mese per «segnali crypto segreti con il 98% di vincite». Qual è la realtà?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Una truffa o una trappola pump-and-dump: chi avesse un reale vantaggio del 98% non lo venderebbe mai su Telegram.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Un reddito passivo garantito.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">È certificato dai nodi Bitcoin.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Esatto! La vera ricchezza è quella che custodisci davvero in autocustodia sovrana." data-exp-err="Trasferire i guadagni in cold storage offline consolida la sovranità ed elimina il rischio exchange.">
+                  <p class="ac-q-prompt">3. Qual è il passo finale più saggio dopo aver realizzato profitti significativi su un exchange?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Prelevare i guadagni di lungo periodo sul tuo Hardware Wallet offline con backup su ottone massiccio SATONA.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Alzare la leva a ×50 per andare ancora più veloce.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Lasciare il 100% parcheggiato sull’exchange a tempo indeterminato.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="6.8" aria-pressed="false">Segna lezione come completata (+50 XP)</button>
+              <a class="ac-tool-link" href="#examen-p6">Affronta l’Esame Finale Livello 6 →</a>
+            </div>
+          </article>
+
+          <section class="ac-exam" id="examen-p6" data-ac-exam="p6">
+            <div class="ac-exam-head">
+              <p class="eyebrow">VALIDAZIONE LIVELLO · +150 XP</p>
+              <h2>Esame Finale — Sblocca il diploma Trader esperto</h2>
+              <p>Rispondi a tutte le 6 domande (5/6 richieste) per ottenere +150 XP, sbloccare il rango finale Trader esperto e generare il tuo Certificato SVG locale SATONA Academy.</p>
+            </div>
+            <div class="ac-q-list">
+              <div class="ac-q-card" data-exam-q data-exp="Gli ordini Limit controllano il prezzo, evitano lo slippage e aggiungono liquidità Maker.">
+                <p class="ac-q-prompt">1. Quale tipo di ordine ti permette di fissare il prezzo esatto di esecuzione e pagare di norma commissioni Maker inferiori?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Un ordine Limit.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Un ordine Market.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Un ordine di liquidazione ×20.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="I drawdown sono asimmetrici: perdere metà del capitale richiede raddoppiare (+100%) per tornare in pari.">
+                <p class="ac-q-prompt">2. Dopo un drawdown del −50%, quale guadagno serve solo per tornare al punto di pareggio?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">+100%.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">+50%.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">+10%.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Win rate di pareggio = 1 / (1 + R:R) = 33,3% con un rapporto 2:1.">
+                <p class="ac-q-prompt">3. Con un rapporto Rischio/Rendimento di 2:1, quale win rate minimo porta al pareggio (al lordo delle commissioni)?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">33,3%.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">66,7%.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">80%.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="La leva elevata colloca il prezzo di liquidazione dentro la normale volatilità giornaliera delle crypto.">
+                <p class="ac-q-prompt">4. Perché una leva ×10 o ×20 è così pericolosa sui mercati crypto?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Una normale oscillazione intraday del 5–10% innesca la liquidazione forzata, azzerando il margine.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Impedisce di impostare un Take-Profit.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Rallenta la blockchain.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Le lunghe ombre superiori su una resistenza riflettono un’offerta che assorbe i compratori.">
+                <p class="ac-q-prompt">5. Cosa indica di solito una lunga ombra superiore con volumi elevati su una resistenza importante?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Forte pressione in vendita che respinge i prezzi più alti.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Continuazione garantita al rialzo.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Assenza di partecipanti sul mercato.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Separare il trading attivo dal cold storage offline protegge il patrimonio principale.">
+                <p class="ac-q-prompt">6. Qual è la regola d’oro per conciliare attività sui mercati e protezione del patrimonio nel lungo periodo?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Tenere sugli exchange solo una piccola tasca attiva (10–20%) e trasferire i risparmi di lungo periodo offline su Hardware Wallet + ottone massiccio SATONA.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Lasciare il 100% del proprio patrimonio su un unico conto exchange con leva.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Salvare la seed phrase in uno screenshot accanto all’app di trading.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+            </div>
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" class="btn-gold" data-exam-submit>Invia Esame Finale (Livello 6)</button>
+              <a class="btn-glass" href="#certificat-satona">Genera Certificato →</a>
+              <a class="btn-glass" href="academy.html">Torna all’Hub Academy</a>
+            </div>
+            <div class="ac-exam-result" data-exam-result aria-live="polite"></div>
+          </section>
+
+          <section class="ac-cert" id="certificat-satona" data-ac-cert aria-label="Generatore locale di Certificato SVG SATONA Academy">
+            <div class="ac-sim-head">
+              <p class="eyebrow">100% LOCALE · ZERO SERVER</p>
+              <h2>Il tuo Certificato SATONA Academy</h2>
+              <p>Supera l’Esame Finale del Livello 6 (oppure clicca Anteprima) per generare e scaricare il tuo certificato SVG personalizzato direttamente nel browser.</p>
+            </div>
+
+            <p class="ac-cert-status" data-cert-status>Stato attuale: Principiante · 0 / 45 lezioni · 0 XP</p>
+
+            <div class="ac-cert-controls">
+              <input type="text" class="ac-cert-input" data-cert-name maxlength="42" placeholder="Il tuo nome o pseudonimo (resta 100% locale)" aria-label="Nome sul certificato">
+              <button type="button" class="btn-glass" data-cert-preview-btn>Anteprima certificato</button>
+              <button type="button" class="btn-gold" data-cert-download-btn>Scarica Certificato SVG</button>
+            </div>
+
+            <div class="ac-cert-preview" data-cert-preview></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== UNIFIED FOOTER (IT) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Backup fisico BIP39 in ottone massiccio. Progettato offline in Europa per resistere a fuoco, acqua e decenni.</p>
+        </div>
+
+        <nav aria-label="Esplora">
+          <h2>ESPLORA</h2>
+          <a href="index.html">Home</a>
+          <a href="howitworks.html">Come funziona</a>
+          <a href="product.html">Il Kit</a>
+          <a href="academy.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Strumenti e sicurezza">
+          <h2>STRUMENTI &amp; SICUREZZA</h2>
+          <a href="bip39.html">Lista BIP39</a>
+          <a href="binary.html">Codice Binario</a>
+          <a href="visualizer.html">Visualizzatore</a>
+          <a href="security.html">Sicurezza</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>SERVE AIUTO?</h2>
+          <p style="margin:0;">Domande sul kit, sulla punzonatura o sul tuo ordine?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Scarica il PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Informazioni legali">
+          <h2>LEGALE</h2>
+          <a href="legal.html">Note legali</a>
+          <a href="privacy.html">Informativa sulla privacy</a>
+          <a href="terms.html">Condizioni di vendita</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Tutti i diritti riservati. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Lingua">
+          <a href="../academy-palier-6.html" lang="en" data-lang-choice="en">EN</a>
+          <a href="../fr/academy-palier-6.html" lang="fr" data-lang-choice="fr">FR</a>
+          <a href="../de/academy-palier-6.html" lang="de" data-lang-choice="de">DE</a>
+          <a href="./academy-palier-6.html" lang="it" data-lang-choice="it" aria-current="true">IT</a>
+          <a href="../es/academy-palier-6.html" lang="es" data-lang-choice="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/accueil-v3/i18n/it.js"></script>
+  <script src="../assets/accueil-v3/v3.js"></script>
+  <script src="../assets/accueil-v3/academy-v3.js"></script>
+  <script defer src="../assets/accueil-v3/lang-detect.js"></script>
+</body>
+</html>
