@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11-Bit Binary Code & BIP39 Converter — SATONA</title>
+  <meta name="description" content="Understand and practice 11-bit binary encoding (1024 down to 1) used on the SATONA solid brass coin. 100% local bidirectional converter.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="assets/accueil-v3/tools-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · EN) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Home">
+        <img src="assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Primary navigation">
+        <a href="test-accueil-v3.html">Home</a>
+        <a href="test-howitworks-v3.html">How it works</a>
+        <a href="test-bip39-v3.html" aria-current="page">BIP39</a>
+        <a href="test-security-v3.html">Security</a>
+        <a href="test-product-v3.html">The Kit</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy" href="test-academy-v3.html">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Language">
+        <a href="./test-binary-v3.html" lang="en" aria-current="true">EN</a>
+        <a href="fr/test-binary-v3.html" lang="fr">FR</a>
+        <a href="de/test-binary-v3.html" lang="de">DE</a>
+        <a href="it/test-binary-v3.html" lang="it">IT</a>
+        <a href="es/test-binary-v3.html" lang="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Order</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Open menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html">Home</a>
+    <a href="test-howitworks-v3.html">How it works</a>
+    <a href="test-bip39-v3.html" aria-current="page">BIP39</a>
+    <a href="test-security-v3.html">Security</a>
+    <a href="test-product-v3.html">The Kit</a>
+    <a href="test-faq-v3.html">FAQ</a>
+    <a href="test-academy-v3.html" class="text-gold">SATONA ACADEMY</a>
+  </div>
+
+  <main id="main" class="p3-main">
+    <section class="p3-hero">
+      <div class="v3-container">
+        <div class="p3-hero-inner">
+          <p class="eyebrow">BIP39 · 11-BIT BINARY ENCODING</p>
+          <h1>How to read your<br>SATONA coin.</h1>
+          <p class="p3-hero-lead">
+            No proprietary cipher. Each row simply holds a BIP39 word’s position (<span class="mono">0</span> to <span class="mono">2,047</span>) written in <strong class="text-gold">11-bit binary</strong>: <span class="mono">1024 · 512 · 256 · 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</span>.
+          </p>
+          <div class="p3-pills">
+            <a class="p3-pill" href="#binary-converter"><span class="p3-pill-num">01</span> Interactive converter</a>
+            <a class="p3-pill" href="#principle"><span class="p3-pill-num">02</span> One word → 11 bits</a>
+            <a class="p3-pill" href="#reading"><span class="p3-pill-num">03</span> Read without a computer</a>
+            <a class="p3-pill" href="#longevity"><span class="p3-pill-num">04</span> 20 years from now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="binary-converter" class="p3-section">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">01 · 100% LOCAL BIDIRECTIONAL TOOL</p>
+          <h2>Try it yourself: Word ↔ 11-Bit Binary</h2>
+          <p>Type a BIP39 word to light up its cells, <strong>or click any of the 11 cells below</strong> to punch / unpunch them and watch the sum and BIP39 word update live.</p>
+        </div>
+
+        <div class="t3-panel t3-panel--gold">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;margin-bottom:16px;">
+            <div class="t3-input-wrap">
+              <label class="t3-label" for="binWordInput">Word → Binary mode (BIP39 word)</label>
+              <input type="text" id="binWordInput" class="t3-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. approve, satoshi, zoo">
+              <div id="binWordSuggest" class="t3-suggest" hidden></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="t3-btn-chip" data-bin-preset="abandon">abandon</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="about">about</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="satoshi">satoshi</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="zoo">zoo</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="__random__">🎲 Random</button>
+              <button type="button" class="t3-btn-chip" data-bin-preset="__zero__">↺ Reset to 0</button>
+            </div>
+          </div>
+
+          <p class="t3-label" style="margin-top:20px;">Binary → Word mode: click the 11 cells (MSB → LSB: 1024 down to 1)</p>
+          <div id="binInteractiveStrip" class="t3-bit-strip" role="group" aria-label="11 clickable binary cells"></div>
+
+          <div class="t3-sum-bar">
+            <span>Live sum: <strong id="binSumEquation" class="t3-sum-equation">64 + 16 + 4 + 2 = 86</strong></span>
+            <span id="binPunchCount">4 cells punched</span>
+          </div>
+
+          <div class="t3-readout-grid" style="margin-top:18px;margin-bottom:0;">
+            <div class="t3-stat-box">
+              <span>Decoded BIP39 word</span>
+              <strong id="binStatWord" class="is-gold">approve</strong>
+            </div>
+            <div class="t3-stat-box">
+              <span>Wordlist position</span>
+              <strong id="binStatIdx">#0086 (86)</strong>
+            </div>
+            <div class="t3-stat-box">
+              <span>11-bit binary string</span>
+              <strong id="binStatBits">00001010110</strong>
+            </div>
+          </div>
+
+          <div class="t3-sync-grid">
+            <div>
+              <label class="t3-label" for="binPosInput">Direct entry · Decimal position (0 to 2047)</label>
+              <input type="number" id="binPosInput" class="t3-input" min="0" max="2047" step="1" value="86" inputmode="numeric">
+            </div>
+            <div>
+              <label class="t3-label" for="binBitsInput">Direct entry · Binary string (11 digits, 0 or 1)</label>
+              <input type="text" id="binBitsInput" class="t3-input" maxlength="11" value="00001010110" inputmode="numeric" spellcheck="false">
+            </div>
+          </div>
+
+          <p id="binConverterMsg" class="t3-error" aria-live="polite"></p>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+            <span class="t3-pill-badge">100% local · 0 network calls · no data stored</span>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a id="binLinkVisualizer" class="t3-btn-gold t3-btn-sm" href="test-visualizer-v3.html?w1=approve">View on the 24-word coin →</a>
+              <a id="binLinkBip39" class="t3-btn-ghost t3-btn-sm" href="test-bip39-v3.html?word=approve">Explore BIP39 list</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principle" class="p3-section p3-section--alt">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">02 · DIRECT MAPPING</p>
+          <h2>One word → one position → 11 bits</h2>
+          <p>The English BIP39 wordlist contains 2,048 words. Each word has a fixed index from <span class="mono">0</span> to <span class="mono">2,047</span>. SATONA never scrambles the word: it simply writes that index in 11-bit binary.</p>
+        </div>
+
+        <div class="t3-num-grid">
+          <div class="t3-num-card"><span>0</span><code>00000000000</code></div>
+          <div class="t3-num-card"><span>1</span><code>00000000001</code></div>
+          <div class="t3-num-card"><span>2</span><code>00000000010</code></div>
+          <div class="t3-num-card"><span>3</span><code>00000000011</code></div>
+          <div class="t3-num-card"><span>4</span><code>00000000100</code></div>
+        </div>
+
+        <div class="p3-grid-2" style="margin-top:26px;">
+          <article class="p3-card">
+            <span class="p3-card-tag">CONCRETE EXAMPLE</span>
+            <h3>ABOUT → index 3 → 00000000011</h3>
+            <p>The word <strong class="mono text-gold">about</strong> sits at index <strong class="mono">3</strong> in the BIP39 list (after <span class="mono">abandon = 0</span>, <span class="mono">ability = 1</span>, <span class="mono">able = 2</span>). In 11-bit binary, <span class="mono">3 = 2 + 1</span>, meaning only the last two cells are punched: <code class="mono text-gold">00000000011</code>.</p>
+          </article>
+          <article class="p3-card p3-card--accent">
+            <span class="p3-card-tag">WHY 11 CELLS?</span>
+            <h3>2¹¹ = 2,048 exact values</h3>
+            <p>Eleven bits represent exactly 2,048 distinct numbers — the exact size of the BIP39 wordlist. Thus <strong>1 BIP39 word → 1 index (0–2047) → 11 bits → 1 SATONA row</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reading" class="p3-section">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">03 · MANUAL DECODING</p>
+          <h2>Recover a word from your coin, with zero computer</h2>
+          <p>A punched cell equals <strong class="mono text-gold">1</strong>. An empty cell equals <strong class="mono">0</strong>. Read left to right from the most significant bit (<span class="mono">1024</span>) to the least significant bit (<span class="mono">1</span>), and simply add the weights of the punched cells.</p>
+        </div>
+        <div class="p3-grid-3">
+          <article class="p3-card">
+            <span class="p3-card-tag">STEP 1</span>
+            <h3>Read the 11 cells</h3>
+            <p>Follow the word’s numbered arc on the coin and note which cells carry a conical punch mark (<span class="mono">1</span>) and which remain blank (<span class="mono">0</span>).</p>
+          </article>
+          <article class="p3-card">
+            <span class="p3-card-tag">STEP 2</span>
+            <h3>Add the weights</h3>
+            <p>Add the power of two for every punched cell (e.g. <span class="mono">64 + 16 + 4 + 2 = 86</span>). That total is your exact BIP39 index.</p>
+          </article>
+          <article class="p3-card">
+            <span class="p3-card-tag">STEP 3</span>
+            <h3>Look up the word</h3>
+            <p>Match index <span class="mono">0086</span> on the public BIP39 list (<span class="mono">approve</span>). Repeat for all 12 or 24 words to restore your wallet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="longevity" class="p3-section p3-section--alt">
+      <div class="v3-container">
+        <div class="p3-cta-band">
+          <div>
+            <p class="eyebrow">04 · BUILT FOR DECADES</p>
+            <h2>And 20 years from now?</h2>
+            <p>Binary arithmetic and the public BIP39 standard require no company, no server, and no software update. Your solid brass coin remains permanently self-contained.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="btn-gold" href="test-visualizer-v3.html">Open 24-word Visualizer →</a>
+            <a class="btn-ghost" href="test-product-v3.html">Discover the SATONA Kit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== UNIFIED FOOTER (EN) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Solid brass BIP39 recovery backup. Engineered offline in Europe to outlast fire, water, and decades.</p>
+        </div>
+
+        <nav aria-label="Explore">
+          <h2>EXPLORE</h2>
+          <a href="test-accueil-v3.html">Home</a>
+          <a href="test-howitworks-v3.html">How it works</a>
+          <a href="test-product-v3.html">The Kit</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Tools and security">
+          <h2>TOOLS &amp; SECURITY</h2>
+          <a href="test-bip39-v3.html">BIP39 Wordlist</a>
+          <a href="test-binary-v3.html">Binary Code</a>
+          <a href="test-visualizer-v3.html">Visualizer</a>
+          <a href="test-security-v3.html">Security</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>NEED HELP?</h2>
+          <p style="margin:0;">Questions about your kit, punching, or order?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Download BIP39 PDF</a>
+        </div>
+
+        <nav aria-label="Legal information">
+          <h2>LEGAL</h2>
+          <a href="test-legal-v3.html">Legal notice</a>
+          <a href="test-privacy-v3.html">Privacy policy</a>
+          <a href="test-terms-v3.html">Terms of sale</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. All rights reserved. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Language">
+          <a href="./test-binary-v3.html" lang="en" aria-current="true">EN</a>
+          <a href="fr/test-binary-v3.html" lang="fr">FR</a>
+          <a href="de/test-binary-v3.html" lang="de">DE</a>
+          <a href="it/test-binary-v3.html" lang="it">IT</a>
+          <a href="es/test-binary-v3.html" lang="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/accueil-v3/i18n/en.js"></script>
+  <script src="assets/accueil-v3/v3.js"></script>
+  <script src="assets/accueil-v3/bip39-words.js"></script>
+  <script src="assets/accueil-v3/tools-v3.js"></script>
+</body>
+</html>
