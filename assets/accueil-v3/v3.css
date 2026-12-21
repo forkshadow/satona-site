@@ -2147,3 +2147,13 @@ html.v3-noscroll,html.v3-noscroll body{overflow:hidden}
 .v3-lang-float-menu a:hover,.v3-lang-float-menu a:focus-visible{background:rgba(255,255,255,.06);color:#f3eee2;outline:none}
 .v3-lang-float-menu a[aria-current="true"]{color:#d4af37;background:rgba(212,175,55,.12)}
 @media print{.v3-lang-float{display:none}}
+
+/* iOS Safari: prevent auto-zoom on focus (font-size >= 16px on mobile fields) */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  textarea,
+  select,
+  .reel-input {
+    font-size: 16px !important;
+  }
+}
