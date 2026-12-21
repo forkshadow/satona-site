@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24-Wörter-Visualisierer — SATONA</title>
+  <meta name="description" content="Interaktiver 24-Wörter-Simulator für Vorder- und Rückseite der massiven SATONA-Messingplatte. 100 % lokal im Browser.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/tools-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · DE) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Startseite">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Hauptnavigation">
+        <a href="test-accueil-v3.html">Startseite</a>
+        <a href="test-howitworks-v3.html">Anleitung</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html">Sicherheit</a>
+        <a href="test-product-v3.html">Das Kit</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy" href="test-academy-v3.html">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Sprache">
+        <a href="../test-visualizer-v3.html" lang="en">EN</a>
+        <a href="../fr/test-visualizer-v3.html" lang="fr">FR</a>
+        <a href="./test-visualizer-v3.html" lang="de" aria-current="true">DE</a>
+        <a href="../it/test-visualizer-v3.html" lang="it">IT</a>
+        <a href="../es/test-visualizer-v3.html" lang="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Bestellen</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Menü öffnen" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html">Startseite</a>
+    <a href="test-howitworks-v3.html">Anleitung</a>
+    <a href="test-bip39-v3.html">BIP39</a>
+    <a href="test-security-v3.html">Sicherheit</a>
+    <a href="test-product-v3.html">Das Kit</a>
+    <a href="test-faq-v3.html">FAQ</a>
+    <a href="test-academy-v3.html" class="text-gold">SATONA ACADEMY</a>
+  </div>
+
+  <main id="main" class="p3-main">
+    <section class="p3-hero">
+      <div class="v3-container">
+        <div class="p3-hero-inner">
+          <p class="eyebrow">LERN-SIMULATOR · 24 WÖRTER</p>
+          <h1>24-Wörter-Visualisierer<br>für die SATONA-Platte.</h1>
+          <p class="p3-hero-lead">
+            Üben Sie das Codieren und Decodieren einer Demo-Phrase auf beiden Seiten der massiven Messingplatte: <strong class="text-gold">Vorderseite (Wörter 1 bis 12)</strong> und <strong class="text-gold">Rückseite (Wörter 13 bis 24)</strong>. Klicken Sie direkt auf ein beliebiges Feld der Platte, um ein Bit umzuschalten und das zugehörige Wort live abzulesen.
+          </p>
+        </div>
+
+        <div class="t3-security-banner t3-security-banner--warn" role="region" aria-label="Sicherheitshinweis">
+          <div class="t3-security-copy">
+            <p class="t3-security-title">
+              <span class="t3-pill-badge">100 % lokal · 0 Netzwerk · 0 Speicherung</span>
+              Nur zu Demonstrationszwecken
+            </p>
+            <p>
+              <strong>Geben Sie niemals Ihre echte Wiederherstellungsphrase auf einem mit dem Internet verbundenen Gerät ein.</strong> Nutzen Sie unten ausschließlich Demo-Wörter, um die 4-Ring-Geometrie kennenzulernen. Laden Sie für Ihre echte Seed die PDF-Tabelle oder den Offline-HTML-Visualisierer herunter und trennen Sie die Internetverbindung.
+            </p>
+          </div>
+          <div class="t3-security-actions">
+            <a class="t3-btn-gold t3-btn-sm" href="../downloads/SATONA-Offline-Visualizer.html" download="SATONA-Offline-Visualizer.html">Offline-Visualisierer (.html)</a>
+            <a class="t3-btn-ghost t3-btn-sm" href="../assets/pdf/bip39binary.pdf" download>BIP39-Liste (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p3-section">
+      <div class="v3-container">
+        <div class="t3-vis-toolbar">
+          <div class="t3-vis-btn-group">
+            <button type="button" id="visDemo12" class="t3-btn-gold t3-btn-sm">12-Wörter-Demo laden</button>
+            <button type="button" id="visDemo24" class="t3-btn-ghost t3-btn-sm">24-Wörter-Demo laden</button>
+            <button type="button" id="visClearAll" class="t3-btn-ghost t3-btn-sm">Leeren</button>
+          </div>
+          <div id="visStatsLabel" class="mono" style="font-size:0.82rem;color:var(--steel);">
+            <strong>1 / 24</strong> gültige Wörter · <strong>0</strong> Körnungen
+          </div>
+        </div>
+
+        <p id="visStatusMsg" class="mono" style="margin:-10px 0 20px;font-size:0.8rem;color:var(--gold-bright);" aria-live="polite"></p>
+
+        <div id="visLayout" class="t3-vis-layout">
+          <div class="t3-coin-box">
+            <div class="t3-coin-top">
+              <div class="t3-segmented" role="group" aria-label="Angezeigte Plattenseite wählen">
+                <button type="button" class="t3-seg-btn is-active" data-vis-face="recto">Vorderseite (1–12)</button>
+                <button type="button" class="t3-seg-btn" data-vis-face="verso">Rückseite (13–24)</button>
+                <button type="button" id="visDualBtn" class="t3-seg-btn t3-dual-toggle-btn">Nebeneinander</button>
+              </div>
+              <div class="t3-segmented" role="group" aria-label="Zoomstufe">
+                <button type="button" class="t3-seg-btn is-active" data-vis-zoom="1">1×</button>
+                <button type="button" class="t3-seg-btn" data-vis-zoom="1.3">1,3×</button>
+                <button type="button" class="t3-seg-btn" data-vis-zoom="1.6">1,6×</button>
+              </div>
+            </div>
+
+            <div class="t3-coin-viewport">
+              <div id="visZoomWrap" class="t3-coin-zoom-wrap">
+                <div class="t3-coin-scene">
+                  <div id="visCoinCard" class="t3-coin-card">
+                    <div class="t3-coin-face t3-coin-face--recto">
+                      <img class="t3-coin-img" src="../assets/accueil-v3/img/coin_recto_sim.svg" alt="SATONA-Platte Vorderseite — Wörter 1 bis 12">
+                      <svg class="t3-coin-overlay" id="visOverlayRecto" viewBox="0 0 1000 1000" aria-label="Interaktives Overlay Vorderseite Wörter 1 bis 12"></svg>
+                    </div>
+                    <div class="t3-coin-face t3-coin-face--verso">
+                      <img class="t3-coin-img" src="../assets/accueil-v3/img/coin_verso_sim.svg" alt="SATONA-Platte Rückseite — Wörter 13 bis 24">
+                      <svg class="t3-coin-overlay" id="visOverlayVerso" viewBox="0 0 1000 1000" aria-label="Interaktives Overlay Rückseite Wörter 13 bis 24"></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="t3-coin-dual-grid">
+                  <div class="t3-dual-item">
+                    <span class="t3-dual-label">Vorderseite · Wörter 1 bis 12</span>
+                    <div class="t3-dual-coin">
+                      <img class="t3-coin-img" src="../assets/accueil-v3/img/coin_recto_sim.svg" alt="SATONA-Platte Vorderseite — Wörter 1 bis 12">
+                      <svg class="t3-coin-overlay" id="visDualRecto" viewBox="0 0 1000 1000" aria-label="Interaktives Overlay Vorderseite nebeneinander"></svg>
+                    </div>
+                  </div>
+                  <div class="t3-dual-item">
+                    <span class="t3-dual-label">Rückseite · Wörter 13 bis 24</span>
+                    <div class="t3-dual-coin">
+                      <img class="t3-coin-img" src="../assets/accueil-v3/img/coin_verso_sim.svg" alt="SATONA-Platte Rückseite — Wörter 13 bis 24">
+                      <svg class="t3-coin-overlay" id="visDualVerso" viewBox="0 0 1000 1000" aria-label="Interaktives Overlay Rückseite nebeneinander"></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="t3-coin-foot">
+              <span id="visFaceLabel">Aktive Seite: <strong>VORDERSEITE · Wörter 1 bis 12</strong></span>
+              <span>Tipp: <strong>Klicken Sie direkt auf ein Feld</strong> der Platte, um ein Bit umzuschalten</span>
+            </div>
+
+            <div class="t3-inspector" aria-live="polite">
+              <div class="t3-inspector-head">
+                <div id="visInspWord" class="t3-inspector-word"><small>#0000</small>satoshi</div>
+                <div id="visInspMeta" class="t3-inspector-meta">Platz #1 · Vorderseite · Ring 1</div>
+              </div>
+              <div id="visInspStrip" class="t3-bit-strip" role="group" aria-label="11 Bits des ausgewählten Worts"></div>
+              <p id="visInspSum" class="t3-inspector-sum"></p>
+            </div>
+          </div>
+
+          <div class="t3-slots-panel">
+            <div class="t3-face-group">
+              <div class="t3-face-group-head">
+                <h3>Vorderseite · Wörter 1 bis 12</h3>
+                <span>Ringe 1 bis 4 · SATONA-Seite</span>
+              </div>
+              <div id="visGridRecto" class="t3-slot-grid"></div>
+            </div>
+            <div class="t3-face-group">
+              <div class="t3-face-group-head">
+                <h3>Rückseite · Wörter 13 bis 24</h3>
+                <span>Ringe 1 bis 4 · Seed-Never-Dies-Seite</span>
+              </div>
+              <div id="visGridVerso" class="t3-slot-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p3-section p3-section--alt">
+      <div class="v3-container">
+        <div class="p3-grid-3">
+          <article class="p3-card">
+            <span class="p3-card-tag">BIP39-WORTLISTE</span>
+            <h3>Alle 2.048 Wörter erkunden</h3>
+            <p>Schlagen Sie den offiziellen Index jedes englischen BIP39-Worts (0000 bis 2047) und seine 11-Bit-Darstellung nach.</p>
+            <p style="margin-top:14px;"><a class="text-gold mono" href="test-bip39-v3.html">BIP39-Wortliste öffnen →</a></p>
+          </article>
+          <article class="p3-card">
+            <span class="p3-card-tag">BINÄRCODIERUNG</span>
+            <h3>Die Summe 1024 → 1 meistern</h3>
+            <p>Erfahren Sie, wie Sie jede Zeile Ihrer Platte manuell – ganz ohne Computer und ohne App – decodieren.</p>
+            <p style="margin-top:14px;"><a class="text-gold mono" href="test-binary-v3.html">Leitfaden Binärcode →</a></p>
+          </article>
+          <article class="p3-card p3-card--accent">
+            <span class="p3-card-tag">SICHERHEIT &amp; KÖRNEN</span>
+            <h3>Bereit für Ihr echtes Backup?</h3>
+            <p>Nutzen Sie die Schritt-für-Schritt-Anleitung und die Sicherheits-Checkliste, bevor Sie Ihre Platte offline körnen.</p>
+            <p style="margin-top:14px;"><a class="text-gold mono" href="test-howitworks-v3.html">Anleitung →</a> &nbsp;·&nbsp; <a class="text-gold mono" href="test-security-v3.html">Sicherheit →</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER (UNIFIED V3 · DE) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Physisches Backup aus massivem Messing für Ihre BIP39-Wiederherstellungsphrase. 100 % offline, mechanisch, für Jahrzehnte gebaut.</p>
+        </div>
+
+        <nav aria-label="Entdecken">
+          <h2>ENTDECKEN</h2>
+          <a href="test-accueil-v3.html">Startseite</a>
+          <a href="test-howitworks-v3.html">Anleitung</a>
+          <a href="test-product-v3.html">Das Kit</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Tools und Sicherheit">
+          <h2>TOOLS &amp; SICHERHEIT</h2>
+          <a href="test-bip39-v3.html">BIP39-Wortliste</a>
+          <a href="test-binary-v3.html">Binärcode</a>
+          <a href="test-visualizer-v3.html">Visualisierer</a>
+          <a href="test-security-v3.html">Sicherheit</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>HILFE BENÖTIGT?</h2>
+          <p style="margin:0;">Fragen zu Ihrem Kit, zum Körnen oder zu Ihrer Bestellung?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">BIP39-PDF herunterladen</a>
+        </div>
+
+        <nav aria-label="Rechtliche Informationen">
+          <h2>RECHTLICHES</h2>
+          <a href="test-legal-v3.html">Impressum</a>
+          <a href="test-privacy-v3.html">Datenschutz</a>
+          <a href="test-terms-v3.html">AGB</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Alle Rechte vorbehalten. <span>Seed Never Dies.</span></p>
+      <nav class="v3-langs" style="display:flex;" aria-label="Sprache">
+        <a href="../test-visualizer-v3.html" lang="en">EN</a>
+        <a href="../fr/test-visualizer-v3.html" lang="fr">FR</a>
+        <a href="./test-visualizer-v3.html" lang="de" aria-current="true">DE</a>
+        <a href="../it/test-visualizer-v3.html" lang="it">IT</a>
+        <a href="../es/test-visualizer-v3.html" lang="es">ES</a>
+      </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/accueil-v3/i18n/de.js"></script>
+  <script src="../assets/accueil-v3/v3.js"></script>
+  <script src="../assets/accueil-v3/bip39-words.js"></script>
+  <script src="../assets/accueil-v3/tools-v3.js"></script>
+</body>
+</html>
