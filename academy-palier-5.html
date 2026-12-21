@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <link rel="canonical" href="https://satona.fr/academy-palier-5.html">
+  <link rel="alternate" hreflang="en" href="https://satona.fr/academy-palier-5.html">
+  <link rel="alternate" hreflang="fr" href="https://satona.fr/fr/academy-palier-5.html">
+  <link rel="alternate" hreflang="de" href="https://satona.fr/de/academy-palier-5.html">
+  <link rel="alternate" hreflang="it" href="https://satona.fr/it/academy-palier-5.html">
+  <link rel="alternate" hreflang="es" href="https://satona.fr/es/academy-palier-5.html">
+  <link rel="alternate" hreflang="x-default" href="https://satona.fr/academy-palier-5.html">
+  <script>(function(){try{var ua=navigator.userAgent||'';if(/Googlebot|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Applebot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Pinterest|AhrefsBot|SemrushBot/i.test(ua))return;var m=location.search.match(/[?&]lang=(en|fr|de|it|es)(?:&|$)/i);if(m){var q=m[1].toLowerCase();try{localStorage.setItem('satona_lang_manual',q);}catch(e){}if(q==='en')return;var pf='academy-palier-5.html';location.replace('/'+q+'/'+(pf==='index.html'?'':pf)+location.search+location.hash);return;}var manual=null;try{manual=localStorage.getItem('satona_lang_manual');}catch(e){}if(manual)return;var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];var target=null;for(var i=0;i<langs.length;i++){var code=String(langs[i]||'').toLowerCase().split(/[-_]/)[0];if(code==='en'){target='en';break;}if(code==='fr'||code==='de'||code==='it'||code==='es'){target=code;break;}}if(target&&target!=='en'){var pf='academy-palier-5.html';location.replace('/'+target+'/'+(pf==='index.html'?'':pf)+location.search+location.hash);}}catch(e){}})();</script>
+  <title>Tier 5: Architecture & Inheritance — SATONA Academy</title>
+  <meta name="description" content="6 lessons on BIP39 passphrases, BIP32/BIP44 derivation, 2-of-3 multisig, inheritance protocols, and threat modeling, plus the Threat Model Builder.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="assets/accueil-v3/academy-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · EN) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="index.html" aria-label="SATONA Home">
+        <img src="assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="howitworks.html">How it works</a>
+        <a href="bip39.html">BIP39</a>
+        <a href="security.html">Security</a>
+        <a href="product.html">The Kit</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-academy" href="academy.html" aria-current="page">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Language">
+        <a href="./academy-palier-5.html" lang="en" data-lang-choice="en" aria-current="true">EN</a>
+        <a href="fr/academy-palier-5.html" lang="fr" data-lang-choice="fr">FR</a>
+        <a href="de/academy-palier-5.html" lang="de" data-lang-choice="de">DE</a>
+        <a href="it/academy-palier-5.html" lang="it" data-lang-choice="it">IT</a>
+        <a href="es/academy-palier-5.html" lang="es" data-lang-choice="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="product.html">Order</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Open menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="index.html">Home</a>
+    <a href="howitworks.html">How it works</a>
+    <a href="bip39.html">BIP39</a>
+    <a href="security.html">Security</a>
+    <a href="product.html">The Kit</a>
+    <a href="faq.html">FAQ</a>
+    <a href="academy.html" class="text-gold" aria-current="page">SATONA ACADEMY</a>
+  </div>
+
+  <main id="main" class="ac-main" data-ac-course="p5">
+    <div class="ac-sticky-bar">
+      <div class="v3-container ac-sticky-inner">
+        <nav class="ac-sticky-pills" aria-label="Tier 5 · Sovereign navigation">
+          <a class="ac-step-pill" href="#lecon-5-1" data-step-pill="5.1">5.1 Passphrase</a>
+          <a class="ac-step-pill" href="#lecon-5-2" data-step-pill="5.2">5.2 BIP32</a>
+          <a class="ac-step-pill" href="#lecon-5-3" data-step-pill="5.3">5.3 BIP44</a>
+          <a class="ac-step-pill" href="#lecon-5-4" data-step-pill="5.4">5.4 Multisig</a>
+          <a class="ac-step-pill" href="#lecon-5-5" data-step-pill="5.5">5.5 Inheritance</a>
+          <a class="ac-step-pill" href="#lecon-5-6" data-step-pill="5.6">5.6 Threat Model</a>
+          <a class="ac-step-pill" href="#constructeur-menace">Threat Builder</a>
+          <a class="ac-step-pill" href="#examen-p5">Exam</a>
+        </nav>
+        <div class="ac-sticky-meta" data-ac-palier-meta>0 / 6 lessons · 0 XP</div>
+      </div>
+      <div class="ac-read-rail" aria-hidden="true">
+        <div class="ac-read-rail-fill" data-ac-read-fill></div>
+      </div>
+    </div>
+
+    <section class="ac-hero">
+      <div class="ac-hero-media">
+        <img src="assets/accueil-v3/academy/img/palier_5_souverain.svg" alt="Multisig sovereignty architecture — Tier 5 Architecture & Inheritance" width="1536" height="864">
+      </div>
+      <div class="v3-container">
+        <div class="ac-hero-inner">
+          <div class="ac-breadcrumb">
+            <a href="academy.html">← SATONA Academy</a>
+            <span>/</span>
+            <span>Tier 5 · Sovereign</span>
+          </div>
+          <h1>Architecture, multisig &amp; inheritance.</h1>
+          <p class="ac-hero-lead">Design generational-grade self-custody without over-engineering: BIP39 passphrases, BIP32/BIP44 derivation paths, 2-of-3 multisig vaults, inheritance planning, and a tailored threat model.</p>
+          <div class="ac-hero-actions">
+            <a class="btn-gold" href="#lecon-5-1">Start Lesson 5.1</a>
+            <a class="btn-glass" href="#constructeur-menace">Open Threat Model Builder</a>
+          </div>
+          <div class="ac-hero-meta">
+            <span><strong>6</strong> lessons</span>
+            <span><strong>18</strong> quiz questions</span>
+            <span>Goal: unlock the <strong>Seasoned Trader</strong> rank</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-section">
+      <div class="v3-container">
+        <div class="ac-course-wrap">
+          <article class="ac-lesson" id="lecon-5-1" data-lesson-id="5.1">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 5.1 · Hidden Vault</span>
+              <span class="ac-lesson-time">6 min read</span>
+            </div>
+            <h2>BIP39 Passphrase (the 25th word)</h2>
+            <p>A <button type="button" class="ac-term" data-term="passphrase">BIP39 passphrase</button> ("25th word") is an optional custom secret combined with your 24 words to derive a completely separate hidden wallet. If a burglar steals your SATONA brass coin, they see only the decoy base wallet while your main savings stay untouched.</p>
+            <p>Caution: a passphrase is case-sensitive and has <strong>no checksum</strong>. Store it physically separated from your SATONA coin — never rely on memory alone.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>A passphrase turns one 24-word seed into a base decoy wallet plus a hidden vault.</li>
+                <li>Store the passphrase physically separated from your SATONA brass coin.</li>
+                <li>Never trust memory alone: forgetting your passphrase means permanent loss.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="5.1">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 5.1</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! Every distinct passphrase opens a mathematically distinct wallet." data-exp-err="A passphrase combines with your 24 words to derive a completely separate hidden wallet.">
+                  <p class="ac-q-prompt">1. What happens if you add a BIP39 passphrase to your 24-word seed?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">It mathematically derives an entirely separate hidden wallet while keeping the base wallet as a decoy.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">It replaces word #24.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">It uploads a password hint to your wallet manufacturer.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Always back up your passphrase securely in a separate physical location." data-exp-err="A forgotten passphrase permanently locks the hidden wallet.">
+                  <p class="ac-q-prompt">2. What is the biggest danger of using a BIP39 passphrase?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Forgetting it or mistyping its capitalization — there is no reset or checksum.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">It slows down transactions.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">It works only on mobile phones.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! If the canary balance ever moves unexpectedly, you know immediately to sweep your hidden vault." data-exp-err="A small base balance serves as both a decoy and a theft-detection canary.">
+                  <p class="ac-q-prompt">3. Why do experienced users keep a small realistic balance on the base wallet (without passphrase)?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">It acts as a plausible decoy and an early-warning canary if the seed is ever compromised.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because the blockchain requires it.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">To earn extra staking rewards.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="5.1" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-5-2">Next lesson (5.2) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-5-2" data-lesson-id="5.2">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 5.2 · Key Tree</span>
+              <span class="ac-lesson-time">6 min read</span>
+            </div>
+            <h2>BIP32: hierarchical derivation</h2>
+            <p>Under <button type="button" class="ac-term" data-term="bip32">BIP32 (HD wallets)</button>, your single seed phrase deterministically generates an entire tree of child keys and receiving addresses. That is why your wallet gives you a brand-new receiving address for every incoming payment (protecting your privacy) while still letting you recover all past addresses from one single 24-word backup.</p>
+            <p>BIP32 also creates an <button type="button" class="ac-term" data-term="xpub">extended public key (xpub / zpub)</button> that generates receiving addresses and tracks balances in watch-only mode with zero ability to spend.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>One seed deterministically generates billions of keys — you only ever back up the seed once.</li>
+                <li>Using a fresh receiving address per payment improves on-chain privacy.</li>
+                <li>An xpub/zpub lets you monitor balances watch-only without exposing private keys.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="5.2">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 5.2</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! One permanent backup covers your entire lifetime of derived addresses." data-exp-err="HD wallets deterministically recreate the exact same address sequence from your single seed.">
+                  <p class="ac-q-prompt">1. Why do you NOT need to update your SATONA brass coin every time your wallet generates a new receiving address?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Because BIP32 deterministically regenerates every past and future address from your original 24 words.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because addresses never change.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because the blockchain emails you new backups.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Protect your xpub for privacy, though it cannot authorize spends." data-exp-err="An xpub can view balances and generate addresses, never sign a spend.">
+                  <p class="ac-q-prompt">2. Can someone steal your funds if they only have your xpub (extended public key)?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">No — an xpub is strictly watch-only (privacy risk if leaked, but zero spending power).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Yes, an xpub signs transactions.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Only on Ethereum.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! Fresh addresses are free and prevent trivial address-clustering." data-exp-err="Reusing one address exposes your full transaction history to anyone who pays you.">
+                  <p class="ac-q-prompt">3. Why should you use a fresh receiving address for each incoming payment?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">To preserve financial privacy so senders cannot easily view your entire balance history.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because old addresses stop working after 1 day.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">To pay zero network fees.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="5.2" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-5-3">Next lesson (5.3) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-5-3" data-lesson-id="5.3">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 5.3 · Compatibility</span>
+              <span class="ac-lesson-time">5 min read</span>
+            </div>
+            <h2>BIP44 and derivation paths</h2>
+            <p>A <button type="button" class="ac-term" data-term="bip44">derivation path</button> is like a filing-cabinet address telling a wallet exactly where to look inside your BIP32 key tree — for example <span class="mono text-gold">m/84'/0'/0'/0/0</span> for standard Bitcoin Native SegWit (<span class="mono">bc1q…</span>) accounts. Sticking to standard BIP84/BIP44 paths ensures that restoring your seed on any modern wallet finds your funds immediately.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>Derivation paths organize coins and accounts cleanly inside one seed.</li>
+                <li>Bitcoin Native SegWit (bc1q…) uses standard path m/84'/0'/0'.</li>
+                <li>Note your wallet software and script type (e.g. Native SegWit) in your non-secret recovery instructions.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="5.3">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 5.3</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! Always stick to standard paths (like BIP84 Native SegWit) and note the wallet type." data-exp-err="Wrong derivation paths simply inspect a different empty branch — funds remain untouched.">
+                  <p class="ac-q-prompt">1. What happens if you restore a valid seed using the wrong derivation path?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Your funds are safe on-chain, but the wallet looks in an empty branch and shows a 0 balance until you select the right path.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Your bitcoins are permanently burned.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">The seed becomes invalid.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Native SegWit (bc1q…) is the modern Bitcoin standard." data-exp-err="BIP84 Native SegWit generates bc1q… addresses with lower transaction fees.">
+                  <p class="ac-q-prompt">2. Which Bitcoin address format corresponds to standard BIP84 Native SegWit?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Addresses starting with bc1q… (lower fees and universal modern support).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Addresses starting with 0x…</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Email addresses.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! Standards are your best friend in long-term custody." data-exp-err="Exotic paths make future recovery or inheritance unnecessarily error-prone.">
+                  <p class="ac-q-prompt">3. Why should you avoid exotic custom derivation paths?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Standard paths ensure effortless recovery years later across any compatible wallet.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Custom paths are illegal.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">They double your coin’s weight.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="5.3" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-5-4">Next lesson (5.4) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-5-4" data-lesson-id="5.4">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 5.4 · Quorum Vault</span>
+              <span class="ac-lesson-time">6 min read</span>
+            </div>
+            <h2>Multisig (2-of-3 multi-signature)</h2>
+            <p>With <button type="button" class="ac-term" data-term="multisig">2-of-3 multisig</button>, you generate 3 independent keys (ideally across at least 2 different hardware wallet brands, each backed up on its own SATONA coin in 3 separate locations) and require <strong>any 2 of the 3</strong> to sign a spend. One stolen key cannot spend your funds; one lost or destroyed key never locks you out.</p>
+            <p>Golden rule of multisig: always back up your <strong>output descriptor / wallet configuration file</strong> alongside each seed — without all 3 xpubs, 2 seeds alone cannot easily reconstruct the vault.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>2-of-3 multisig eliminates single points of failure for both theft and loss.</li>
+                <li>Always store the output descriptor (all 3 xpubs) alongside every key backup.</li>
+                <li>Reserve multisig for substantial wealth once you are completely fluent in single-sig recovery.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="5.4">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 5.4</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! That fault tolerance is why institutions and large holders love 2-of-3 multisig." data-exp-err="A 2-of-3 quorum survives the loss of any single key.">
+                  <p class="ac-q-prompt">1. In a 2-of-3 multisig vault, what happens if one key is lost in a fire?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Nothing is lost — the remaining 2 keys still meet the 2-of-3 quorum to spend or migrate funds.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">All funds are locked forever.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Only half the funds can be recovered.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! One compromised key alone gives zero spending power." data-exp-err="Any spend requires 2 distinct signatures; 1 stolen key is useless alone.">
+                  <p class="ac-q-prompt">2. In a 2-of-3 multisig vault, what happens if a thief steals 1 of your 3 SATONA coins?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">The thief cannot spend a single satoshi without a second key.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">They can spend 1/3 of your balance.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">They automatically unlock the other two keys.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exactly! Without the descriptor, 2 seeds alone cannot reconstruct the multisig addresses." data-exp-err="Always keep copies of the output descriptor alongside every multisig backup.">
+                  <p class="ac-q-prompt">3. What extra non-secret file MUST be backed up alongside each key in a multisig setup?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">The output descriptor / wallet configuration file containing all 3 public keys (xpubs).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Your exchange invoice.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Your PIN code.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="5.4" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-5-5">Next lesson (5.5) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-5-5" data-lesson-id="5.5">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 5.5 · Estate Planning</span>
+              <span class="ac-lesson-time">6 min read</span>
+            </div>
+            <h2>Inheritance and estate planning</h2>
+            <p>What happens to your self-custodied bitcoin if you are unexpectedly incapacitated? Without a clear plan, your family could lose access forever — yet handing out your seed while alive creates theft risk. The clean solution is a <strong>sealed letter of instructions</strong> (stored with your notary or estate file, containing zero seed words) explaining what wallet you use, where the SATONA brass coin is kept, and how to decode its 11-bit rows using the open BIP39 chart.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>Never write your seed words inside a will or notarized document — keep them physically separate.</li>
+                <li>Leave a clear, jargon-free recovery guide so non-technical heirs know where to find the coin and how to restore.</li>
+                <li>Simplicity beats complexity whenever loved ones may one day execute the recovery.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="5.5">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 5.5</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! Separate the roadmap (instructions) from the key (your SATONA brass coin)." data-exp-err="Probate documents are read by multiple parties — never embed plaintext seed words in them.">
+                  <p class="ac-q-prompt">1. Should you write your 24 seed words directly inside your official will?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">No — wills can become semi-public during probate; keep instructions separate from the physical brass coin.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Yes, it is the safest place.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Yes, and email a copy to everyone.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Zero electronics and open standards ensure effortless multi-decade readability." data-exp-err="Mechanical solid brass + open BIP39 needs no passwords, batteries, or live company.">
+                  <p class="ac-q-prompt">2. What makes SATONA especially reliable for an inheritance plan?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Solid brass outlasts decades with zero batteries, and anyone can decode 11-bit BIP39 with the printed chart.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">It calls your heirs automatically.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">It requires a monthly subscription.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! A calm annual check-up keeps everything rock-solid." data-exp-err="An annual dry-run check ensures locations and instructions remain accurate.">
+                  <p class="ac-q-prompt">3. How often should you review your inheritance & backup protocol?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Roughly once a year (checking coin integrity, locations, and that instructions are still up to date).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Never again once punched.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Every single morning.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="5.5" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-5-6">Next lesson (5.6) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-5-6" data-lesson-id="5.6">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 5.6 · Pragmatism</span>
+              <span class="ac-lesson-time">5 min read</span>
+            </div>
+            <h2>Building your threat model</h2>
+            <p>A <button type="button" class="ac-term" data-term="menace">threat model</button> matches your security architecture to your real life — neither under-protected nor over-engineered into a Rube Goldberg machine that causes you to lock yourself out. Ask four simple questions: How much value am I protecting? Who depends on me? What is my #1 realistic risk (human error, fire, burglary, inheritance)? And what complexity can I reliably maintain for 10 years? Build your custom plan right below!</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>Over-engineering causes more self-inflicted losses than under-engineering.</li>
+                <li>Start with clean single-sig (Hardware Wallet + SATONA brass coin + Recovery Check) before adding passphrases or multisig.</li>
+                <li>Re-evaluate your threat model as your savings or family situation evolves.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="5.6">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 5.6</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! The best architecture is the simplest one that defeats your real threats." data-exp-err="Over-engineering turns human error into your biggest enemy.">
+                  <p class="ac-q-prompt">1. Why can an overly complex setup actually REDUCE your real-world security?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Complexity dramatically increases the risk of human error and locking yourself or your heirs out.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because Bitcoin penalizes complex wallets.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because metal plates stop working.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Master single-sig first, then upgrade only when your wealth genuinely justifies it." data-exp-err="Clean single-sig with solid brass backup is the proven foundation for most savers.">
+                  <p class="ac-q-prompt">2. When is a clean single-sig (Hardware Wallet + SATONA brass coin) the optimal choice?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">For beginners and moderate savings where preventing human error and fire/water loss is the top priority.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Never — everyone must run 5-of-9 multisig on day one.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Only for trading altcoins.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! Scale security progressively as your wealth and fluency grow." data-exp-err="Add advanced layers only once your holdings and technical comfort justify them.">
+                  <p class="ac-q-prompt">3. When does upgrading to a separate passphrase or 2-of-3 multisig make sense?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">When your savings grow substantial and physical theft or single-location disaster becomes a primary concern.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">When you own €50 of Bitcoin.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Before you have ever tested a standard BIP39 recovery.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="5.6" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#constructeur-menace">Build My Threat Model →</a>
+            </div>
+          </article>
+
+          <section class="ac-sim" id="constructeur-menace" data-ac-threat aria-label="Threat Model and Sovereignty Planner">
+            <div class="ac-sim-head">
+              <p class="eyebrow">INTERACTIVE LAB · TIER 5</p>
+              <h2>Threat Model &amp; Sovereignty Planner</h2>
+              <p>Select your 4 real-world parameters to generate a tailored custody architecture and 4-point checklist (100% local).</p>
+            </div>
+
+            <div class="ac-wiz-grid">
+              <div class="ac-wiz-group" data-threat-group="amount">
+                <p class="ac-wiz-lbl">1. Wealth to protect</p>
+                <div class="ac-wiz-pills">
+                  <button type="button" class="ac-wiz-btn" data-threat-val="low" aria-pressed="false">Modest (&lt; €3k)</button>
+                  <button type="button" class="ac-wiz-btn is-active" data-threat-val="mid" aria-pressed="true">Significant (€3k–€50k)</button>
+                  <button type="button" class="ac-wiz-btn" data-threat-val="high" aria-pressed="false">Major (&gt; €50k)</button>
+                </div>
+              </div>
+
+              <div class="ac-wiz-group" data-threat-group="family">
+                <p class="ac-wiz-lbl">2. Household &amp; heirs</p>
+                <div class="ac-wiz-pills">
+                  <button type="button" class="ac-wiz-btn" data-threat-val="solo" aria-pressed="false">Solo</button>
+                  <button type="button" class="ac-wiz-btn is-active" data-threat-val="couple" aria-pressed="true">Couple</button>
+                  <button type="button" class="ac-wiz-btn" data-threat-val="family" aria-pressed="false">Family / heirs</button>
+                </div>
+              </div>
+
+              <div class="ac-wiz-group" data-threat-group="risk">
+                <p class="ac-wiz-lbl">3. Top perceived risk</p>
+                <div class="ac-wiz-pills">
+                  <button type="button" class="ac-wiz-btn is-active" data-threat-val="loss" aria-pressed="true">Human error / loss</button>
+                  <button type="button" class="ac-wiz-btn" data-threat-val="theft" aria-pressed="false">Physical theft</button>
+                  <button type="button" class="ac-wiz-btn" data-threat-val="disaster" aria-pressed="false">Fire / flood</button>
+                  <button type="button" class="ac-wiz-btn" data-threat-val="death" aria-pressed="false">Inheritance</button>
+                </div>
+              </div>
+
+              <div class="ac-wiz-group" data-threat-group="tech">
+                <p class="ac-wiz-lbl">4. Technical fluency</p>
+                <div class="ac-wiz-pills">
+                  <button type="button" class="ac-wiz-btn" data-threat-val="beg" aria-pressed="false">Beginner</button>
+                  <button type="button" class="ac-wiz-btn is-active" data-threat-val="mid" aria-pressed="true">Intermediate</button>
+                  <button type="button" class="ac-wiz-btn" data-threat-val="adv" aria-pressed="false">Advanced</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-wiz-result" aria-live="polite">
+              <span class="ac-wiz-badge" data-threat-resilience></span>
+              <h3 data-threat-title></h3>
+              <p data-threat-summary></p>
+              <ul data-threat-rules></ul>
+            </div>
+          </section>
+
+
+
+          <section class="ac-exam" id="examen-p5" data-ac-exam="p5">
+            <div class="ac-exam-head">
+              <p class="eyebrow">TIER VALIDATION · +150 XP</p>
+              <h2>Tier 5 Exam — Validate Sovereignty Architecture</h2>
+              <p>Answer all 5 questions (4/5 required) to validate Tier 5, earn +150 XP, and advance to the final Tier 6.</p>
+            </div>
+            <div class="ac-q-list">
+              <div class="ac-q-card" data-exam-q data-exp="Separating the passphrase from the 24 words defeats physical theft while preventing memory loss.">
+                <p class="ac-q-prompt">1. Where should a BIP39 passphrase (25th word) be stored?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Backed up physically in a separate location from your 24-word SATONA coin — never relying on memory alone.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Written on a sticky note taped to your SATONA coin.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Inside a public social-media bio.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="An xpub/zpub is strictly read-only — zero signing power.">
+                <p class="ac-q-prompt">2. What does an extended public key (xpub / zpub) allow?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Generating receiving addresses and tracking balances in watch-only mode without spending authority.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Signing outgoing transactions without a hardware wallet.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Changing your 24 recovery words.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Without the output descriptor, 2 seeds alone cannot easily reconstruct the multisig addresses.">
+                <p class="ac-q-prompt">3. In a 2-of-3 multisig vault, what extra information must be backed up alongside each key?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">The output descriptor / wallet configuration containing all 3 xpubs.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Only your hardware wallet’s serial number.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Your bank statement.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Separating clear instructions from the physical brass backup balances safety and inheritability.">
+                <p class="ac-q-prompt">4. What is the safest way to include Bitcoin in an estate/inheritance plan?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Leave clear, jargon-free recovery instructions separately from your solid brass SATONA coin (never writing the seed inside the will).</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Write all 24 words directly in a public will.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Tell nobody anything and hope they guess.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Simplicity + solid metal backup defeats both attackers and self-inflicted mistakes.">
+                <p class="ac-q-prompt">5. What is the #1 rule of pragmatic threat modeling?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Keep your architecture as simple as possible while defending against your real-world risks.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Add every advanced feature immediately regardless of experience.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Leave everything on an exchange forever.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+            </div>
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" class="btn-gold" data-exam-submit>Submit Tier 5 Exam</button>
+              <a class="btn-glass" href="academy-palier-6.html">Tier 6 — Markets & Trading →</a>
+              <a class="btn-glass" href="academy.html">Back to Academy Hub</a>
+            </div>
+            <div class="ac-exam-result" data-exam-result aria-live="polite"></div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ac-glossary-pop" data-ac-glossary-pop role="dialog" aria-label="Term definition">
+    <div class="ac-glossary-pop-head">
+      <span class="ac-glossary-pop-title" data-pop-title>Term</span>
+      <button type="button" class="ac-glossary-pop-close" data-pop-close aria-label="Close">✕</button>
+    </div>
+    <p data-pop-body></p>
+  </div>
+
+  <!-- ==================== UNIFIED FOOTER (EN) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Solid brass BIP39 recovery backup. Engineered offline in Europe to outlast fire, water, and decades.</p>
+        </div>
+
+        <nav aria-label="Explore">
+          <h2>EXPLORE</h2>
+          <a href="index.html">Home</a>
+          <a href="howitworks.html">How it works</a>
+          <a href="product.html">The Kit</a>
+          <a href="academy.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Tools and security">
+          <h2>TOOLS &amp; SECURITY</h2>
+          <a href="bip39.html">BIP39 Wordlist</a>
+          <a href="binary.html">Binary Code</a>
+          <a href="visualizer.html">Visualizer</a>
+          <a href="security.html">Security</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>NEED HELP?</h2>
+          <p style="margin:0;">Questions about your kit, punching, or order?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Download BIP39 PDF</a>
+        </div>
+
+        <nav aria-label="Legal information">
+          <h2>LEGAL</h2>
+          <a href="legal.html">Legal notice</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of sale</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. All rights reserved. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Language">
+          <a href="./academy-palier-5.html" lang="en" data-lang-choice="en" aria-current="true">EN</a>
+          <a href="fr/academy-palier-5.html" lang="fr" data-lang-choice="fr">FR</a>
+          <a href="de/academy-palier-5.html" lang="de" data-lang-choice="de">DE</a>
+          <a href="it/academy-palier-5.html" lang="it" data-lang-choice="it">IT</a>
+          <a href="es/academy-palier-5.html" lang="es" data-lang-choice="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/accueil-v3/i18n/en.js"></script>
+  <script src="assets/accueil-v3/v3.js"></script>
+  <script src="assets/accueil-v3/academy-v3.js"></script>
+  <script defer src="assets/accueil-v3/lang-detect.js"></script>
+</body>
+</html>
