@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works — Interactive SATONA Punching Guide</title>
+  <meta name="description" content="Step-by-step interactive guide to punching your 12- or 24-word BIP39 recovery phrase in 11-bit binary onto your solid brass SATONA coin.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="assets/accueil-v3/howitworks.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · EN) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Home">
+        <img src="assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Primary navigation">
+        <a href="test-accueil-v3.html">Home</a>
+        <a href="test-howitworks-v3.html" aria-current="page">How it works</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html">Security</a>
+        <a href="test-product-v3.html">The Kit</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy" href="test-academy-v3.html">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Language">
+        <a href="./test-howitworks-v3.html" lang="en" aria-current="true">EN</a>
+        <a href="fr/test-howitworks-v3.html" lang="fr">FR</a>
+        <a href="de/test-howitworks-v3.html" lang="de">DE</a>
+        <a href="it/test-howitworks-v3.html" lang="it">IT</a>
+        <a href="es/test-howitworks-v3.html" lang="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Order</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Open menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html">Home</a>
+    <a href="test-howitworks-v3.html" aria-current="page">How it works</a>
+    <a href="test-bip39-v3.html">BIP39</a>
+    <a href="test-security-v3.html">Security</a>
+    <a href="test-product-v3.html">The Kit</a>
+    <a href="test-faq-v3.html">FAQ</a>
+    <a href="test-academy-v3.html" class="text-gold">SATONA ACADEMY</a>
+  </div>
+
+  <main>
+    <section class="hiw-hero">
+      <div class="hiw-hero-bg" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/07_kit_produit_mobile.svg">
+          <img src="assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="">
+        </picture>
+      </div>
+      <div class="v3-container">
+        <div class="hiw-hero-inner">
+          <p class="eyebrow">User Guide · Genesis Edition</p>
+          <h1>Your backup in&nbsp;4&nbsp;steps.</h1>
+          <p class="hiw-hero-lead">Welcome to your SATONA kit. In minutes, punch your BIP39 recovery phrase in 11-bit binary into solid brass — no screen, no battery, 100% offline.</p>
+          <div class="hiw-hero-actions">
+            <button class="btn-gold" type="button" data-hiw-video="assets/media/satonagenesisFR.mp4" data-hiw-poster="assets/media/satonagenesisFR-poster.jpg" data-hiw-title="SATONA Genesis Edition Video Guide"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Watch video guide (2 min 25)</button>
+            <a class="btn-glass" href="assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Download BIP39 List (PDF)</a>
+          </div>
+          <div class="hiw-hero-meta">
+            <span>24 words · Front 1–12 &amp; Back 13–24</span>
+            <span>11-bit binary code (0000–2047)</span>
+            <span>100% local tools</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hiw-safety-wrap">
+      <div class="v3-container">
+        <aside class="hiw-safety-card" aria-label="Golden security rule">
+          <div class="hiw-safety-top">
+            <div>
+              <span class="hiw-safety-badge">Golden Rule · Before You Begin</span>
+              <h2>Never enter your complete phrase online.</h2>
+              <p>Your recovery phrase grants full access to your funds. While this guide and simulator run 100% locally in your browser, as a matter of strict security hygiene, never type your real 12 or 24 words on an Internet-connected device.</p>
+            </div>
+          </div>
+          <div class="hiw-safety-rules">
+            <div class="hiw-safety-rule">
+              <strong>1. Work offline</strong>
+              Download the binary BIP39 PDF or switch your device to airplane mode before handling your real words.
+            </div>
+            <div class="hiw-safety-rule">
+              <strong>2. One practice word at a time</strong>
+              Use the simulator below with demo words to master Front/Back layout before striking metal.
+            </div>
+            <div class="hiw-safety-rule">
+              <strong>3. Zero photos, zero cameras</strong>
+              Never photograph your punched coin and work away from cameras and prying eyes.
+            </div>
+          </div>
+          <div class="hiw-safety-actions">
+            <a class="btn-gold btn-sm" href="assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Download offline BIP39 PDF</a>
+            <a class="btn-glass btn-sm" href="test-security-v3.html">Read full Security guide</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section class="hiw-section" id="coffret">
+      <div class="v3-container">
+        <div class="hiw-section-head">
+          <p class="eyebrow">Kit Check</p>
+          <h2>Everything is ready inside your box.</h2>
+          <p>Before you start punching, check the 3 core components of your Genesis Edition kit on a flat, rigid surface.</p>
+        </div>
+
+        <div class="hiw-kit-grid">
+          <div class="hiw-visual-frame">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/07_kit_produit_mobile.svg">
+              <img src="assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="Contents of the SATONA Genesis Edition kit" loading="lazy">
+            </picture>
+          </div>
+
+          <div class="hiw-checklist-card">
+            <div class="hiw-checklist-head">
+              <span class="hiw-checklist-title">Genesis Kit Checklist</span>
+              <span class="hiw-checklist-count" id="kitCheckCount">0 / 3 verified</span>
+            </div>
+            <ul class="hiw-checklist">
+              <li>
+                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
+                  <span class="hiw-check-box" aria-hidden="true">✓</span>
+                  <span class="hiw-check-text"><strong>The solid brass coin</strong><span>Ø 40 × 3 mm · Front engraved 1–12 &amp; Back engraved 13–24 ("Seed Never Dies")</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
+                  <span class="hiw-check-box" aria-hidden="true">✓</span>
+                  <span class="hiw-check-text"><strong>The automatic steel punch</strong><span>Knurled body with mechanical spring percussion — no hammer or battery</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="hiw-check-item" data-kit-check aria-pressed="false">
+                  <span class="hiw-check-box" aria-hidden="true">✓</span>
+                  <span class="hiw-check-text"><strong>Two hardened steel tips</strong><span>Interchangeable (1 main tip + 1 spare tip)</span></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hiw-section" id="etape-1">
+      <div class="v3-container">
+        <div class="hiw-section-head">
+          <p class="eyebrow">Step 01 · Convert &amp; Visualize</p>
+          <h2>Simulate your punching on the real coin.</h2>
+          <p>Each BIP39 word (from <span class="mono text-gold">0000</span> to <span class="mono text-gold">2047</span>) maps to a unique 11-bit sequence (<span class="mono">0</span> = blank cell, <span class="mono">1</span> = punched cell), read clockwise from the engraved word number across 4 concentric rings.</p>
+        </div>
+
+        <div class="hiw-concept-box">
+          <div class="hiw-concept-tag">The principle in 10 seconds</div>
+          <p><strong>You never engrave the plaintext word onto brass</strong> — only its position in the official BIP39 wordlist (<span class="mono text-gold">0</span> to <span class="mono text-gold">2047</span>), written in 11-bit binary (<span class="mono text-gold">1</span> = punched cell, <span class="mono">0</span> = blank cell). The tools below help you visualize the layout at a glance, yet <strong>the standard is 100% open and self-contained</strong>: once understood, anyone can convert or decode words by hand with no tool and no reliance on SATONA.</p>
+        </div>
+
+        <div class="hiw-sim-shell">
+          <div class="hiw-sim-controls">
+            <div class="hiw-face-tabs" role="tablist" aria-label="Coin side">
+              <button type="button" class="hiw-face-tab is-active" data-face-btn="recto" role="tab">
+                FRONT Side
+                <span>Words 1 to 12 · SATONA Logo</span>
+              </button>
+              <button type="button" class="hiw-face-tab" data-face-btn="verso" role="tab">
+                BACK Side
+                <span>Words 13 to 24 · Seed Never Dies</span>
+              </button>
+            </div>
+
+            <div>
+              <div class="hiw-slot-header">
+                <span class="hiw-field-label">Word slot (1 to 24)</span>
+                <div class="hiw-slot-nav">
+                  <button type="button" class="hiw-icon-btn" id="hiwPrevSlot" aria-label="Previous word">‹</button>
+                  <button type="button" class="hiw-icon-btn" id="hiwNextSlot" aria-label="Next word">›</button>
+                </div>
+              </div>
+              <div class="hiw-slot-grid" id="hiwSlotGrid"></div>
+            </div>
+
+            <div class="hiw-word-box">
+              <label class="hiw-field-label" for="hiwWordInput" style="display:block;margin-bottom:8px;">Practice BIP39 word (100% local)</label>
+              <div class="hiw-word-input-row" style="position:relative;">
+                <input type="text" id="hiwWordInput" class="hiw-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="e.g. satoshi, abandon, zoo…">
+                <div class="hiw-suggest" id="hiwSuggest" hidden></div>
+              </div>
+              <div class="hiw-quick-words">
+                <button type="button" class="hiw-chip" data-demo-word="abandon">abandon #0000</button>
+                <button type="button" class="hiw-chip" data-demo-word="satoshi">satoshi #1531</button>
+                <button type="button" class="hiw-chip" data-demo-word="zoo">zoo #2047</button>
+                <button type="button" class="hiw-chip" id="hiwRandomWord">Random word</button>
+              </div>
+            </div>
+
+            <div class="hiw-readout" aria-live="polite">
+              <div class="hiw-readout-top">
+                <div class="hiw-readout-word" id="hiwReadoutWord"><small>#1531</small>satoshi</div>
+                <div class="hiw-readout-meta" id="hiwReadoutMeta">Slot <strong>#1</strong> · Front · Ring 1</div>
+              </div>
+              <div class="hiw-strip" id="hiwReadoutStrip"></div>
+              <div class="hiw-readout-foot">
+                <span>Clockwise read: bit 1 (1024) → bit 11 (1)</span>
+                <span class="hiw-punch-count" id="hiwPunchCount">10 cells to punch</span>
+              </div>
+            </div>
+
+            <div class="hiw-sim-actions-row">
+              <button type="button" class="btn-glass btn-sm" id="hiwFlipBtn">↺ Flip coin</button>
+              <button type="button" class="btn-glass btn-sm" id="hiwResetCoin">Clear coin</button>
+            </div>
+          </div>
+
+          <div class="hiw-coin-stage">
+            <div class="hiw-coin-scene">
+              <div class="hiw-coin-card" id="hiwCoinCard">
+                <div class="hiw-coin-face hiw-coin-face--recto">
+                  <img class="hiw-coin-img" src="assets/accueil-v3/img/coin_recto_sim.svg" alt="SATONA coin Front side — words 1 to 12">
+                  <svg class="hiw-coin-overlay" id="coinOverlayRecto" viewBox="0 0 1000 1000" aria-label="Interactive Front punching overlay"></svg>
+                </div>
+                <div class="hiw-coin-face hiw-coin-face--verso">
+                  <img class="hiw-coin-img" src="assets/accueil-v3/img/coin_verso_sim.svg" alt="SATONA coin Back side — words 13 to 24">
+                  <svg class="hiw-coin-overlay" id="coinOverlayVerso" viewBox="0 0 1000 1000" aria-label="Interactive Back punching overlay"></svg>
+                </div>
+              </div>
+            </div>
+            <div class="hiw-coin-caption">
+              <span class="hiw-coin-face-label" id="hiwFaceCaption">Active side: <strong>FRONT · Words 1 to 12</strong></span>
+              <span class="hiw-coin-face-label">Click directly on any ring</span>
+            </div>
+          </div>
+        </div>
+
+        <details class="hiw-bip-drawer">
+          <summary>Explore the full BIP39 wordlist (0000 → 2047 · 2,048 official words)</summary>
+          <div class="hiw-bip-drawer-body">
+            <div class="hiw-bip-toolbar">
+              <input type="search" id="hiwBipSearch" class="hiw-input" placeholder="Filter by word or index (e.g. 1534, bitcoin…)">
+              <span class="mono" style="font-size:0.75rem;color:var(--steel);" id="hiwBipCount"></span>
+            </div>
+            <div class="hiw-bip-list" id="hiwBipList"></div>
+            <div class="hiw-safety-actions" style="margin-top:16px;">
+              <a class="btn-gold btn-sm" href="assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Download BIP39 PDF</a>
+              <a class="btn-glass btn-sm" href="test-bip39-v3.html">Understand the BIP39 standard</a>
+              <a class="btn-glass btn-sm" href="test-binary-v3.html">Binary code guide</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="hiw-section" id="etape-2">
+      <div class="v3-container">
+        <div class="hiw-split">
+          <div class="hiw-visual-frame">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/05_poincon_mobile.svg">
+              <img src="assets/accueil-v3/img/05_poincon_desktop.svg" alt="Knurled steel SATONA automatic punch" loading="lazy">
+            </picture>
+          </div>
+          <div>
+            <p class="eyebrow">Step 02 · Assembly</p>
+            <h2 style="font-family:var(--font-serif);font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:500;line-height:1.08;margin:0 0 18px;">Assemble your automatic punch.</h2>
+            <ul class="hiw-step-list">
+              <li>
+                <span class="hiw-step-num">1</span>
+                <div>
+                  <strong>Unscrew the lower nose cap</strong>
+                  <p>Gently unscrew the lower collar from the knurled steel body to expose the tip seat.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hiw-step-num">2</span>
+                <div>
+                  <strong>Insert one hardened steel tip</strong>
+                  <p>Place one of the two included tips inside. Keep the spare tip safely stored in your magnetic box.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hiw-step-num">3</span>
+                <div>
+                  <strong>Tighten firmly by hand</strong>
+                  <p>Your tool is ready: percussion is 100% mechanical, requiring neither hammer nor power.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="hiw-step-actions">
+              <button type="button" class="btn-gold" data-hiw-b64video="poincon" data-hiw-title="3D Animation — Punch Assembly"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Watch 3D assembly animation</button>
+              <button type="button" class="btn-glass" data-hiw-schema>View assembly diagram</button>
+            </div>
+            <details class="hiw-sav-note">
+              <summary>Need help with the punch mechanism?</summary>
+              <p>The automatic punch is a precision mechanical instrument: if the trigger ever feels stiff or irregular, simply <strong>unscrewing and reassembling</strong> the nose cap usually resolves it immediately. If your punch remains faulty, email our support team at <a href="mailto:contact@satona.fr?subject=Support%20-%20SATONA%20Genesis%20Punch">contact@satona.fr</a> so we can ship a replacement promptly.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hiw-section" id="etape-3">
+      <div class="v3-container">
+        <div class="hiw-split is-reverse">
+          <div class="hiw-visual-frame">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/06_percussion_mobile.svg">
+              <img src="assets/accueil-v3/img/06_percussion_desktop.svg" alt="Precision percussion on the solid brass SATONA coin" loading="lazy">
+            </picture>
+          </div>
+          <div>
+            <p class="eyebrow">Step 03 · Mechanical Punching</p>
+            <h2 style="font-family:var(--font-serif);font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:500;line-height:1.08;margin:0 0 18px;">Punch the&nbsp;<span class="mono text-gold">1</span>s. Leave the&nbsp;<span class="mono">0</span>s&nbsp;blank.</h2>
+            <ul class="hiw-step-list">
+              <li>
+                <span class="hiw-step-num">1</span>
+                <div>
+                  <strong>Place the coin on a rigid surface</strong>
+                  <p>Work on a flat, hard desk, one word at a time, moving clockwise from the engraved number (1–12 Front, 13–24 Back).</p>
+                </div>
+              </li>
+              <li>
+                <span class="hiw-step-num">2</span>
+                <div>
+                  <strong>Hold the tip strictly vertical</strong>
+                  <p>Each engraved square features a subtle center mark so the hardened tip seats naturally before you press.</p>
+                </div>
+              </li>
+              <li>
+                <span class="hiw-step-num">3</span>
+                <div>
+                  <strong>Press until it clicks — up to 8 strikes per cell</strong>
+                  <p>Repeat on each <span class="mono text-gold">1</span> cell until you form a crisp, deep dimple legible even by touch. Never strike <span class="mono">0</span> cells.</p>
+                </div>
+              </li>
+            </ul>
+            <button type="button" class="btn-gold" data-hiw-b64video="percussion" data-hiw-title="3D Demo — Progressive Percussion (1 to 8 strikes)"><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Watch punching demo (1 → 8)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hiw-section" id="etape-4">
+      <div class="v3-container">
+        <div class="hiw-section-head">
+          <p class="eyebrow">Step 04 · Audit &amp; Decode</p>
+          <h2>Verify your punching without ever typing your seed.</h2>
+          <p>To audit a word you just punched — or see how to restore your coin 20 years from now — simply tap the punched cells below to decode the matching BIP39 word.</p>
+        </div>
+
+        <div class="hiw-verify-grid">
+          <div class="hiw-decoder-card">
+            <h3>Reverse Decoder: 11 Cells → Word</h3>
+            <p>Click the punched cells (<span class="mono text-gold">1</span>) clockwise to confirm the exact BIP39 word struck into your coin.</p>
+            <div class="hiw-toggle-strip" id="hiwToggleStrip"></div>
+            <div class="hiw-decoder-result" aria-live="polite">
+              <div>
+                <div class="hiw-field-label" style="margin-bottom:4px;">Decoded BIP39 word</div>
+                <div class="hiw-decoder-word" id="hiwDecoderWord">abandon</div>
+              </div>
+              <div class="hiw-decoder-bits" id="hiwDecoderBits">#0000 · 00000000000</div>
+            </div>
+            <div class="hiw-safety-actions">
+              <button type="button" class="btn-glass btn-sm" id="hiwDecoderReset">Reset all 11 cells</button>
+              <a class="btn-glass btn-sm" href="test-visualizer-v3.html">Open full 24-word visualizer</a>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow" style="margin-bottom:14px;">Quick Troubleshooting</p>
+            <div class="hiw-faq-list">
+              <details class="hiw-faq-item" open>
+                <summary>I accidentally punched a 0 cell — what should I do?</summary>
+                <p>Never attempt to file down, fill, or patch a dimple on your coin: an ambiguous backup puts your funds at risk. Audit the entire word immediately; if any doubt remains, start fresh on a blank coin or verify a full recovery check before transferring significant funds.</p>
+              </details>
+              <details class="hiw-faq-item">
+                <summary>My punch mark looks too shallow</summary>
+                <p>The punch is calibrated for up to 8 consecutive strikes in the same cell. Keep the tool strictly perpendicular to the coin on a rigid surface, and switch to the spare hardened tip if needed.</p>
+              </details>
+              <details class="hiw-faq-item">
+                <summary>How do I read my coin 20 years from now without Internet?</summary>
+                <p>Read each word’s 11 bits clockwise (1 = punched, 0 = blank). Add the powers of two (1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1) to get a number between 0 and 2047, then match it in any standard English BIP39 list (0 = abandon, 2047 = zoo).</p>
+              </details>
+              <details class="hiw-faq-item">
+                <summary>My phrase has only 12 words — what about the Back side?</summary>
+                <p>Simply punch words 1 to 12 on the Front side and leave the Back side blank. You can keep it untouched or reserve it for a future backup.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hiw-closing" id="securite">
+      <div class="hiw-closing-bg" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/08_cloture_mobile.svg">
+          <img src="assets/accueil-v3/img/08_cloture_desktop.svg" alt="Closed SATONA Genesis Edition magnetic box" loading="lazy">
+        </picture>
+      </div>
+      <div class="v3-container">
+        <div class="hiw-closing-inner">
+          <p class="eyebrow">Protection &amp; Custody</p>
+          <h2>Seed Never Dies.</h2>
+          <p>Once all 12 or 24 words are audited, store your coin in a discreet, secure spot known only to those you trust. Destroy any paper drafts and sharpen your self-custody habits inside SATONA Academy.</p>
+          <div class="hiw-hero-actions">
+            <a class="btn-gold" href="test-security-v3.html">Security Best Practices</a>
+            <a class="btn-glass" href="test-academy-v3.html">Explore SATONA Academy</a>
+            <a class="btn-glass" href="test-accueil-v3.html">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="v3-vmodal" id="hiwVideoModal" role="dialog" aria-modal="true" aria-label="SATONA Video" hidden>
+    <div class="v3-vmodal-backdrop" data-v3-vclose></div>
+    <div class="v3-vmodal-frame">
+      <button class="v3-vmodal-close" type="button" data-v3-vclose aria-label="Close video">×</button>
+      <video class="v3-vmodal-video" controls playsinline preload="none" poster="assets/media/satonagenesisFR-poster.jpg">
+        <source src="assets/media/satonagenesisFR.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <div class="v3-vmodal" id="hiwSchemaModal" role="dialog" aria-modal="true" aria-label="SATONA Punch Assembly Diagram" hidden>
+    <div class="v3-vmodal-backdrop" data-sclose></div>
+    <div class="hiw-img-modal-frame">
+      <button class="v3-vmodal-close" type="button" data-sclose aria-label="Close diagram">×</button>
+      <img src="assets/images/schema.png" alt="SATONA automatic punch assembly diagram">
+    </div>
+  </div>
+
+  <!-- ==================== UNIFIED FOOTER (EN) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Solid brass BIP39 recovery backup. Engineered offline in Europe to outlast fire, water, and decades.</p>
+        </div>
+        <nav aria-label="Explore">
+          <h2>EXPLORE</h2>
+          <a href="test-accueil-v3.html">Home</a>
+          <a href="test-howitworks-v3.html">How it works</a>
+          <a href="test-product-v3.html">The Kit</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+        <nav aria-label="Tools and security">
+          <h2>TOOLS &amp; SECURITY</h2>
+          <a href="test-bip39-v3.html">BIP39 Wordlist</a>
+          <a href="test-binary-v3.html">Binary Code</a>
+          <a href="test-visualizer-v3.html">Visualizer</a>
+          <a href="test-security-v3.html">Security</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+        <div class="v3-footer-support">
+          <h2>NEED HELP?</h2>
+          <p style="margin:0;">Questions about your kit, punching, or order?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Download BIP39 PDF</a>
+        </div>
+        <nav aria-label="Legal information">
+          <h2>LEGAL</h2>
+          <a href="test-legal-v3.html">Legal notice</a>
+          <a href="test-privacy-v3.html">Privacy policy</a>
+          <a href="test-terms-v3.html">Terms of sale</a>
+        </nav>
+      </div>
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. All rights reserved. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Language">
+          <a href="./test-howitworks-v3.html" lang="en" aria-current="true">EN</a>
+          <a href="fr/test-howitworks-v3.html" lang="fr">FR</a>
+          <a href="de/test-howitworks-v3.html" lang="de">DE</a>
+          <a href="it/test-howitworks-v3.html" lang="it">IT</a>
+          <a href="es/test-howitworks-v3.html" lang="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/accueil-v3/i18n/en.js"></script>
+  <script src="assets/accueil-v3/bip39-words.js"></script>
+  <script src="assets/accueil-v3/howitworks.js"></script>
+</body>
+</html>
