@@ -1833,3 +1833,363 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+
+/* ==================== LOT 3 WORKSHOPS (PALIERS 3, 4, 5) ==================== */
+
+/* --- Palier 3: Mini-labo 11 bits BIP39 --- */
+.ac-lab11-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+.ac-lab11-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold, #c9a96e);
+  margin-bottom: 6px;
+}
+.ac-lab11-input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ac-lab11-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(5, 6, 8, 0.75);
+  color: var(--ivory);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+.ac-lab11-input:focus {
+  outline: none;
+  border-color: var(--gold, #c9a96e);
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.18);
+}
+.ac-lab11-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.ac-lab11-preset {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ivory-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.ac-lab11-preset:hover,
+.ac-lab11-preset.is-active {
+  border-color: var(--gold, #c9a96e);
+  background: rgba(201, 169, 110, 0.18);
+  color: var(--ivory);
+}
+.ac-lab11-bits-wrap {
+  margin-bottom: 18px;
+}
+.ac-lab11-bits-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 6px;
+}
+.ac-lab11-bit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 4px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 169, 110, 0.25);
+  background: linear-gradient(160deg, rgba(22, 24, 30, 0.95), rgba(10, 11, 15, 0.95));
+  color: var(--ivory-soft);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.ac-lab11-bit:hover {
+  border-color: rgba(201, 169, 110, 0.7);
+  transform: translateY(-2px);
+}
+.ac-lab11-bit-weight {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--steel);
+}
+.ac-lab11-bit-hole {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 169, 110, 0.32);
+  background: rgba(201, 169, 110, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.ac-lab11-bit.is-on {
+  border-color: var(--gold, #c9a96e);
+  background: linear-gradient(160deg, rgba(201, 169, 110, 0.26), rgba(112, 86, 44, 0.24));
+  color: var(--ivory);
+}
+.ac-lab11-bit.is-on .ac-lab11-bit-weight {
+  color: var(--gold-bright, #e3c893);
+  font-weight: 600;
+}
+.ac-lab11-bit.is-on .ac-lab11-bit-hole {
+  border-color: var(--gold, #c9a96e);
+  background: radial-gradient(circle at 40% 35%, #2a2112 0%, #090704 65%, #c9a96e 100%);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 8px rgba(201, 169, 110, 0.35);
+}
+.ac-lab11-bit.is-on .ac-lab11-bit-hole::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 0%, #4b391e 75%, #d6b67a 100%);
+}
+.ac-lab11-bit-val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.ac-lab11-out {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ac-lab11-stat {
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.34);
+}
+.ac-lab11-stat span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 5px;
+}
+.ac-lab11-stat strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--gold-bright, #e3c893);
+  word-break: break-all;
+}
+.ac-lab11-sum {
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: rgba(201, 169, 110, 0.08);
+  border: 1px solid rgba(201, 169, 110, 0.25);
+  color: var(--ivory-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.ac-lab11-sum code {
+  font-family: var(--font-mono);
+  color: var(--gold-bright, #e3c893);
+}
+.ac-lab11-brass-strip {
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #5c4724 0%, #9b7a42 30%, #c9a96e 55%, #846532 82%, #4a381b 100%);
+  border: 1px solid rgba(239, 217, 171, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 220, 0.45), 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.ac-lab11-brass-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #191207;
+}
+.ac-lab11-brass-cells {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.ac-lab11-brass-cell {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid rgba(25, 18, 7, 0.55);
+  background: rgba(255, 244, 214, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ac-lab11-brass-cell.is-punched::after {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #3d2e14 0%, #140d04 65%, #000 100%);
+  box-shadow: 0 1px 1px rgba(255, 245, 220, 0.55);
+}
+
+/* --- Palier 4: Crash-test de sauvegarde --- */
+.ac-crash-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.ac-crash-pill {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ivory-soft);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.ac-crash-pill:hover {
+  border-color: rgba(201, 169, 110, 0.55);
+  color: var(--ivory);
+}
+.ac-crash-pill.is-active {
+  background: rgba(201, 169, 110, 0.2);
+  border-color: var(--gold, #c9a96e);
+  color: var(--ivory);
+  font-weight: 600;
+}
+.ac-crash-banner {
+  border-radius: 14px;
+  padding: 14px 18px;
+  border: 1px solid rgba(201, 169, 110, 0.28);
+  background: rgba(201, 169, 110, 0.08);
+  margin-bottom: 16px;
+}
+.ac-crash-banner strong {
+  display: block;
+  color: var(--ivory);
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+}
+.ac-crash-banner p {
+  margin: 0;
+  color: var(--ivory-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.ac-crash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.ac-crash-card {
+  border-radius: 14px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(6, 7, 10, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ac-crash-card.is-satona {
+  border-color: rgba(201, 169, 110, 0.48);
+  background: linear-gradient(155deg, rgba(201, 169, 110, 0.11), rgba(8, 10, 14, 0.92));
+}
+.ac-crash-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ac-crash-card-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--ivory);
+}
+.ac-crash-verdict {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.ac-crash-verdict.is-ok {
+  background: rgba(114, 214, 156, 0.16);
+  border: 1px solid rgba(114, 214, 156, 0.42);
+  color: #9be8bc;
+}
+.ac-crash-verdict.is-warn {
+  background: rgba(242, 193, 94, 0.16);
+  border: 1px solid rgba(242, 193, 94, 0.42);
+  color: #f7d288;
+}
+.ac-crash-verdict.is-fail {
+  background: rgba(235, 106, 106, 0.16);
+  border: 1px solid rgba(235, 106, 106, 0.42);
+  color: #ffb4b4;
+}
+.ac-crash-card p {
+  margin: 0;
+  color: var(--ivory-soft);
+  font-size: 0.87rem;
+  line-height: 1.52;
+}
+
+/* --- Palier 5: Constructeur de modèle de menace --- */
+.ac-threat-note {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  color: var(--steel);
+  line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+  .ac-lab11-controls {
+    grid-template-columns: 1fr;
+  }
+  .ac-lab11-bits-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .ac-lab11-out {
+    grid-template-columns: 1fr;
+  }
+  .ac-lab11-brass-cells {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .ac-lab11-brass-cell {
+    width: 19px;
+    height: 19px;
+  }
+  .ac-crash-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -141,6 +141,54 @@
     'hardware-wallet': {
       title: 'Hardware wallet',
       def: 'Petit appareil électronique dédié (ex. Ledger, Trezor, BitBox02) qui garde vos clés privées isolées hors ligne et signe vos transactions en toute sécurité.'
+    },
+    entropie: {
+      title: 'Entropie cryptographique',
+      def: 'Quantité de hasard pur utilisée pour générer une seed phrase : 128 bits pour 12 mots, 256 bits pour 24 mots. Un vrai hasard imprévisible rend toute devinette impossible.'
+    },
+    bip39: {
+      title: 'Standard BIP39',
+      def: 'Bitcoin Improvement Proposal 39 : norme ouverte qui traduit une suite de bits aléatoires en 12 ou 24 mots issus d’une liste officielle de 2 048 mots anglais.'
+    },
+    checksum: {
+      title: 'Checksum (somme de contrôle)',
+      def: 'Empreinte SHA-256 de 4 bits (12 mots) ou 8 bits (24 mots) intégrée dans le dernier mot d’une seed BIP39. Elle permet au wallet de détecter immédiatement une erreur de saisie ou d’ordre.'
+    },
+    binaire: {
+      title: 'Codage binaire 11 bits',
+      def: 'Représentation d’un index BIP39 (0 à 2 047) par 11 bits de poids 1024 à 1 (2¹¹ = 2 048). C’est le principe exact utilisé sur la pièce SATONA : chaque bit à 1 est poinçonné.'
+    },
+    laiton: {
+      title: 'Laiton massif (SATONA)',
+      def: 'Alliage métallique dense et résistant à la corrosion (pièce SATONA Ø 40 mm × 3 mm, 31 g, point de fusion ≈ 930 °C, résistance à l’écrasement ≈ 100 MPa).'
+    },
+    phishing: {
+      title: 'Phishing (hameçonnage)',
+      def: 'Arnaque qui imite un site, un e-mail ou un faux support technique pour vous soutirer votre seed phrase. Aucun support légitime ne demandera jamais vos 12 ou 24 mots.'
+    },
+    passphrase: {
+      title: 'Passphrase BIP39 (« 25e mot »)',
+      def: 'Chaîne secrète optionnelle combinée à votre seed phrase pour dériver un portefeuille caché totalement distinct. Puissante contre le vol physique, mais fatale si elle est oubliée.'
+    },
+    bip32: {
+      title: 'BIP32 (wallet HD)',
+      def: 'Standard de dérivation hiérarchique déterministe (Hierarchical Deterministic) : une seule seed phrase engendre une arborescence reproductible de milliards de clés et d’adresses.'
+    },
+    bip44: {
+      title: 'BIP44 / Chemin de dérivation',
+      def: 'Convention de classement des comptes (ex. m/84\'/0\'/0\'/0/0 pour Bitcoin SegWit natif) qui permet à deux wallets différents de retrouver exactement les mêmes adresses à partir de la même seed.'
+    },
+    multisig: {
+      title: 'Multisig (signature multiple)',
+      def: 'Architecture exigeant M signatures sur N clés (ex. 2-sur-3) pour dépenser des fonds. Élimine le point de défaillance unique : une clé perdue ou volée seule ne compromet plus l’épargne.'
+    },
+    xpub: {
+      title: 'Clé publique étendue (xpub / zpub)',
+      def: 'Clé dérivée permettant de générer de nouvelles adresses de réception et de suivre son solde en lecture seule (watch-only), sans jamais pouvoir signer une dépense.'
+    },
+    menace: {
+      title: 'Modèle de menace',
+      def: 'Analyse pragmatique des risques réels qui pèsent sur votre épargne (erreur personnelle, incendie, vol, décès) afin d’adapter la sécurité sans tomber dans la sur-complexité.'
     }
   };
 
@@ -582,10 +630,34 @@
             p2: {
               rank: 'Gardien',
               summary: 'Vous savez exactement où se trouvent vos bitcoins, pourquoi le contrôle des clés est décisif et comment un hardware wallet protège vos signatures hors ligne.',
+              nextHref: 'test-academy-palier-3-v3.html',
+              nextLabel: 'Passer au Palier 3 — Seed & BIP39 →',
+              altHref: 'test-academy-v3.html',
+              altLabel: 'Voir mon rang sur le Hub'
+            },
+            p3: {
+              rank: 'Inaltérable',
+              summary: 'Vous maîtrisez le standard BIP39 de bout en bout : entropie 128/256 bits, liste de 2 048 mots, codage binaire 11 bits, checksum et restauration hors ligne.',
+              nextHref: 'test-academy-palier-4-v3.html',
+              nextLabel: 'Passer au Palier 4 — Protéger ses cryptos →',
+              altHref: 'test-visualizer-v3.html',
+              altLabel: 'Tester le Visualiseur 24 mots'
+            },
+            p4: {
+              rank: 'Souverain',
+              summary: 'Vous savez protéger durablement votre sauvegarde contre le feu, l’eau, le temps et le phishing, et organiser un stockage physique discret et résilient.',
+              nextHref: 'test-academy-palier-5-v3.html',
+              nextLabel: 'Passer au Palier 5 — Souveraineté & Architecture →',
+              altHref: 'test-product-v3.html',
+              altLabel: 'Découvrir le coffret SATONA'
+            },
+            p5: {
+              rank: 'Trader averti',
+              summary: 'Vous maîtrisez les architectures avancées de souveraineté : passphrase, BIP32/BIP44, multisig 2-sur-3, protocole de transmission et modèle de menace sur mesure.',
               nextHref: 'test-academy-v3.html',
-              nextLabel: 'Retour au Hub Academy (Palier 3 bientôt)',
+              nextLabel: 'Retour au Hub Academy (Palier 6 Trading bientôt)',
               altHref: 'test-security-v3.html',
-              altLabel: 'Consulter le guide Sécurité'
+              altLabel: 'Revoir la checklist Sécurité'
             }
           };
           var meta = EXAM_META[examId] || EXAM_META.p0;
@@ -1032,6 +1104,381 @@
       });
 
       renderWiz();
+    }
+
+    // ==================== PALIER 3: MINI-LABO 11 BITS BIP39 ====================
+    var lab11 = document.querySelector('[data-ac-lab11]');
+    if (lab11) {
+      var WEIGHTS = [1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1];
+      var words = Array.isArray(window.SATONA_BIP39_WORDS) ? window.SATONA_BIP39_WORDS : [];
+      var currentIndex = 1531; // "satoshi" (#1531)
+
+      var inputEl = lab11.querySelector('[data-lab11-input]');
+      var feedbackEl = lab11.querySelector('[data-lab11-feedback]');
+      var bitBtns = Array.prototype.slice.call(lab11.querySelectorAll('[data-lab11-bit]'));
+      var presetBtns = Array.prototype.slice.call(lab11.querySelectorAll('[data-lab11-preset]'));
+      var outWord = lab11.querySelector('[data-lab11-word]');
+      var outIndex = lab11.querySelector('[data-lab11-index]');
+      var outBin = lab11.querySelector('[data-lab11-bin]');
+      var outSum = lab11.querySelector('[data-lab11-sum]');
+      var brassCells = Array.prototype.slice.call(lab11.querySelectorAll('[data-lab11-brass]'));
+      var randomBtn = lab11.querySelector('[data-lab11-random]');
+      var resetBtn = lab11.querySelector('[data-lab11-reset]');
+
+      function pad4(n) {
+        var s = String(n);
+        while (s.length < 4) s = '0' + s;
+        return s;
+      }
+
+      function renderLab11() {
+        if (currentIndex < 0) currentIndex = 0;
+        if (currentIndex > 2047) currentIndex = 2047;
+        var bin = currentIndex.toString(2);
+        while (bin.length < 11) bin = '0' + bin;
+        var word = words.length === 2048 ? words[currentIndex] : '—';
+
+        var activeWeights = [];
+        for (var i = 0; i < 11; i++) {
+          var isOn = bin.charAt(i) === '1';
+          if (isOn) activeWeights.push(WEIGHTS[i]);
+          if (bitBtns[i]) {
+            bitBtns[i].classList.toggle('is-on', isOn);
+            bitBtns[i].setAttribute('aria-pressed', isOn ? 'true' : 'false');
+            var valEl = bitBtns[i].querySelector('.ac-lab11-bit-val');
+            if (valEl) valEl.textContent = isOn ? '1' : '0';
+          }
+          if (brassCells[i]) {
+            brassCells[i].classList.toggle('is-punched', isOn);
+          }
+        }
+
+        if (outWord) outWord.textContent = word;
+        if (outIndex) outIndex.textContent = '#' + pad4(currentIndex);
+        if (outBin) outBin.textContent = bin;
+        if (outSum) {
+          var expr = activeWeights.length ? activeWeights.join(' + ') + ' = ' + currentIndex : '0 (aucune case poinçonnée)';
+          outSum.innerHTML = 'Décomposition binaire : <code>' + expr + '</code> → index <code>#' + pad4(currentIndex) + '</code> → mot BIP39 <strong>' + word + '</strong> (' + activeWeights.length + ' coup' + (activeWeights.length > 1 ? 's' : '') + ' de pointeau sur la pièce SATONA).';
+        }
+        presetBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-lab11-preset') === word);
+        });
+      }
+
+      function applyInput(raw) {
+        var q = String(raw || '').trim().toLowerCase();
+        if (!q) {
+          if (feedbackEl) feedbackEl.textContent = '';
+          return;
+        }
+        if (/^#?d+$/.test(q)) {
+          var num = parseInt(q.replace('#', ''), 10);
+          if (num >= 0 && num <= 2047) {
+            currentIndex = num;
+            if (feedbackEl) feedbackEl.textContent = '';
+            renderLab11();
+          } else if (feedbackEl) {
+            feedbackEl.textContent = 'L’index BIP39 doit être compris entre 0 et 2047.';
+          }
+          return;
+        }
+        var exact = words.indexOf(q);
+        if (exact !== -1) {
+          currentIndex = exact;
+          if (feedbackEl) feedbackEl.textContent = '';
+          renderLab11();
+          return;
+        }
+        if (q.length >= 4) {
+          var prefix = -1;
+          for (var i = 0; i < words.length; i++) {
+            if (words[i].indexOf(q) === 0) { prefix = i; break; }
+          }
+          if (prefix !== -1) {
+            currentIndex = prefix;
+            if (feedbackEl) feedbackEl.textContent = '4 premières lettres reconnues → « ' + words[prefix] + ' » (#' + pad4(prefix) + ').';
+            renderLab11();
+            return;
+          }
+        }
+        if (feedbackEl) feedbackEl.textContent = 'Mot non trouvé dans la liste officielle BIP39 (2 048 mots anglais).';
+      }
+
+      bitBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          currentIndex = currentIndex ^ WEIGHTS[idx];
+          if (inputEl && words.length === 2048) inputEl.value = words[currentIndex];
+          if (feedbackEl) feedbackEl.textContent = '';
+          renderLab11();
+        });
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var w = btn.getAttribute('data-lab11-preset') || '';
+          var idx = words.indexOf(w);
+          if (idx !== -1) {
+            currentIndex = idx;
+            if (inputEl) inputEl.value = w;
+            if (feedbackEl) feedbackEl.textContent = '';
+            renderLab11();
+          }
+        });
+      });
+
+      if (inputEl) {
+        inputEl.addEventListener('input', function () {
+          applyInput(inputEl.value);
+        });
+      }
+      if (randomBtn) {
+        randomBtn.addEventListener('click', function () {
+          currentIndex = Math.floor(Math.random() * 2048);
+          if (inputEl && words.length === 2048) inputEl.value = words[currentIndex];
+          if (feedbackEl) feedbackEl.textContent = '';
+          renderLab11();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          currentIndex = 0;
+          if (inputEl) inputEl.value = 'abandon';
+          if (feedbackEl) feedbackEl.textContent = '';
+          renderLab11();
+        });
+      }
+
+      renderLab11();
+    }
+
+    // ==================== PALIER 4: CRASH-TEST DE SAUVEGARDE ====================
+    var crash = document.querySelector('[data-ac-crashtest]');
+    if (crash) {
+      var CRASH_DATA = {
+        fire: {
+          title: 'Scénario : Incendie domestique (~600 à 800 °C)',
+          desc: 'Un feu d’habitation atteint couramment 600 à 800 °C en quelques minutes. Tout support inflammable ou plastique disparaît avant l’arrivée des secours.',
+          cards: [
+            { name: 'Papier / Carnet', status: 'fail', badge: 'Détruit', text: 'Le papier s’enflamme dès ~233 °C. En quelques secondes, les 24 mots sont réduits en cendres illisibles.' },
+            { name: 'Clé USB / SSD', status: 'fail', badge: 'Détruit', text: 'Le boîtier plastique fond et les cellules flash sont irrémédiablement endommagées bien en dessous de 200 °C.' },
+            { name: 'Cloud / Photo smartphone', status: 'warn', badge: 'Compromis', text: 'Le fichier survit sur les serveurs distants, mais sa présence en ligne expose en permanence votre seed au piratage.' },
+            { name: 'Laiton massif SATONA', status: 'ok', badge: 'Survit', isSatona: true, text: 'Point de fusion ≈ 930 °C, 3 mm d’épaisseur (31 g). Les poinçons coniques gravés dans la masse restent lisibles après refroidissement.' }
+          ]
+        },
+        water: {
+          title: 'Scénario : Inondation, dégât des eaux ou cave humide',
+          desc: 'L’eau, la boue, l’humidité prolongée et les moisissures détruisent silencieusement les supports fragiles au fil des mois.',
+          cards: [
+            { name: 'Papier / Carnet', status: 'fail', badge: 'Détruit', text: 'L’encre bave, la pâte à papier se déchire ou moisit. Une seed partiellement effacée devient inutilisable.' },
+            { name: 'Clé USB / SSD', status: 'fail', badge: 'Détruit', text: 'Oxydation rapide des connecteurs et court-circuit interne des composants électroniques.' },
+            { name: 'Cloud / Photo smartphone', status: 'warn', badge: 'Compromis', text: 'Insensible à l’eau chez vous, mais reste vulnérable au vol de compte, à la synchronisation iCloud/Google et aux fuites.' },
+            { name: 'Laiton massif SATONA', status: 'ok', badge: 'Survit', isSatona: true, text: 'Alliage dense, naturellement résistant à la corrosion et totalement dépourvu d’encre ou d’électronique. Un simple rinçage suffit.' }
+          ]
+        },
+        crush: {
+          title: 'Scénario : Écrasement, effondrement ou choc violent',
+          desc: 'Chute d’un meuble lourd, effondrement partiel ou déménagement brutal : le support subit une forte contrainte mécanique.',
+          cards: [
+            { name: 'Papier / Carnet', status: 'warn', badge: 'Fragile', text: 'Résiste à une pression statique mais se déchire facilement sous l’effet des gravats humides ou du frottement.' },
+            { name: 'Clé USB / SSD', status: 'fail', badge: 'Détruit', text: 'La carte électronique interne et les soudures cassent net sous un choc ou un écrasement.' },
+            { name: 'Cloud / Photo smartphone', status: 'warn', badge: 'Compromis', text: 'Le téléphone casse mais le cloud conserve le fichier… au prix d’une exposition permanente à Internet.' },
+            { name: 'Laiton massif SATONA', status: 'ok', badge: 'Survit', isSatona: true, text: 'Résistance à l’écrasement ≈ 100 MPa (pièce monobloc Ø 40 mm × 3 mm). Les marques poinçonnées en profondeur restent intactes.' }
+          ]
+        },
+        time: {
+          title: 'Scénario : Stockage longue durée (10 à 20 ans sans y toucher)',
+          desc: 'Une épargne Bitcoin se pense sur des décennies. Le pire ennemi silencieux est la dégradation lente du support.',
+          cards: [
+            { name: 'Papier / Carnet', status: 'warn', badge: 'Dégradé', text: 'Jaunissement, encre qui pâlit à la lumière ou à l’humidité, papier qui devient cassant au bout de plusieurs années.' },
+            { name: 'Clé USB / SSD', status: 'fail', badge: 'Détruit', text: 'Les mémoires flash non alimentées perdent progressivement leur charge électrique (bit rot) après quelques années.' },
+            { name: 'Cloud / Photo smartphone', status: 'fail', badge: 'Risqué', text: 'Fermeture de service, perte d’accès au compte, changement d’offre ou compromission sur 10 ans : dépendance totale à un tiers.' },
+            { name: 'Laiton massif SATONA', status: 'ok', badge: 'Survit', isSatona: true, text: 'Zéro batterie, zéro électronique, zéro abonnement. Les pièces de monnaie en laiton traversent les siècles tout en restant lisibles.' }
+          ]
+        },
+        hack: {
+          title: 'Scénario : Piratage à distance, malware ou phishing',
+          desc: 'Un logiciel malveillant scanne votre PC/smartphone, ou un pirate compromet votre boîte mail / cloud.',
+          cards: [
+            { name: 'Papier / Carnet', status: 'ok', badge: 'Hors ligne', text: 'Hors de portée d’un pirate à distance — à condition de ne l’avoir jamais pris en photo ni saisi sur un site.' },
+            { name: 'Clé USB / SSD', status: 'fail', badge: 'Compromis', text: 'Dès que la clé est branchée sur un ordinateur infecté, un malware peut lire et exfiltrer le fichier en une fraction de seconde.' },
+            { name: 'Cloud / Photo smartphone', status: 'fail', badge: 'Compromis', text: 'Cible n° 1 des pirates : des scripts automatisés parcourent les galeries photos (OCR) et drives à la recherche de mots BIP39.' },
+            { name: 'Laiton massif SATONA', status: 'ok', badge: 'Invulnérable', isSatona: true, text: '100 % hors ligne et air-gapped par nature : aucune puce, aucun port USB, aucun signal sans fil. Impossible à pirater à distance.' }
+          ]
+        },
+        theft: {
+          title: 'Scénario : Indiscrétion physique ou cambriolage opportuniste',
+          desc: 'Un inconnu ou un visiteur tombe par hasard sur votre cachette lors d’un passage rapide.',
+          cards: [
+            { name: 'Papier / Carnet', status: 'fail', badge: 'Compromis', text: '24 mots anglais alignés sont immédiatement identifiables et peuvent être photographiés en deux secondes.' },
+            { name: 'Clé USB / SSD', status: 'warn', badge: 'Exposé', text: 'Un fichier non chiffré est lisible aussitôt ; un fichier chiffré ajoute le risque d’oublier le mot de passe.' },
+            { name: 'Cloud / Photo smartphone', status: 'fail', badge: 'Compromis', text: 'Un téléphone déverrouillé ou une sauvegarde synchronisée donne un accès instantané aux mots en clair.' },
+            { name: 'Laiton massif SATONA', status: 'ok', badge: 'Discret', isSatona: true, text: 'Format pièce de collection Ø 40 mm sans aucun mot écrit en clair : le codage binaire 11 bits n’attire pas l’œil d’un cambrioleur pressé.' }
+          ]
+        }
+      };
+
+      var activeScenario = 'fire';
+      var pills = Array.prototype.slice.call(crash.querySelectorAll('[data-crash-scenario]'));
+      var bannerTitle = crash.querySelector('[data-crash-title]');
+      var bannerDesc = crash.querySelector('[data-crash-desc]');
+      var grid = crash.querySelector('[data-crash-grid]');
+
+      function renderCrash() {
+        var sc = CRASH_DATA[activeScenario] || CRASH_DATA.fire;
+        pills.forEach(function (p) {
+          var on = p.getAttribute('data-crash-scenario') === activeScenario;
+          p.classList.toggle('is-active', on);
+          p.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (bannerTitle) bannerTitle.textContent = sc.title;
+        if (bannerDesc) bannerDesc.textContent = sc.desc;
+        if (grid) {
+          grid.innerHTML = sc.cards.map(function (c) {
+            return '<div class="ac-crash-card' + (c.isSatona ? ' is-satona' : '') + '">' +
+              '<div class="ac-crash-card-head">' +
+                '<span class="ac-crash-card-title">' + c.name + '</span>' +
+                '<span class="ac-crash-verdict is-' + c.status + '">' + c.badge + '</span>' +
+              '</div>' +
+              '<p>' + c.text + '</p>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          activeScenario = p.getAttribute('data-crash-scenario') || 'fire';
+          renderCrash();
+        });
+      });
+
+      renderCrash();
+    }
+
+    // ==================== PALIER 5: CONSTRUCTEUR DE MODÈLE DE MENACE ====================
+    var threat = document.querySelector('[data-ac-threat]');
+    if (threat) {
+      var tState = {
+        amount: 'mid',
+        family: 'couple',
+        risk: 'loss',
+        tech: 'mid'
+      };
+
+      var tTitle = threat.querySelector('[data-threat-title]');
+      var tRes = threat.querySelector('[data-threat-resilience]');
+      var tSummary = threat.querySelector('[data-threat-summary]');
+      var tRules = threat.querySelector('[data-threat-rules]');
+
+      function computeThreatPlan() {
+        // High patrimoine + advanced or high theft/disaster risk -> Multisig 2-of-3
+        if ((tState.amount === 'high' && tState.tech === 'adv') || (tState.amount === 'high' && tState.risk === 'theft')) {
+          return {
+            title: 'Architecture Multisig 2-sur-3 distribuée géographiquement',
+            resilience: 'Résilience : Très élevée (sans point unique de défaillance)',
+            summary: 'Pour un patrimoine conséquent avec un risque élevé de vol ou de sinistre, un quorum 2-sur-3 (trois clés distinctes sur au moins deux fabricants différents, conservées dans 3 lieux séparés) empêche qu’un seul vol ou un seul sinistre compromette vos fonds.',
+            rules: [
+              'Stockez chaque seed (24 mots) sur une pièce métallique SATONA dédiée, répartie dans 3 lieux géographiques indépendants.',
+              'Conservez impérativement le fichier descripteur de sortie (output descriptor / xpub) avec chaque sauvegarde : sans lui, 2 clés seules ne suffisent pas à reconstruire facilement le coffre.',
+              'Réalisez un test complet de récupération avec un petit montant avant de transférer le capital principal.',
+              tState.family === 'solo'
+                ? 'Planifiez une revue annuelle de vos 3 emplacements et de votre descripteur multisig.'
+                : 'Rédigez un guide clair pour vos proches expliquant où trouver 2 clés + le descripteur, sans jamais exposer les seeds de votre vivant.'
+            ]
+          };
+        }
+
+        // Inheritance priority or family with non-tech relatives
+        if (tState.risk === 'death' || (tState.family === 'family' && tState.tech !== 'adv')) {
+          return {
+            title: 'Single-sig Hardware Wallet + 2 sauvegardes métal SATONA + Protocole de transmission',
+            resilience: 'Résilience : Élevée & transmissible sans friction',
+            summary: 'Lorsque la priorité est que vos proches puissent récupérer l’épargne en cas d’imprévu sans être experts techniques, la simplicité fiable bat toujours l’usine à gaz. Un wallet standard BIP39/BIP44 bien documenté évite les pertes accidentelles.',
+            rules: [
+              'Utilisez un hardware wallet open-source standard (BIP39 24 mots, chemin natif SegWit BIP84) et évitez les schémas trop exotiques.',
+              'Gravez votre seed sur laiton massif SATONA (aucun mot en clair) et rangez-la dans un lieu sûr connu de votre personne de confiance uniquement au moment opportun.',
+              'Rédigez une lettre d’instructions claire (sans y écrire la seed !) indiquant quel wallet utiliser, où se trouve la pièce SATONA et comment décoder les 11 bits avec la carte fournie.',
+              'Testez la procédure de restauration une fois par an (vérification de seed / dry-run) pour être certain qu’aucun détail ne manque.'
+            ]
+          };
+        }
+
+        // Theft priority with mid/high amount -> Single-sig + Passphrase séparée
+        if (tState.risk === 'theft' || (tState.amount === 'high' && tState.tech === 'mid')) {
+          return {
+            title: 'Single-sig Hardware Wallet + Passphrase BIP39 (25e mot) séparée',
+            resilience: 'Résilience : Élevée contre le vol physique',
+            summary: 'Ajouter une passphrase BIP39 (25e mot) crée un portefeuille caché distinct. Si un cambrioleur trouve votre pièce SATONA, il ne voit qu’un portefeuille leurre contenant une petite somme, tandis que votre épargne principale reste protégée.',
+            rules: [
+              'Gravez vos 24 mots BIP39 sur votre pièce SATONA et conservez la passphrase sur un support séparé, dans un endroit physiquement distinct.',
+              'Ne faites jamais confiance uniquement à votre mémoire : une passphrase oubliée équivaut à une perte définitive des fonds.',
+              'Laissez un petit montant réaliste sur le portefeuille de base (sans passphrase) pour détecter immédiatement toute compromission.',
+              'Vérifiez que votre passphrase est simple à saisir sur l’écran de votre hardware wallet (évitez les caractères spéciaux ambigus).'
+            ]
+          };
+        }
+
+        // Disaster priority -> Dual-site SATONA
+        if (tState.risk === 'disaster' || tState.amount === 'mid') {
+          return {
+            title: 'Single-sig Hardware Wallet + Sauvegarde SATONA sur deux sites géographiques',
+            resilience: 'Résilience : Forte contre incendie, inondation et perte locale',
+            summary: 'Un hardware wallet pour signer au quotidien, couplé à une sauvegarde gravée sur laiton massif SATONA (≈ 930 °C, ≈ 100 MPa) et — dès que le montant le justifie — une seconde copie conservée dans un second lieu fiable (famille de confiance ou coffre).',
+            rules: [
+              'Générez votre seed 24 mots 100 % hors ligne sur le hardware wallet, sans jamais la photographier ni la taper sur un PC.',
+              'Poinçonnez chaque mot en binaire 11 bits sur SATONA puis contrôlez chaque ligne avec la somme des poids (1024..1).',
+              'Vérifiez votre sauvegarde via la fonction « Recovery Check » (test de récupération) de votre hardware wallet avant d’y envoyer des fonds importants.',
+              'Limitez le nombre de copies à 1 ou 2 emplacements réellement maîtrisés pour ne pas élargir inutilement la surface d’exposition.'
+            ]
+          };
+        }
+
+        // Default: Beginner / modest amount / personal loss risk
+        return {
+          title: 'Single-sig simple : Hardware Wallet + 1 pièce SATONA + Test de restauration',
+          resilience: 'Résilience : Optimale pour débuter sans erreur humaine',
+          summary: 'Pour un montant modéré ou un profil débutant, le risque n° 1 n’est pas un pirate d’élite mais l’erreur humaine (perte du papier, oubli d’un mot complexe, usine à gaz). Une architecture simple, éprouvée et testée offre le meilleur rapport sécurité/fiabilité.',
+          rules: [
+            'Évitez les passphrases complexes et le multisig tant que vous n’êtes pas parfaitement à l’aise avec une restauration BIP39 standard.',
+            'Remplacez votre feuille de papier par une gravure binaire permanente en laiton massif SATONA, stockée dans un endroit discret chez vous.',
+            'Détruisez le brouillon papier une fois la gravure contrôlée et le test de restauration réussi.',
+            'Ne saisissez jamais vos 24 mots sur un site web, une application tierce ou à la demande d’un prétendu support technique.'
+          ]
+        };
+      }
+
+      function renderThreat() {
+        threat.querySelectorAll('[data-threat-group]').forEach(function (group) {
+          var key = group.getAttribute('data-threat-group');
+          group.querySelectorAll('[data-threat-val]').forEach(function (btn) {
+            var active = tState[key] === btn.getAttribute('data-threat-val');
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+
+        var plan = computeThreatPlan();
+        if (tTitle) tTitle.textContent = plan.title;
+        if (tRes) tRes.textContent = plan.resilience;
+        if (tSummary) tSummary.textContent = plan.summary;
+        if (tRules) {
+          tRules.innerHTML = plan.rules.map(function (r) {
+            return '<li>' + r + '</li>';
+          }).join('');
+        }
+      }
+
+      threat.querySelectorAll('[data-threat-group]').forEach(function (group) {
+        var key = group.getAttribute('data-threat-group');
+        group.querySelectorAll('[data-threat-val]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            tState[key] = btn.getAttribute('data-threat-val');
+            renderThreat();
+          });
+        });
+      });
+
+      renderThreat();
     }
 
     syncCourseUI();
