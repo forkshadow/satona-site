@@ -2193,3 +2193,443 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   PALIER 6 — Mention éducative, Laboratoire Trading & Certificat 100 % local
+   ========================================================================== */
+
+.ac-disclaimer {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 169, 110, 0.34);
+  background: linear-gradient(135deg, rgba(201, 169, 110, 0.1), rgba(10, 12, 16, 0.82));
+  color: var(--ivory-soft);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.ac-disclaimer-badge {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold, #c9a96e);
+  background: rgba(201, 169, 110, 0.14);
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin-top: 1px;
+}
+.ac-disclaimer p {
+  margin: 0;
+}
+
+/* --- Trading Lab Tabs --- */
+.ac-tlab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+.ac-tlab-tab {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ivory-soft);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.ac-tlab-tab:hover {
+  border-color: rgba(201, 169, 110, 0.55);
+  color: var(--ivory);
+}
+.ac-tlab-tab.is-active {
+  background: rgba(201, 169, 110, 0.2);
+  border-color: var(--gold, #c9a96e);
+  color: var(--ivory);
+  box-shadow: 0 0 0 1px rgba(201, 169, 110, 0.25) inset;
+}
+.ac-tlab-panel {
+  display: none;
+}
+.ac-tlab-panel.is-active {
+  display: block;
+}
+
+/* --- Tab 1: Position Sizing & R:R Calculator --- */
+.ac-tlab-calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.ac-tlab-inputs {
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(6, 7, 10, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.ac-tlab-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ac-tlab-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ac-tlab-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 6px;
+}
+.ac-tlab-field input[type="number"],
+.ac-tlab-field input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 17, 23, 0.92);
+  color: var(--ivory);
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.16s ease;
+}
+.ac-tlab-field input:focus {
+  border-color: var(--gold, #c9a96e);
+}
+.ac-tlab-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ac-tlab-pill {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ivory-soft);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.ac-tlab-pill:hover {
+  border-color: rgba(201, 169, 110, 0.55);
+  color: var(--ivory);
+}
+.ac-tlab-pill.is-active {
+  background: rgba(201, 169, 110, 0.22);
+  border-color: var(--gold, #c9a96e);
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.ac-tlab-results {
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(201, 169, 110, 0.26);
+  background: linear-gradient(155deg, rgba(201, 169, 110, 0.08), rgba(6, 7, 10, 0.88));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ac-tlab-verdict {
+  border-radius: 12px;
+  padding: 13px 15px;
+  border: 1px solid rgba(114, 214, 156, 0.4);
+  background: rgba(114, 214, 156, 0.12);
+}
+.ac-tlab-verdict.is-warn {
+  border-color: rgba(242, 193, 94, 0.45);
+  background: rgba(242, 193, 94, 0.13);
+}
+.ac-tlab-verdict.is-danger {
+  border-color: rgba(235, 106, 106, 0.48);
+  background: rgba(235, 106, 106, 0.15);
+}
+.ac-tlab-verdict-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #9be8bc;
+}
+.ac-tlab-verdict.is-warn .ac-tlab-verdict-tag { color: #f7d288; }
+.ac-tlab-verdict.is-danger .ac-tlab-verdict-tag { color: #ffb4b4; }
+.ac-tlab-verdict p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--ivory-soft);
+}
+
+.ac-tlab-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ac-tlab-metric {
+  border-radius: 12px;
+  padding: 12px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 10, 14, 0.78);
+}
+.ac-tlab-metric-k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 4px;
+}
+.ac-tlab-metric-v {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ivory);
+}
+.ac-tlab-metric-v.is-gold { color: var(--gold, #c9a96e); }
+.ac-tlab-metric-v.is-ok { color: #9be8bc; }
+.ac-tlab-metric-v.is-danger { color: #ffb4b4; }
+.ac-tlab-metric-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--steel);
+  margin-top: 2px;
+}
+
+/* --- Tab 2: Candlesticks & Order Book --- */
+.ac-tlab-scen-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.ac-tlab-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+.ac-tlab-chart-card,
+.ac-tlab-book-card {
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(6, 7, 10, 0.78);
+}
+.ac-tlab-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.ac-tlab-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(11, 13, 18, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ac-tlab-svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ac-book-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+.ac-book-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5px 8px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.ac-book-row span {
+  position: relative;
+  z-index: 1;
+}
+.ac-book-row span:last-child {
+  text-align: right;
+  color: var(--ivory-soft);
+}
+.ac-book-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 0;
+  opacity: 0.22;
+}
+.ac-book-row.is-ask span:first-child { color: #ff9c9c; }
+.ac-book-row.is-ask .ac-book-bar { background: #eb6a6a; }
+.ac-book-row.is-bid span:first-child { color: #8ee5b3; }
+.ac-book-row.is-bid .ac-book-bar { background: #4cd288; }
+.ac-book-spread {
+  margin: 6px 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px dashed rgba(201, 169, 110, 0.35);
+  background: rgba(201, 169, 110, 0.08);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold, #c9a96e);
+}
+
+.ac-tlab-reading {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ac-tlab-read-box {
+  border-radius: 12px;
+  padding: 14px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(8, 10, 14, 0.75);
+}
+.ac-tlab-read-box strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold, #c9a96e);
+  margin-bottom: 6px;
+}
+.ac-tlab-read-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ivory-soft);
+}
+
+/* --- Certificate Generator (100% Local SVG) --- */
+.ac-cert-section {
+  margin-top: 34px;
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid rgba(201, 169, 110, 0.38);
+  background: linear-gradient(150deg, rgba(201, 169, 110, 0.11), rgba(6, 7, 10, 0.94));
+}
+.ac-cert-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.ac-cert-status {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  background: rgba(201, 169, 110, 0.12);
+  color: var(--gold, #c9a96e);
+}
+.ac-cert-status.is-unlocked {
+  border-color: rgba(114, 214, 156, 0.45);
+  background: rgba(114, 214, 156, 0.16);
+  color: #9be8bc;
+}
+.ac-cert-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+.ac-cert-controls .ac-tlab-field {
+  flex: 1 1 240px;
+  min-width: 210px;
+}
+.ac-cert-preview-wrap {
+  display: none;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 169, 110, 0.42);
+  background: #050608;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+}
+.ac-cert-preview-wrap.is-visible {
+  display: block;
+}
+.ac-cert-preview-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ac-cert-privacy {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  color: var(--steel);
+}
+
+@media (max-width: 900px) {
+  .ac-tlab-calc-grid,
+  .ac-tlab-chart-grid,
+  .ac-tlab-reading {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .ac-disclaimer {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ac-tlab-row-2,
+  .ac-tlab-row-3,
+  .ac-tlab-metrics {
+    grid-template-columns: 1fr;
+  }
+  .ac-cert-section {
+    padding: 20px 16px;
+  }
+}

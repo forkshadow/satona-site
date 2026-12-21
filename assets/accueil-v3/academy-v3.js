@@ -189,6 +189,50 @@
     menace: {
       title: 'Modèle de menace',
       def: 'Analyse pragmatique des risques réels qui pèsent sur votre épargne (erreur personnelle, incendie, vol, décès) afin d’adapter la sécurité sans tomber dans la sur-complexité.'
+    },
+    slippage: {
+      title: 'Slippage (glissement de prix)',
+      def: 'Écart entre le prix attendu lorsqu’on clique sur un ordre Market et le prix réellement exécuté quand le carnet d’ordres manque de liquidité.'
+    },
+    'stop-loss': {
+      title: 'Stop-Loss (ordre stop)',
+      def: 'Ordre automatique qui clôture une position si le prix atteint un seuil de perte défini à l’avance, afin de protéger le capital restant.'
+    },
+    'take-profit': {
+      title: 'Take-Profit (prise de bénéfice)',
+      def: 'Ordre automatique qui vend tout ou partie d’une position dès que le prix atteint l’objectif de gain fixé dans le plan de trade.'
+    },
+    'ratio-rr': {
+      title: 'Ratio Risque / Récompense (R:R)',
+      def: 'Rapport entre le gain visé et la perte maximale acceptée sur un trade. Un R:R de 2:1 signifie qu’on vise 2 € de gain pour 1 € risqué.'
+    },
+    drawdown: {
+      title: 'Drawdown (perte maximale)',
+      def: 'Baisse en pourcentage d’un capital entre son plus haut niveau et son point le plus bas. Après un drawdown de -50 %, il faut +100 % de gain juste pour revenir à l’équilibre.'
+    },
+    halving: {
+      title: 'Halving Bitcoin',
+      def: 'Diviseur programmé par deux de la récompense des mineurs tous les 210 000 blocs (environ tous les 4 ans), réduisant durablement l’émission de nouveaux bitcoins.'
+    },
+    'effet-de-levier': {
+      title: 'Effet de levier',
+      def: 'Emprunt de capital auprès d’une plateforme pour ouvrir une position plus grande que sa mise (ex. ×5, ×10). Il multiplie les gains potentiels… mais accélère brutalement les pertes et la liquidation.'
+    },
+    liquidation: {
+      title: 'Liquidation',
+      def: 'Fermeture forcée et automatique d’une position à effet de levier par la plateforme lorsque la perte approche la marge déposée, entraînant la perte quasi totale de cette marge.'
+    },
+    chandelier: {
+      title: 'Chandelier japonais',
+      def: 'Représentation graphique d’une unité de temps montrant quatre prix clés : ouverture, clôture (corps), plus haut et plus bas (mèches).'
+    },
+    'carnet-ordres': {
+      title: 'Carnet d’ordres (Order Book)',
+      def: 'Liste en temps réel des ordres d’achat (Bid) et de vente (Ask) en attente sur un marché, classés par niveau de prix et de volume.'
+    },
+    'maker-taker': {
+      title: 'Maker / Taker',
+      def: 'Un Maker ajoute de la liquidité au carnet avec un ordre Limit (frais souvent plus faibles) ; un Taker consomme la liquidité existante avec un ordre Market (frais plus élevés).'
     }
   };
 
@@ -581,9 +625,11 @@
       if (submitBtn && resultBox) {
         submitBtn.addEventListener('click', function () {
           var answered = qCards.filter(function (c) { return c.hasAttribute('data-picked'); }).length;
-          if (answered < qCards.length) {
+          var totalQ = qCards.length;
+          var minPass = totalQ >= 6 ? 5 : 4;
+          if (answered < totalQ) {
             resultBox.className = 'ac-exam-result is-visible is-fail';
-            resultBox.innerHTML = '<strong>Il reste ' + (qCards.length - answered) + ' question(s) sans réponse.</strong> Sélectionnez une réponse pour chacune des 5 questions avant de valider.';
+            resultBox.innerHTML = '<strong>Il reste ' + (totalQ - answered) + ' question(s) sans réponse.</strong> Sélectionnez une réponse pour chacune des ' + totalQ + ' questions avant de valider.';
             return;
           }
           var score = 0;
@@ -604,7 +650,7 @@
             }
           });
 
-          var passed = score >= 4;
+          var passed = score >= minPass;
           var st = loadState();
           st.exams[examId] = { score: score, total: qCards.length, passed: passed };
           saveState(st);
@@ -654,24 +700,33 @@
             p5: {
               rank: 'Trader averti',
               summary: 'Vous maîtrisez les architectures avancées de souveraineté : passphrase, BIP32/BIP44, multisig 2-sur-3, protocole de transmission et modèle de menace sur mesure.',
-              nextHref: 'test-academy-v3.html',
-              nextLabel: 'Retour au Hub Academy (Palier 6 Trading bientôt)',
+              nextHref: 'test-academy-palier-6-v3.html',
+              nextLabel: 'Passer au Palier 6 — Marchés & Trading →',
               altHref: 'test-security-v3.html',
               altLabel: 'Revoir la checklist Sécurité'
+            },
+            p6: {
+              rank: 'Trader averti',
+              summary: 'Parcours complet maîtrisé ! Vous savez lire un carnet d’ordres et un graphique, dimensionner une position avec discipline, éviter les pièges du levier et séparer votre coffre long terme hors ligne sur hardware wallet + SATONA.',
+              nextHref: '#certificat-satona',
+              nextLabel: 'Générer mon certificat SATONA →',
+              altHref: 'test-academy-v3.html',
+              altLabel: 'Voir mon parcours sur le Hub'
             }
           };
           var meta = EXAM_META[examId] || EXAM_META.p0;
+          if (typeof window.__satonaRefreshCert === 'function') window.__satonaRefreshCert(passed);
           if (passed) {
             resultBox.className = 'ac-exam-result is-visible is-pass';
             resultBox.innerHTML =
-              '<p style="margin:0 0 8px;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#9be8bc;">Examen réussi · ' + score + ' / 5 · +150 XP</p>' +
+              '<p style="margin:0 0 8px;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#9be8bc;">Examen réussi · ' + score + ' / ' + totalQ + ' · +150 XP</p>' +
               '<h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.65rem;color:var(--ivory);">Félicitations ! Vous débloquez le rang « ' + meta.rank + ' ».</h3>' +
               '<p style="margin:0 0 16px;color:var(--ivory-soft);font-size:0.93rem;">' + meta.summary + '</p>' +
               '<div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn-gold" href="' + meta.nextHref + '">' + meta.nextLabel + '</a><a class="btn-glass" href="' + meta.altHref + '">' + meta.altLabel + '</a></div>';
           } else {
             resultBox.className = 'ac-exam-result is-visible is-fail';
             resultBox.innerHTML =
-              '<p style="margin:0 0 6px;font-family:var(--font-mono);font-size:0.78rem;color:#ffb4b4;">Score : ' + score + ' / 5 (4/5 requis)</p>' +
+              '<p style="margin:0 0 6px;font-family:var(--font-mono);font-size:0.78rem;color:#ffb4b4;">Score : ' + score + ' / ' + totalQ + ' (' + minPass + '/' + totalQ + ' requis)</p>' +
               '<p style="margin:0;color:var(--ivory-soft);font-size:0.92rem;">Relisez les explications affichées sous chaque question et retentez votre chance tout de suite : l’important est de comprendre, pas de mémoriser par cœur.</p>';
           }
         });
@@ -1479,6 +1534,488 @@
       });
 
       renderThreat();
+    }
+
+
+    // Interactive Lab Palier 6: Laboratoire Trading SATONA (100% local)
+    var tLab = document.querySelector('[data-ac-trading-lab]');
+    if (tLab) {
+      var tabs = Array.prototype.slice.call(tLab.querySelectorAll('[data-tlab-tab]'));
+      var panels = Array.prototype.slice.call(tLab.querySelectorAll('[data-tlab-panel]'));
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tlab-tab');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('is-active', p.getAttribute('data-tlab-panel') === target);
+          });
+        });
+      });
+
+      // Tab 1: Position Sizing, R:R & Liquidation Calculator
+      var inCap = tLab.querySelector('[data-calc-capital]');
+      var inRisk = tLab.querySelector('[data-calc-risk]');
+      var inEntry = tLab.querySelector('[data-calc-entry]');
+      var inSl = tLab.querySelector('[data-calc-sl]');
+      var inTp = tLab.querySelector('[data-calc-tp]');
+      var riskPills = Array.prototype.slice.call(tLab.querySelectorAll('[data-risk-preset]'));
+      var levPills = Array.prototype.slice.call(tLab.querySelectorAll('[data-lev-preset]'));
+      var currentLev = 1;
+
+      var elRiskEur = tLab.querySelector('[data-out-risk-eur]');
+      var elSlDist = tLab.querySelector('[data-out-sl-dist]');
+      var elPosSize = tLab.querySelector('[data-out-pos-size]');
+      var elPosUnits = tLab.querySelector('[data-out-pos-units]');
+      var elRR = tLab.querySelector('[data-out-rr]');
+      var elGain = tLab.querySelector('[data-out-gain]');
+      var elWinrate = tLab.querySelector('[data-out-winrate]');
+      var elLiq = tLab.querySelector('[data-out-liq]');
+      var elLiqSub = tLab.querySelector('[data-out-liq-sub]');
+      var elVerdict = tLab.querySelector('[data-out-verdict]');
+      var elVerdictTag = tLab.querySelector('[data-out-verdict-tag]');
+      var elVerdictText = tLab.querySelector('[data-out-verdict-text]');
+
+      function fmtEur(n) {
+        if (!isFinite(n)) return '—';
+        return Math.round(n).toLocaleString('fr-FR') + ' €';
+      }
+      function fmtEurDec(n) {
+        if (!isFinite(n)) return '—';
+        return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+      }
+
+      function renderCalc() {
+        var cap = Math.max(10, parseFloat(inCap && inCap.value) || 0);
+        var riskPct = Math.max(0.1, Math.min(100, parseFloat(inRisk && inRisk.value) || 0));
+        var entry = Math.max(0.01, parseFloat(inEntry && inEntry.value) || 0);
+        var sl = Math.max(0.01, parseFloat(inSl && inSl.value) || 0);
+        var tp = Math.max(0.01, parseFloat(inTp && inTp.value) || 0);
+
+        riskPills.forEach(function (b) {
+          b.classList.toggle('is-active', Math.abs(parseFloat(b.getAttribute('data-risk-preset')) - riskPct) < 0.01);
+        });
+        levPills.forEach(function (b) {
+          b.classList.toggle('is-active', parseInt(b.getAttribute('data-lev-preset'), 10) === currentLev);
+        });
+
+        var isLong = sl < entry;
+        var slDiff = Math.abs(entry - sl);
+        var tpDiff = isLong ? (tp - entry) : (entry - tp);
+        var slDistPct = (slDiff / entry) * 100;
+        var riskEur = cap * (riskPct / 100);
+
+        if (slDiff < 0.0001 || tpDiff <= 0) {
+          if (elVerdict) elVerdict.className = 'ac-tlab-verdict is-warn';
+          if (elVerdictTag) elVerdictTag.textContent = 'Paramètres à ajuster';
+          if (elVerdictText) elVerdictText.textContent = 'Placez le Stop-Loss et le Take-Profit de part et d’autre du prix d’entrée (ex. pour un achat : SL sous l’entrée, TP au-dessus).';
+          if (elRiskEur) elRiskEur.textContent = fmtEurDec(riskEur);
+          if (elSlDist) elSlDist.textContent = slDistPct.toFixed(2).replace('.', ',') + ' %';
+          if (elPosSize) elPosSize.textContent = '—';
+          if (elPosUnits) elPosUnits.textContent = 'Position invalide';
+          if (elRR) elRR.textContent = '—';
+          if (elGain) elGain.textContent = '—';
+          if (elWinrate) elWinrate.textContent = '—';
+          if (elLiq) elLiq.textContent = currentLev === 1 ? 'Aucune (Spot ×1)' : '—';
+          return;
+        }
+
+        var posEur = riskEur / (slDistPct / 100);
+        var posUnits = posEur / entry;
+        var rr = tpDiff / slDiff;
+        var gainEur = riskEur * rr;
+        var winRate = (1 / (1 + rr)) * 100;
+        var marginReq = posEur / currentLev;
+
+        // Approx liquidation price (95% of 1/lev for maintenance margin)
+        var liqDistPct = currentLev > 1 ? (95 / currentLev) : 100;
+        var liqPrice = currentLev > 1
+          ? (isLong ? entry * (1 - liqDistPct / 100) : entry * (1 + liqDistPct / 100))
+          : null;
+        var liqBeforeSl = currentLev > 1 && liqDistPct <= slDistPct;
+
+        if (elRiskEur) elRiskEur.textContent = fmtEurDec(riskEur);
+        if (elSlDist) elSlDist.textContent = slDistPct.toFixed(2).replace('.', ',') + ' %';
+        if (elPosSize) elPosSize.textContent = fmtEur(posEur);
+        if (elPosUnits) {
+          var marginTxt = currentLev > 1 ? ' · marge ≈ ' + fmtEur(marginReq) : (posEur > cap ? ' (plafonné au capital en Spot)' : ' · Spot ×1');
+          elPosUnits.textContent = posUnits.toFixed(4).replace('.', ',') + ' unité(s)' + marginTxt;
+        }
+        if (elRR) elRR.textContent = rr.toFixed(2).replace('.', ',') + ' : 1';
+        if (elGain) elGain.textContent = '+' + fmtEurDec(gainEur);
+        if (elWinrate) elWinrate.textContent = winRate.toFixed(1).replace('.', ',') + ' %';
+
+        if (elLiq) {
+          if (currentLev === 1) {
+            elLiq.textContent = 'Aucune (Spot)';
+            elLiq.className = 'ac-tlab-metric-v is-ok';
+            if (elLiqSub) elLiqSub.textContent = 'En Spot ×1, impossible d’être liquidé par la plateforme.';
+          } else {
+            elLiq.textContent = fmtEur(Math.max(0, liqPrice));
+            elLiq.className = 'ac-tlab-metric-v ' + (liqBeforeSl || currentLev >= 10 ? 'is-danger' : 'is-gold');
+            if (elLiqSub) {
+              elLiqSub.textContent = liqBeforeSl
+                ? 'ALERTE : liquidation (≈ ' + liqDistPct.toFixed(1).replace('.', ',') + ' %) atteinte AVANT le Stop-Loss !'
+                : 'À ≈ ' + liqDistPct.toFixed(1).replace('.', ',') + ' % du prix d’entrée (levier ×' + currentLev + ').';
+            }
+          }
+        }
+
+        // Visual verdict
+        var vClass = 'ac-tlab-verdict';
+        var vTag = 'Discipline saine';
+        var vMsg = 'Risque maîtrisé (' + riskPct.toString().replace('.', ',') + ' % du capital), ratio R:R cohérent (' + rr.toFixed(2).replace('.', ',') + ':1) et exposition contrôlée. Il suffit d’avoir raison ' + winRate.toFixed(1).replace('.', ',') + ' % du temps pour être à l’équilibre.';
+
+        if (liqBeforeSl || currentLev >= 10 || riskPct >= 5) {
+          vClass = 'ac-tlab-verdict is-danger';
+          vTag = liqBeforeSl ? 'Danger critique de liquidation' : 'Risque critique — compte en danger';
+          vMsg = liqBeforeSl
+            ? 'Avec un levier ×' + currentLev + ', la liquidation survient avant même votre Stop-Loss. Réduisez le levier (idéalement ×1 Spot) ou rapprochez le Stop-Loss.'
+            : 'Risquer ' + riskPct.toString().replace('.', ',') + ' % par trade ou utiliser un levier ×' + currentLev + ' expose le compte à une série perdante destructrice. Les traders disciplinés restent à 0,5–2 % et privilégient le Spot.';
+        } else if (riskPct > 2 || rr < 1.5 || currentLev >= 5) {
+          vClass = 'ac-tlab-verdict is-warn';
+          vTag = 'Risque élevé — prudence';
+          vMsg = rr < 1.5
+            ? 'Le ratio R:R (' + rr.toFixed(2).replace('.', ',') + ':1) est inférieur à 1,5:1 : il vous faudra un taux de réussite élevé (' + winRate.toFixed(1).replace('.', ',') + ' %) pour durer.'
+            : 'Exposition agressive (risque ' + riskPct.toString().replace('.', ',') + ' % ou levier ×' + currentLev + '). Vérifiez que ce scénario reste supportable sur 5 pertes d’affilée.';
+        }
+
+        if (elVerdict) elVerdict.className = vClass;
+        if (elVerdictTag) elVerdictTag.textContent = vTag;
+        if (elVerdictText) elVerdictText.textContent = vMsg;
+      }
+
+      [inCap, inRisk, inEntry, inSl, inTp].forEach(function (inp) {
+        if (inp) inp.addEventListener('input', renderCalc);
+      });
+      riskPills.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (inRisk) inRisk.value = btn.getAttribute('data-risk-preset');
+          renderCalc();
+        });
+      });
+      levPills.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentLev = parseInt(btn.getAttribute('data-lev-preset'), 10) || 1;
+          renderCalc();
+        });
+      });
+      renderCalc();
+
+      // Tab 2: Candlesticks & Order Book Scenarios
+      var SCENARIOS = {
+        breakout: {
+          title: 'Cassure sur volume (Breakout)',
+          timeframe: 'Exemple pédagogique · 4H',
+          levelY: 78,
+          levelLabel: 'Résistance 82 000 € cassée',
+          candles: [
+            { o: 79200, h: 80100, l: 78800, c: 79800, v: 26 },
+            { o: 79800, h: 80900, l: 79500, c: 80600, v: 32 },
+            { o: 80600, h: 81700, l: 80300, c: 81300, v: 38 },
+            { o: 81300, h: 81900, l: 80900, c: 81500, v: 30 },
+            { o: 81500, h: 82000, l: 81100, c: 81800, v: 42 },
+            { o: 81800, h: 83400, l: 81700, c: 83100, v: 88 },
+            { o: 83100, h: 83600, l: 82100, c: 82400, v: 46 },
+            { o: 82400, h: 84200, l: 82200, c: 83900, v: 74 }
+          ],
+          asks: [
+            { p: '84 150 €', q: '2,40 BTC', w: 58 },
+            { p: '84 050 €', q: '1,65 BTC', w: 40 },
+            { p: '83 960 €', q: '0,95 BTC', w: 24 }
+          ],
+          spread: 'Spread : 20 € (0,02 %)',
+          bids: [
+            { p: '83 940 €', q: '3,80 BTC', w: 86 },
+            { p: '83 850 €', q: '4,20 BTC', w: 94 },
+            { p: '83 700 €', q: '2,90 BTC', w: 68 }
+          ],
+          shows: 'Le prix consolide sous 82 000 € puis casse nettement avec une grande bougie haussière et un volume 2× supérieur à la moyenne, suivi d’un retest propre.',
+          novice: 'Les débutants achètent souvent trop tard en haut de la bougie verte sans Stop-Loss, ou vendent dans la panique dès le premier léger retest.',
+          pro: 'Attendre la clôture au-dessus du niveau ou le retest de l’ancienne résistance devenue support, avec un Stop-Loss clair sous 81 500 € et un risque plafonné à 1 %.'
+        },
+        rejection: {
+          title: 'Rejet sur résistance (Mèche haute)',
+          timeframe: 'Exemple pédagogique · Daily',
+          levelY: 64,
+          levelLabel: 'Résistance majeure 85 000 €',
+          candles: [
+            { o: 80500, h: 81600, l: 80100, c: 81400, v: 35 },
+            { o: 81400, h: 82800, l: 81200, c: 82500, v: 44 },
+            { o: 82500, h: 83900, l: 82300, c: 83600, v: 50 },
+            { o: 83600, h: 84600, l: 83400, c: 84300, v: 48 },
+            { o: 84300, h: 85400, l: 83800, c: 84000, v: 82 },
+            { o: 84000, h: 84400, l: 82400, c: 82700, v: 70 },
+            { o: 82700, h: 83100, l: 81500, c: 81800, v: 62 },
+            { o: 81800, h: 82200, l: 80800, c: 81100, v: 54 }
+          ],
+          asks: [
+            { p: '81 350 €', q: '4,60 BTC', w: 96 },
+            { p: '81 240 €', q: '3,90 BTC', w: 82 },
+            { p: '81 150 €', q: '3,10 BTC', w: 66 }
+          ],
+          spread: 'Spread : 30 € (0,04 %)',
+          bids: [
+            { p: '81 120 €', q: '1,10 BTC', w: 28 },
+            { p: '81 020 €', q: '1,40 BTC', w: 34 },
+            { p: '80 900 €', q: '1,85 BTC', w: 46 }
+          ],
+          shows: 'À l’approche de 85 000 €, une longue mèche haute apparaît sur fort volume : les vendeurs absorbent tous les achats et repoussent le prix sous son ouverture.',
+          novice: 'Acheter en plein sous la résistance par peur de « rater le train », puis subir la baisse en espérant que ça remonte.',
+          pro: 'Ne jamais acheter directement contre une résistance majeure : attendre soit une vraie cassure clôturée, soit un retour sur un support inférieur bien défini.'
+        },
+        squeeze: {
+          title: 'Piège FOMO / Squeeze (Fausse cassure)',
+          timeframe: 'Exemple pédagogique · 1H',
+          levelY: 72,
+          levelLabel: 'Fausse cassure 83 500 €',
+          candles: [
+            { o: 81800, h: 82400, l: 81500, c: 82100, v: 28 },
+            { o: 82100, h: 82900, l: 81900, c: 82700, v: 34 },
+            { o: 82700, h: 83300, l: 82500, c: 83100, v: 40 },
+            { o: 83100, h: 84600, l: 83000, c: 84400, v: 92 },
+            { o: 84400, h: 84700, l: 82200, c: 82400, v: 98 },
+            { o: 82400, h: 82700, l: 80600, c: 80900, v: 84 },
+            { o: 80900, h: 81400, l: 80200, c: 80600, v: 58 },
+            { o: 80600, h: 81200, l: 80300, c: 81000, v: 42 }
+          ],
+          asks: [
+            { p: '81 260 €', q: '3,40 BTC', w: 78 },
+            { p: '81 180 €', q: '2,80 BTC', w: 66 },
+            { p: '81 090 €', q: '2,25 BTC', w: 54 }
+          ],
+          spread: 'Spread : 60 € (volatil)',
+          bids: [
+            { p: '81 030 €', q: '0,90 BTC', w: 22 },
+            { p: '80 920 €', q: '1,35 BTC', w: 34 },
+            { p: '80 800 €', q: '2,10 BTC', w: 52 }
+          ],
+          shows: 'Une flambée verticale attire les acheteurs en FOMO avec du levier, puis le prix réintègre violemment sous 83 500 € en déclenchant une cascade de liquidations.',
+          novice: 'Sauter sur un ordre Market avec levier ×10 après +3 % en 15 minutes parce que « tout le monde dit que ça explose ».',
+          pro: 'Ne jamais chasser une bougie verticale. Laisser le marché digérer, préférer un ordre Limit calme et garder son épargne long terme totalement séparée sur hardware wallet.'
+        }
+      };
+
+      var scenBtns = Array.prototype.slice.call(tLab.querySelectorAll('[data-scen-btn]'));
+      var svgHost = tLab.querySelector('[data-scen-svg]');
+      var bookHost = tLab.querySelector('[data-scen-book]');
+      var scenTitle = tLab.querySelector('[data-scen-title]');
+      var scenTf = tLab.querySelector('[data-scen-tf]');
+      var readShows = tLab.querySelector('[data-scen-shows]');
+      var readNovice = tLab.querySelector('[data-scen-novice]');
+      var readPro = tLab.querySelector('[data-scen-pro]');
+
+      function renderScenario(key) {
+        var sc = SCENARIOS[key] || SCENARIOS.breakout;
+        scenBtns.forEach(function (b) {
+          var act = b.getAttribute('data-scen-btn') === key;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-pressed', act ? 'true' : 'false');
+        });
+        if (scenTitle) scenTitle.textContent = sc.title;
+        if (scenTf) scenTf.textContent = sc.timeframe;
+        if (readShows) readShows.textContent = sc.shows;
+        if (readNovice) readNovice.textContent = sc.novice;
+        if (readPro) readPro.textContent = sc.pro;
+
+        if (svgHost) {
+          var minP = Infinity;
+          var maxP = -Infinity;
+          sc.candles.forEach(function (c) {
+            if (c.l < minP) minP = c.l;
+            if (c.h > maxP) maxP = c.h;
+          });
+          var pad = (maxP - minP) * 0.12;
+          minP -= pad;
+          maxP += pad;
+          var chartTop = 24;
+          var chartBot = 178;
+          var volTop = 192;
+          var volBot = 236;
+          function yOf(p) {
+            return chartBot - ((p - minP) / (maxP - minP)) * (chartBot - chartTop);
+          }
+
+          var bars = sc.candles.map(function (c, i) {
+            var x = 44 + i * 56;
+            var up = c.c >= c.o;
+            var col = up ? '#6be09d' : '#f07171';
+            var yH = yOf(c.h);
+            var yL = yOf(c.l);
+            var yO = yOf(c.o);
+            var yC = yOf(c.c);
+            var bodyTop = Math.min(yO, yC);
+            var bodyH = Math.max(4, Math.abs(yC - yO));
+            var vH = (c.v / 100) * (volBot - volTop);
+            return '' +
+              '<line x1="' + x + '" y1="' + yH.toFixed(1) + '" x2="' + x + '" y2="' + yL.toFixed(1) + '" stroke="' + col + '" stroke-width="2" />' +
+              '<rect x="' + (x - 12) + '" y="' + bodyTop.toFixed(1) + '" width="24" height="' + bodyH.toFixed(1) + '" rx="3" fill="' + col + '" />' +
+              '<rect x="' + (x - 11) + '" y="' + (volBot - vH).toFixed(1) + '" width="22" height="' + vH.toFixed(1) + '" rx="2" fill="' + col + '" opacity="0.32" />';
+          }).join('');
+
+          svgHost.innerHTML =
+            '<svg viewBox="0 0 490 250" role="img" aria-label="' + sc.title + '">' +
+            '<g stroke="rgba(255,255,255,0.06)" stroke-width="1">' +
+            '<line x1="16" y1="44" x2="474" y2="44"/><line x1="16" y1="96" x2="474" y2="96"/><line x1="16" y1="148" x2="474" y2="148"/><line x1="16" y1="186" x2="474" y2="186"/>' +
+            '</g>' +
+            '<line x1="16" y1="' + sc.levelY + '" x2="474" y2="' + sc.levelY + '" stroke="#c9a96e" stroke-width="1.4" stroke-dasharray="5 5" />' +
+            '<text x="20" y="' + (sc.levelY - 6) + '" fill="#c9a96e" font-family="JetBrains Mono, monospace" font-size="10.5">' + sc.levelLabel + '</text>' +
+            bars +
+            '<text x="20" y="246" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="9.5">VOLUMES</text>' +
+            '</svg>';
+        }
+
+        if (bookHost) {
+          var askHtml = sc.asks.map(function (r) {
+            return '<div class="ac-book-row is-ask"><div class="ac-book-bar" style="width:' + r.w + '%"></div><span>' + r.p + '</span><span>' + r.q + '</span></div>';
+          }).join('');
+          var bidHtml = sc.bids.map(function (r) {
+            return '<div class="ac-book-row is-bid"><div class="ac-book-bar" style="width:' + r.w + '%"></div><span>' + r.p + '</span><span>' + r.q + '</span></div>';
+          }).join('');
+          bookHost.innerHTML =
+            '<div class="ac-book-rows">' + askHtml + '</div>' +
+            '<div class="ac-book-spread"><span>' + sc.spread + '</span><span>BID / ASK</span></div>' +
+            '<div class="ac-book-rows">' + bidHtml + '</div>';
+        }
+      }
+
+      scenBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderScenario(btn.getAttribute('data-scen-btn'));
+        });
+      });
+      renderScenario('breakout');
+    }
+
+    // Local SVG Certificate Generator (Palier 6)
+    var certSec = document.querySelector('[data-ac-cert]');
+    if (certSec) {
+      var certInput = certSec.querySelector('[data-cert-name]');
+      var certPreviewBtn = certSec.querySelector('[data-cert-preview-btn]');
+      var certDownloadBtn = certSec.querySelector('[data-cert-download-btn]');
+      var certWrap = certSec.querySelector('[data-cert-preview]');
+      var certStatus = certSec.querySelector('[data-cert-status]');
+      var certManualPreview = false;
+
+      function escXml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+      }
+
+      function buildCertSvg() {
+        var st = loadState();
+        var stats = computeStats(st);
+        var p6Passed = !!(st.exams && st.exams.p6 && st.exams.p6.passed);
+        var rawName = (certInput && certInput.value.trim()) || 'Apprenant Souverain';
+        var displayName = escXml(rawName.slice(0, 42));
+        var rankLabel = p6Passed ? 'Trader averti (N6 · Diplôme final)' : (stats.rank.name + ' (' + stats.rank.code + ')');
+        var statusLabel = p6Passed ? 'EXAMEN FINAL PALIER 6 VALIDÉ' : 'APERÇU EN COURS DE PARCOURS';
+        var today = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+        return [
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">',
+          '<defs>',
+          '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#07080b"/><stop offset="55%" stop-color="#0d1016"/><stop offset="100%" stop-color="#050608"/></linearGradient>',
+          '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9e7f47"/><stop offset="50%" stop-color="#e4c98f"/><stop offset="100%" stop-color="#b69356"/></linearGradient>',
+          '<radialGradient id="glow" cx="50%" cy="22%" r="60%"><stop offset="0%" stop-color="#c9a96e" stop-opacity="0.18"/><stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/></radialGradient>',
+          '</defs>',
+          '<rect width="1200" height="760" fill="url(#bg)"/>',
+          '<rect width="1200" height="760" fill="url(#glow)"/>',
+          '<rect x="28" y="28" width="1144" height="704" rx="18" fill="none" stroke="url(#gold)" stroke-width="2.2" opacity="0.85"/>',
+          '<rect x="44" y="44" width="1112" height="672" rx="12" fill="none" stroke="#c9a96e" stroke-width="0.9" opacity="0.35"/>',
+          // Geometric SATONA emblem
+          '<g transform="translate(600,118)">',
+          '<polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19" fill="none" stroke="url(#gold)" stroke-width="2.6"/>',
+          '<circle cx="0" cy="0" r="19" fill="none" stroke="#c9a96e" stroke-width="1.2" opacity="0.65"/>',
+          '<circle cx="0" cy="0" r="6" fill="#e4c98f"/>',
+          '</g>',
+          '<text x="600" y="192" text-anchor="middle" fill="#c9a96e" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="5">SATONA ACADEMY · CERTIFICAT DE PARCOURS</text>',
+          '<text x="600" y="248" text-anchor="middle" fill="#f5f1e8" font-family="Cormorant Garamond, Georgia, serif" font-size="48" font-weight="600">Certificat de Souveraineté &amp; Marchés</text>',
+          '<line x1="390" y1="274" x2="810" y2="274" stroke="url(#gold)" stroke-width="1.2" opacity="0.65"/>',
+          '<text x="600" y="324" text-anchor="middle" fill="#9ea6b5" font-family="Plus Jakarta Sans, sans-serif" font-size="17">Décerné localement à</text>',
+          '<text x="600" y="392" text-anchor="middle" fill="#e4c98f" font-family="Cormorant Garamond, Georgia, serif" font-size="56" font-weight="600">' + displayName + '</text>',
+          '<text x="600" y="440" text-anchor="middle" fill="#d8d3c8" font-family="Plus Jakarta Sans, sans-serif" font-size="18">Pour son parcours pédagogique en autonomie Bitcoin, sécurité BIP39 et discipline de marché.</text>',
+          // Stats boxes
+          '<g transform="translate(130,486)">',
+          '<rect x="0" y="0" width="290" height="96" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(201,169,110,0.34)"/>',
+          '<text x="145" y="34" text-anchor="middle" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">RANG ATTEINT</text>',
+          '<text x="145" y="68" text-anchor="middle" fill="#f5f1e8" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="600">' + escXml(rankLabel) + '</text>',
+          '<rect x="325" y="0" width="290" height="96" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(201,169,110,0.34)"/>',
+          '<text x="470" y="34" text-anchor="middle" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">LEÇONS VALIDÉES</text>',
+          '<text x="470" y="68" text-anchor="middle" fill="#e4c98f" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">' + stats.doneCount + ' / ' + TOTAL_LESSONS + '</text>',
+          '<rect x="650" y="0" width="290" height="96" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(201,169,110,0.34)"/>',
+          '<text x="795" y="34" text-anchor="middle" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">EXPÉRIENCE TOTALE</text>',
+          '<text x="795" y="68" text-anchor="middle" fill="#f5f1e8" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">' + stats.xp + ' / ' + MAX_XP + ' XP</text>',
+          '</g>',
+          // Footer
+          '<text x="130" y="646" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="13">DATE D’ÉDITION : ' + escXml(today.toUpperCase()) + '</text>',
+          '<text x="600" y="646" text-anchor="middle" fill="' + (p6Passed ? '#9be8bc' : '#c9a96e') + '" font-family="JetBrains Mono, monospace" font-size="13">' + statusLabel + '</text>',
+          '<text x="1070" y="646" text-anchor="end" fill="#c9a96e" font-family="JetBrains Mono, monospace" font-size="13">SEED NEVER DIES · SATONA.FR</text>',
+          '<text x="600" y="686" text-anchor="middle" fill="#6f7787" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Document strictement éducatif généré 100 % localement dans votre navigateur — aucune donnée transmise.</text>',
+          '</svg>'
+        ].join('');
+      }
+
+      function renderCert(forceShow) {
+        var st = loadState();
+        var stats = computeStats(st);
+        var p6Passed = !!(st.exams && st.exams.p6 && st.exams.p6.passed);
+        if (forceShow) certManualPreview = true;
+        var shouldShow = p6Passed || certManualPreview;
+
+        if (certStatus) {
+          certStatus.classList.toggle('is-unlocked', p6Passed);
+          certStatus.textContent = p6Passed
+            ? '✓ Examen final validé · Rang « Trader averti » (' + stats.xp + ' XP)'
+            : 'Statut actuel : ' + stats.rank.name + ' · ' + stats.doneCount + ' / ' + TOTAL_LESSONS + ' leçons · ' + stats.xp + ' XP';
+        }
+        if (certWrap) {
+          certWrap.classList.toggle('is-visible', shouldShow);
+          if (shouldShow) {
+            certWrap.innerHTML = buildCertSvg();
+          }
+        }
+      }
+
+      window.__satonaRefreshCert = function (passed) {
+        renderCert(!!passed);
+      };
+
+      if (certInput) {
+        certInput.addEventListener('input', function () {
+          renderCert(false);
+        });
+      }
+      if (certPreviewBtn) {
+        certPreviewBtn.addEventListener('click', function () {
+          certManualPreview = !certManualPreview;
+          certPreviewBtn.textContent = certManualPreview ? 'Masquer l’aperçu' : 'Aperçu du certificat';
+          renderCert(false);
+        });
+      }
+      if (certDownloadBtn) {
+        certDownloadBtn.addEventListener('click', function () {
+          var svgStr = buildCertSvg();
+          var blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'certificat-satona-academy.svg';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+      }
+
+      renderCert(false);
     }
 
     syncCourseUI();
