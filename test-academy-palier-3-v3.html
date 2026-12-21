@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tier 3: Master Your Seed & BIP39 — SATONA Academy</title>
+  <meta name="description" content="8 lessons on seed phrases, 128/256-bit entropy, BIP39, the 2,048-word list, 11-bit binary, checksums, and offline recovery, plus the live 11-Bit BIP39 Mini-Lab.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="assets/accueil-v3/pages-v3.css">
+  <link rel="stylesheet" href="assets/accueil-v3/academy-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · EN) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Home">
+        <img src="assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Primary navigation">
+        <a href="test-accueil-v3.html">Home</a>
+        <a href="test-howitworks-v3.html">How it works</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html">Security</a>
+        <a href="test-product-v3.html">The Kit</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy" href="test-academy-v3.html" aria-current="page">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Language">
+        <a href="./test-academy-palier-3-v3.html" lang="en" aria-current="true">EN</a>
+        <a href="fr/test-academy-palier-3-v3.html" lang="fr">FR</a>
+        <a href="de/test-academy-palier-3-v3.html" lang="de">DE</a>
+        <a href="it/test-academy-palier-3-v3.html" lang="it">IT</a>
+        <a href="es/test-academy-palier-3-v3.html" lang="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Order</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Open menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html">Home</a>
+    <a href="test-howitworks-v3.html">How it works</a>
+    <a href="test-bip39-v3.html">BIP39</a>
+    <a href="test-security-v3.html">Security</a>
+    <a href="test-product-v3.html">The Kit</a>
+    <a href="test-faq-v3.html">FAQ</a>
+    <a href="test-academy-v3.html" class="text-gold" aria-current="page">SATONA ACADEMY</a>
+  </div>
+
+  <main id="main" class="ac-main" data-ac-course="p3">
+    <div class="ac-sticky-bar">
+      <div class="v3-container ac-sticky-inner">
+        <nav class="ac-sticky-pills" aria-label="Tier 3 · Guardian navigation">
+          <a class="ac-step-pill" href="#lecon-3-1" data-step-pill="3.1">3.1 Seed</a>
+          <a class="ac-step-pill" href="#lecon-3-2" data-step-pill="3.2">3.2 Entropy</a>
+          <a class="ac-step-pill" href="#lecon-3-3" data-step-pill="3.3">3.3 BIP39</a>
+          <a class="ac-step-pill" href="#lecon-3-4" data-step-pill="3.4">3.4 2,048 Words</a>
+          <a class="ac-step-pill" href="#lecon-3-5" data-step-pill="3.5">3.5 11 Bits</a>
+          <a class="ac-step-pill" href="#labo-11-bits">11-Bit Lab</a>
+          <a class="ac-step-pill" href="#lecon-3-6" data-step-pill="3.6">3.6 Checksum</a>
+          <a class="ac-step-pill" href="#lecon-3-7" data-step-pill="3.7">3.7 Offline</a>
+          <a class="ac-step-pill" href="#lecon-3-8" data-step-pill="3.8">3.8 Restore</a>
+          <a class="ac-step-pill" href="#examen-p3">Exam</a>
+        </nav>
+        <div class="ac-sticky-meta" data-ac-palier-meta>0 / 8 lessons · 0 XP</div>
+      </div>
+      <div class="ac-read-rail" aria-hidden="true">
+        <div class="ac-read-rail-fill" data-ac-read-fill></div>
+      </div>
+    </div>
+
+    <section class="ac-hero">
+      <div class="ac-hero-media">
+        <img src="assets/accueil-v3/academy/img/palier_3_seed.svg" alt="11-bit binary grid and BIP39 encoding — Tier 3 Seed & BIP39" width="1536" height="864">
+      </div>
+      <div class="v3-container">
+        <div class="ac-hero-inner">
+          <div class="ac-breadcrumb">
+            <a href="test-academy-v3.html">← SATONA Academy</a>
+            <span>/</span>
+            <span>Tier 3 · Guardian</span>
+          </div>
+          <h1>Master your seed phrase &amp; BIP39.</h1>
+          <p class="ac-hero-lead">Look beneath the surface of your 12 or 24 words: cryptographic entropy, the immutable 2,048-word English list, 11-bit binary encoding (2¹¹ = 2,048), built-in checksums, and safe offline recovery.</p>
+          <div class="ac-hero-actions">
+            <a class="btn-gold" href="#lecon-3-1">Start Lesson 3.1</a>
+            <a class="btn-glass" href="#labo-11-bits">Open 11-Bit Mini-Lab</a>
+          </div>
+          <div class="ac-hero-meta">
+            <span><strong>8</strong> lessons</span>
+            <span><strong>24</strong> quiz questions</span>
+            <span>Goal: unlock the <strong>Unalterable</strong> rank</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-section">
+      <div class="v3-container">
+        <div class="ac-course-wrap">
+          <article class="ac-lesson" id="lecon-3-1" data-lesson-id="3.1">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 3.1 · Master Key</span>
+              <span class="ac-lesson-time">4 min read</span>
+            </div>
+            <h2>What is a seed phrase?</h2>
+            <p>A <button type="button" class="ac-term" data-term="seed">seed phrase</button> (12 or 24 words) is a human-friendly encoding of a massive random number that acts as the root of your entire wallet. From that one single root, your wallet deterministically derives billions of private keys and receiving addresses — for Bitcoin and other supported chains.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>One seed phrase regenerates every account and address inside your wallet.</li>
+                <li>Word order is strictly mandatory: swapping two words creates a completely different wallet.</li>
+                <li>Whoever possesses the seed phrase controls every derived key.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.1">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 3.1</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! Even swapping two adjacent words breaks the checksum and changes the wallet." data-exp-err="Word order is critical; every position carries exact cryptographic meaning.">
+                  <p class="ac-q-prompt">1. Does the order of words in a seed phrase matter?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Yes — word #1 through word #24 must stay in their exact original sequence.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">No, alphabetical order works identically.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Only the first and last words matter.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Hierarchical deterministic wallets derive endless keys from one seed." data-exp-err="One seed deterministically generates billions of keys and addresses.">
+                  <p class="ac-q-prompt">2. How many keys can a single 24-word seed phrase generate?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Billions of deterministic private keys and receiving addresses.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Only one single Bitcoin address.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Exactly 24 addresses.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! If a seed is ever exposed, create a fresh seed and transfer funds immediately." data-exp-err="A seed cannot be reset; you must create a new wallet and move funds on-chain.">
+                  <p class="ac-q-prompt">3. Can a seed phrase be changed without moving your funds?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">No — a new seed creates a brand-new wallet, so you must send funds on-chain to the new wallet.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Yes, you can click 'Forgot Password' to change it.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Yes, your hardware wallet rotates it weekly.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.1" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-2">Next lesson (3.2) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-3-2" data-lesson-id="3.2">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 3.2 · Randomness</span>
+              <span class="ac-lesson-time">5 min read</span>
+            </div>
+            <h2>Where do the 12 or 24 words come from?</h2>
+            <p>Your words are not chosen by a human — they are born from pure <button type="button" class="ac-term" data-term="entropie">cryptographic entropy</button>: 128 random bits for 12 words, or 256 random bits for 24 words. Humans are terrible at picking random words ("brainwallets" get cracked in seconds), whereas 256 bits of true hardware randomness yields 2²⁵⁶ combinations — roughly the number of atoms in the observable universe.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>12 words = 128 bits of entropy; 24 words = 256 bits of entropy.</li>
+                <li>Never invent your own seed phrase by picking favorite words.</li>
+                <li>True hardware entropy makes brute-force guessing physically impossible.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.2">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 3.2</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! 256 bits of entropy gives astronomical cryptographic security." data-exp-err="12 words encode 128 bits of entropy; 24 words encode 256 bits.">
+                  <p class="ac-q-prompt">1. How many bits of cryptographic entropy back a 24-word BIP39 seed?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">256 bits of entropy.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">24 bits.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">64 bits.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Always rely on true cryptographic randomness." data-exp-err="Human-chosen words have tiny entropy and fail BIP39’s built-in checksum.">
+                  <p class="ac-q-prompt">2. Why should you NEVER make up your own 12 or 24 words from memory?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Human choices are predictable and easily cracked by automated attackers (and fail the checksum).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because hardware wallets refuse English words.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because it costs extra network fees.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! Both 12-word (128-bit) and 24-word (256-bit) seeds are unbreakable when generated properly." data-exp-err="2¹²⁸ combinations are far beyond any feasible brute-force attack.">
+                  <p class="ac-q-prompt">3. Why are 128 bits (12 words) already considered cryptographically secure?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">2¹²⁸ is an astronomically huge search space that no supercomputer can brute-force.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because wallets lock after 3 guesses.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because 12 is a lucky number.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.2" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-3">Next lesson (3.3) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-3-3" data-lesson-id="3.3">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 3.3 · Open Standard</span>
+              <span class="ac-lesson-time">5 min read</span>
+            </div>
+            <h2>Understanding BIP39</h2>
+            <p>Introduced in 2013, <button type="button" class="ac-term" data-term="bip39">BIP39</button> (Bitcoin Improvement Proposal 39) turned raw, error-prone hexadecimal keys into 12 or 24 clean English words. Because BIP39 is an open, public specification adopted across the entire industry, a backup created on a Ledger today can be restored on a Trezor, BitBox02, Coldcard, or Sparrow decades from now.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>BIP39 is an open standard — zero company owns or controls it.</li>
+                <li>It guarantees cross-brand wallet portability for decades.</li>
+                <li>SATONA encodes BIP39 natively without any proprietary cipher.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.3">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 3.3</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! BIP39 is the universal open mnemonic standard." data-exp-err="BIP39 stands for Bitcoin Improvement Proposal 39.">
+                  <p class="ac-q-prompt">1. What does BIP39 stand for?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Bitcoin Improvement Proposal 39 — the open standard for mnemonic recovery phrases.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Bank Identification Protocol 39.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">A proprietary SATONA encryption algorithm.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Zero vendor lock-in is core to true sovereignty." data-exp-err="Open standards guarantee permanent recoverability even if no company exists.">
+                  <p class="ac-q-prompt">2. Why is SATONA built purely around BIP39 instead of a secret proprietary code?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">So you can always decode and restore your backup decades later without depending on SATONA.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because proprietary codes are illegal.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">To make the coin heavier.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exactly! Cross-brand compatibility is BIP39’s superpower." data-exp-err="Any BIP39-compatible wallet derives the same master seed from the same words.">
+                  <p class="ac-q-prompt">3. Can a 24-word BIP39 seed created on a Trezor be restored on a Ledger or BitBox02?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Yes — all BIP39-compliant wallets recover the exact same master seed.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">No, every brand uses incompatible words.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Only by paying a transfer fee.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.3" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-4">Next lesson (3.4) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-3-4" data-lesson-id="3.4">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 3.4 · The Wordlist</span>
+              <span class="ac-lesson-time">4 min read</span>
+            </div>
+            <h2>The 2,048 BIP39 words</h2>
+            <p>The official English BIP39 wordlist was carefully curated: 2,048 distinct, alphabetically sorted words from <span class="mono text-gold">0000 = abandon</span> to <span class="mono text-gold">2047 = zoo</span>. Similar-sounding pairs were excluded, and <strong>the first 4 letters uniquely identify every single word</strong> in the list.</p>
+            <p>Even if English is not your native language, always use the official English BIP39 wordlist — it is the only list guaranteed to be supported by 100% of wallets worldwide.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>2,048 fixed English words, indexed 0000 (abandon) to 2047 (zoo).</li>
+                <li>Every word is uniquely identified by its first 4 letters.</li>
+                <li>Always stick to the official English wordlist for universal wallet compatibility.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.4">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 3.4</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! Exactly 2,048 words — which equals 2¹¹." data-exp-err="The BIP39 wordlist contains exactly 2,048 words (0 to 2047).">
+                  <p class="ac-q-prompt">1. How many words are in the official BIP39 wordlist?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">2,048 words (indexed 0000 to 2047).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">1,000 words.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">10,000 words.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! That design eliminates ambiguity during recovery." data-exp-err="Every word in the BIP39 list has a unique 4-letter prefix.">
+                  <p class="ac-q-prompt">2. What is unique about the first 4 letters of every English BIP39 word?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">No two words share the same first 4 letters, making identification unambiguous.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">They are always vowels.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">They must be typed in uppercase.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! Never translate BIP39 words — always keep the official English words." data-exp-err="The official English BIP39 wordlist is universally supported by all wallets.">
+                  <p class="ac-q-prompt">3. Which BIP39 wordlist language offers 100% universal compatibility across all wallets?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">The official English BIP39 wordlist.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Any local slang list.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Translating the words yourself with Google Translate.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.4" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-5">Next lesson (3.5) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-3-5" data-lesson-id="3.5">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 3.5 · Binary Bridge</span>
+              <span class="ac-lesson-time">5 min read</span>
+            </div>
+            <h2>Understanding the 11 bits</h2>
+            <p>Why does the BIP39 list contain precisely 2,048 words? Because <strong>2¹¹ = 2,048</strong>! Every index from 0 to 2,047 maps cleanly onto <button type="button" class="ac-term" data-term="binaire">11 binary bits</button> with weights <span class="mono text-gold">1024 · 512 · 256 · 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</span>.</p>
+            <p>That is the exact bridge to your solid brass SATONA coin: each word becomes 11 cells where you punch only the <span class="mono text-gold">1</span>s. Zero plaintext words on the metal, yet 100% decodable by simple addition. Try it live in the Mini-Lab below!</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>2¹¹ = 2,048: 11 bits represent every single BIP39 word with zero waste.</li>
+                <li>To decode any row on SATONA, add the weights (1024..1) of the punched cells.</li>
+                <li>1 = punched cell, 0 = blank cell — discreet, permanent, and universally decodable.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.5">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 3.5</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! 11 bits encode every index from 0000 to 2047 cleanly." data-exp-err="2¹¹ = 2,048, which matches the 2,048 words of BIP39.">
+                  <p class="ac-q-prompt">1. Why does each word row on a SATONA coin have exactly 11 cells?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Because 2¹¹ = 2,048, matching the exact size of the BIP39 wordlist (0–2047).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because 11 is the maximum length of English words.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because there are 11 months in a year.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Simple mental addition decodes any SATONA row in seconds." data-exp-err="Add the punched weights: 64 + 16 + 4 + 2 = 86.">
+                  <p class="ac-q-prompt">2. What is the binary index if only the weights 64, 16, 4, and 2 are punched?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">86 (64 + 16 + 4 + 2 = 86).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">42.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">128.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! 0000 = all blank (abandon), and 2047 = all 11 punched (zoo)." data-exp-err="Index 0 is 00000000000 (no cells punched); 2047 is 11111111111 (zoo).">
+                  <p class="ac-q-prompt">3. What does index #0000 ('abandon') look like in 11-bit binary?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">00000000000 (zero cells punched).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">11111111111 (all 11 cells punched).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">10000000000.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.5" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#labo-11-bits">Open 11-Bit Mini-Lab →</a>
+            </div>
+          </article>
+
+          <section class="ac-sim" id="labo-11-bits" data-ac-lab11 aria-label="11-Bit BIP39 Interactive Mini-Lab">
+            <div class="ac-sim-head">
+              <p class="eyebrow">INTERACTIVE LAB · TIER 3</p>
+              <h2>11-Bit BIP39 Mini-Lab</h2>
+              <p>Type any single English BIP39 word (or index 0–2047) or click the 11 weighted bits below to preview the exact SATONA brass punch row live.</p>
+            </div>
+
+            <div class="ac-lab11-top">
+              <input type="text" class="ac-lab11-input" data-lab11-input value="satoshi" placeholder="Type a BIP39 word or #index (e.g. satoshi, 0000, zoo)" autocomplete="off" spellcheck="false" aria-label="BIP39 word or index">
+              <button type="button" class="btn-glass btn-sm" data-lab11-random>🎲 Random word</button>
+              <button type="button" class="btn-glass btn-sm" data-lab11-reset>↺ Reset</button>
+            </div>
+            <p class="ac-lab11-feedback" data-lab11-feedback aria-live="polite"></p>
+
+            <div class="ac-lab11-presets">
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="abandon">abandon</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="brass">brass</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="coin">coin</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="gold">gold</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="metal">metal</button>
+              <button type="button" class="ac-lab11-preset is-active" data-lab11-preset="satoshi">satoshi</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="seed">seed</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="vault">vault</button>
+              <button type="button" class="ac-lab11-preset" data-lab11-preset="zoo">zoo</button>
+            </div>
+
+            <div class="ac-lab11-bits" role="group" aria-label="11 clickable binary weights">
+              <button type="button" class="ac-lab11-bit" data-lab11-bit="1024" aria-pressed="false"><span class="ac-lab11-bit-w">1024</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="512" aria-pressed="false"><span class="ac-lab11-bit-w">512</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="256" aria-pressed="false"><span class="ac-lab11-bit-w">256</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="128" aria-pressed="false"><span class="ac-lab11-bit-w">128</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="64" aria-pressed="false"><span class="ac-lab11-bit-w">64</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="32" aria-pressed="false"><span class="ac-lab11-bit-w">32</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="16" aria-pressed="false"><span class="ac-lab11-bit-w">16</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="8" aria-pressed="false"><span class="ac-lab11-bit-w">8</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="4" aria-pressed="false"><span class="ac-lab11-bit-w">4</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="2" aria-pressed="false"><span class="ac-lab11-bit-w">2</span><span class="ac-lab11-bit-val">0</span></button><button type="button" class="ac-lab11-bit" data-lab11-bit="1" aria-pressed="false"><span class="ac-lab11-bit-w">1</span><span class="ac-lab11-bit-val">0</span></button>
+            </div>
+
+            <div class="ac-lab11-readout">
+              <div><span>BIP39 Word</span><strong data-lab11-word>satoshi</strong></div>
+              <div><span>Index</span><strong data-lab11-index>#1531</strong></div>
+              <div><span>11-Bit Binary</span><strong data-lab11-bin>10111111011</strong></div>
+            </div>
+
+            <div class="ac-lab11-brass">
+              <span class="ac-lab11-brass-lbl">SATONA Brass Row Preview (1024 → 1)</span>
+              <div class="ac-lab11-brass-cells">
+                <span class="ac-lab11-cell" data-lab11-brass="0"></span><span class="ac-lab11-cell" data-lab11-brass="1"></span><span class="ac-lab11-cell" data-lab11-brass="2"></span><span class="ac-lab11-cell" data-lab11-brass="3"></span><span class="ac-lab11-cell" data-lab11-brass="4"></span><span class="ac-lab11-cell" data-lab11-brass="5"></span><span class="ac-lab11-cell" data-lab11-brass="6"></span><span class="ac-lab11-cell" data-lab11-brass="7"></span><span class="ac-lab11-cell" data-lab11-brass="8"></span><span class="ac-lab11-cell" data-lab11-brass="9"></span><span class="ac-lab11-cell" data-lab11-brass="10"></span>
+              </div>
+            </div>
+
+            <p class="ac-sim-takeaway" data-lab11-sum></p>
+          </section>
+
+          <article class="ac-lesson" id="lecon-3-6" data-lesson-id="3.6">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 3.6 · Error Detection</span>
+              <span class="ac-lesson-time">4 min read</span>
+            </div>
+            <h2>Understanding the checksum</h2>
+            <p>A 24-word seed actually encodes 264 bits total (24 × 11): 256 bits of pure entropy plus an 8-bit SHA-256 <button type="button" class="ac-term" data-term="checksum">checksum</button> embedded in the final word. For 12 words, it is 128 bits + a 4-bit checksum.</p>
+            <p>If you mistype a word, punch a wrong bit, or swap two words during restoration, the checksum fails immediately and your wallet warns you instead of silently opening an empty decoy wallet.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>The last word of every BIP39 seed embeds a SHA-256 checksum (4 bits for 12 words, 8 bits for 24 words).</li>
+                <li>A failed checksum instantly flags transcription or word-order errors.</li>
+                <li>Never pick the 24th word randomly — it must be computed mathematically from the first 23.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.6">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 3.6</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! The checksum acts as an instant built-in integrity check." data-exp-err="The checksum catches transcription errors before you restore a wrong wallet.">
+                  <p class="ac-q-prompt">1. What is the purpose of the BIP39 checksum in the final word?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">To detect typos, punched-bit mistakes, or swapped word order during recovery.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">To encrypt your email address.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">To speed up mining.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! 256 + 8 = 264, which divides cleanly by 11 into 24 words." data-exp-err="A 24-word seed uses 256 bits of entropy plus an 8-bit checksum.">
+                  <p class="ac-q-prompt">2. How many checksum bits are embedded in a 24-word BIP39 seed?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">8 bits (256 entropy + 8 checksum = 264 bits = 24 × 11).</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">100 bits.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">0 bits.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! The final word must satisfy the SHA-256 checksum." data-exp-err="With an 8-bit checksum, only 1 out of 256 random 24-word combinations is valid.">
+                  <p class="ac-q-prompt">3. If you pick 24 random BIP39 words out of a hat, will they usually form a valid seed?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">No — only 1 in 256 combinations passes the 8-bit checksum.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Yes, 100% of combinations are valid.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Only on Mondays.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.6" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-7">Next lesson (3.7) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-3-7" data-lesson-id="3.7">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 3.7 · Generation Hygiene</span>
+              <span class="ac-lesson-time">5 min read</span>
+            </div>
+            <h2>Creating a seed offline</h2>
+            <p>A seed phrase is only as safe as the moment it is born. Always generate your seed 100% offline on a reputable hardware wallet — never on a website, browser extension, or random mobile app connected to Wi-Fi. Work alone, away from cameras, transcribe directly onto your SATONA coin using the printed BIP39 PDF, and destroy any temporary paper draft.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>Generate seeds exclusively on an offline hardware wallet.</li>
+                <li>Never use online seed generators or photograph your words.</li>
+                <li>Use the printed offline BIP39 PDF when converting words to punch on SATONA.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.7">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 3.7</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! Offline hardware generation keeps your entropy away from the Internet." data-exp-err="Never generate a real seed online — always use an offline hardware wallet.">
+                  <p class="ac-q-prompt">1. What is the safest way to generate a brand-new 24-word seed phrase?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Offline on a genuine hardware wallet directly from the manufacturer.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">On a free 'BIP39 generator' website.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">By asking an online chat bot to invent 24 words.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Zero photos, ever." data-exp-err="Deleted photos often persist in cloud trash bins and backups — never photograph a seed.">
+                  <p class="ac-q-prompt">2. Should you take a quick smartphone photo of your 24 words 'just while setting up'?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Never — phones sync to cloud galleries and malware scans photos via OCR.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Yes, as long as you delete it next week.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Only in airplane mode with iCloud on.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Right! Air-gapped conversion using the printed PDF keeps zero digital trace." data-exp-err="Always convert real words offline using the printed BIP39 PDF.">
+                  <p class="ac-q-prompt">3. How should you convert your real words into 11-bit binary for SATONA?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Offline using the printed BIP39 binary PDF chart.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">By pasting all 24 words into an online search bar.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">By emailing them to yourself.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.7" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#lecon-3-8">Next lesson (3.8) →</a>
+            </div>
+          </article>
+
+          <article class="ac-lesson" id="lecon-3-8" data-lesson-id="3.8">
+            <div class="ac-lesson-head">
+              <span class="ac-lesson-num">Lesson 3.8 · Recovery Drill</span>
+              <span class="ac-lesson-time">5 min read</span>
+            </div>
+            <h2>Restoring a wallet</h2>
+            <p>An untested backup is an assumption, not a guarantee. Before sending significant funds to a new wallet, always verify your punched SATONA coin using your hardware wallet’s built-in <strong>Recovery Check</strong> (dry-run verification) app — or wipe the empty device and restore from your brass coin to confirm it regenerates the exact same receiving address.</p>
+            <div class="ac-callout">
+              <p class="ac-callout-title">Key takeaways</p>
+              <ul>
+                <li>Always audit your punched SATONA backup before funding the wallet.</li>
+                <li>Use your hardware wallet’s built-in Recovery Check app to test safely offline.</li>
+                <li>Confirming the exact same receiving address proves 100% backup accuracy.</li>
+              </ul>
+            </div>
+
+            <div class="ac-quiz" data-ac-quiz="3.8">
+              <div class="ac-quiz-head">
+                <p class="ac-quiz-title">Mini-quiz · Lesson 3.8</p>
+                <span class="ac-quiz-score" data-quiz-score>Score: 0 / 3</span>
+              </div>
+              <div class="ac-q-list">
+                <div class="ac-q-card" data-q-card data-exp-ok="Correct! A dry-run test turns hope into verified certainty." data-exp-err="Testing recovery while empty catches any mistake with zero financial risk.">
+                  <p class="ac-q-prompt">1. Why should you test recovering your seed BEFORE sending large savings?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">To prove with 100% certainty that your backup has zero transcription or punching errors.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">To double your bitcoin balance.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Because wallets expire after 7 days.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Spot on! Recovery Check verifies your backup offline without wiping the device." data-exp-err="Recovery Check validates your written/punched seed directly on the hardware wallet.">
+                  <p class="ac-q-prompt">2. What does a hardware wallet’s 'Recovery Check' feature do?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Lets you enter your backed-up words directly on the device to verify they match the active seed.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Uploads your seed to the manufacturer for safekeeping.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Resets your PIN code remotely.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+
+                <div class="ac-q-card" data-q-card data-exp-ok="Exactly! Keeping entry on the device protects against PC keyloggers." data-exp-err="Always enter recovery words directly on the hardware wallet itself.">
+                  <p class="ac-q-prompt">3. When restoring a wallet on a new device, where should you type the 24 words?</p>
+                  <div class="ac-q-options">
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="true">Directly on the hardware wallet’s own buttons/screen — never on a PC keyboard.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Into a web browser form.</button>
+                    <button type="button" class="ac-q-opt" data-q-opt data-correct="false">Into a desktop text file first.</button>
+                  </div>
+                  <p class="ac-q-feedback" data-q-feedback></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ac-lesson-foot">
+              <button type="button" class="ac-complete-btn" data-complete-lesson="3.8" aria-pressed="false">Mark lesson as completed (+50 XP)</button>
+              <a class="ac-tool-link" href="#examen-p3">Take Tier 3 Exam →</a>
+            </div>
+          </article>
+
+          <section class="ac-exam" id="examen-p3" data-ac-exam="p3">
+            <div class="ac-exam-head">
+              <p class="eyebrow">TIER VALIDATION · +150 XP</p>
+              <h2>Tier 3 Exam — Unlock the Unalterable Rank</h2>
+              <p>Answer all 5 questions (4/5 required) to validate Tier 3, earn +150 XP, and unlock the Unalterable rank.</p>
+            </div>
+            <div class="ac-q-list">
+              <div class="ac-q-card" data-exam-q data-exp="11 binary bits encode exactly 2,048 unique values (0000 to 2047).">
+                <p class="ac-q-prompt">1. Why are there exactly 2,048 words in the official BIP39 wordlist?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Because 2¹¹ = 2,048, so every word maps cleanly to 11 binary bits.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Because the English dictionary has 2,048 words.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Because Satoshi chose it at random.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="24 words = 256 bits of entropy + 8 bits of SHA-256 checksum.">
+                <p class="ac-q-prompt">2. How much cryptographic entropy does a 24-word BIP39 seed represent?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">256 bits of entropy (+ 8-bit checksum).</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">24 bits.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">512 words.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="The checksum inside the final word immediately detects word-order or bit errors.">
+                <p class="ac-q-prompt">3. What happens if you accidentally swap two words when restoring your wallet?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">The BIP39 checksum fails immediately and the wallet flags an invalid phrase.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">The wallet auto-sorts them alphabetically.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Your coins move to another blockchain.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Simple addition of punched weights (1024..1) gives the exact BIP39 index.">
+                <p class="ac-q-prompt">4. How do you decode a punched row on your SATONA coin without any computer?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Add the binary weights (1024..1) of the punched cells and look up that index in the public BIP39 list.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Scan the coin with an NFC phone.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Call SATONA customer support.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+
+              <div class="ac-q-card" data-exam-q data-exp="Running an offline Recovery Check proves your backup is 100% accurate.">
+                <p class="ac-q-prompt">5. What is the best practice before transferring large funds to a new hardware wallet?</p>
+                <div class="ac-q-options">
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="true">Verify your punched SATONA backup via the device’s offline Recovery Check.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Take a backup photo on your smartphone.</button>
+                  <button type="button" class="ac-q-opt" data-exam-opt data-correct="false">Type all 24 words into a cloud note.</button>
+                </div>
+                <p class="ac-q-feedback" data-q-feedback></p>
+              </div>
+            </div>
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" class="btn-gold" data-exam-submit>Submit Tier 3 Exam</button>
+              <a class="btn-glass" href="test-academy-palier-4-v3.html">Tier 4 — Metal Protection →</a>
+              <a class="btn-glass" href="test-academy-v3.html">Back to Academy Hub</a>
+            </div>
+            <div class="ac-exam-result" data-exam-result aria-live="polite"></div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ac-glossary-pop" data-ac-glossary-pop role="dialog" aria-label="Term definition">
+    <div class="ac-glossary-pop-head">
+      <span class="ac-glossary-pop-title" data-pop-title>Term</span>
+      <button type="button" class="ac-glossary-pop-close" data-pop-close aria-label="Close">✕</button>
+    </div>
+    <p data-pop-body></p>
+  </div>
+
+  <!-- ==================== UNIFIED FOOTER (EN) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Solid brass BIP39 recovery backup. Engineered offline in Europe to outlast fire, water, and decades.</p>
+        </div>
+
+        <nav aria-label="Explore">
+          <h2>EXPLORE</h2>
+          <a href="test-accueil-v3.html">Home</a>
+          <a href="test-howitworks-v3.html">How it works</a>
+          <a href="test-product-v3.html">The Kit</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Tools and security">
+          <h2>TOOLS &amp; SECURITY</h2>
+          <a href="test-bip39-v3.html">BIP39 Wordlist</a>
+          <a href="test-binary-v3.html">Binary Code</a>
+          <a href="test-visualizer-v3.html">Visualizer</a>
+          <a href="test-security-v3.html">Security</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>NEED HELP?</h2>
+          <p style="margin:0;">Questions about your kit, punching, or order?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Download BIP39 PDF</a>
+        </div>
+
+        <nav aria-label="Legal information">
+          <h2>LEGAL</h2>
+          <a href="test-legal-v3.html">Legal notice</a>
+          <a href="test-privacy-v3.html">Privacy policy</a>
+          <a href="test-terms-v3.html">Terms of sale</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. All rights reserved. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Language">
+          <a href="./test-academy-palier-3-v3.html" lang="en" aria-current="true">EN</a>
+          <a href="fr/test-academy-palier-3-v3.html" lang="fr">FR</a>
+          <a href="de/test-academy-palier-3-v3.html" lang="de">DE</a>
+          <a href="it/test-academy-palier-3-v3.html" lang="it">IT</a>
+          <a href="es/test-academy-palier-3-v3.html" lang="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/accueil-v3/i18n/en.js"></script>
+  <script src="assets/accueil-v3/v3.js"></script>
+  <script src="assets/accueil-v3/bip39-words.js"></script>
+  <script src="assets/accueil-v3/academy-v3.js"></script>
+</body>
+</html>
