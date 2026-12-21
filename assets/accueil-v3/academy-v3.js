@@ -4,6 +4,8 @@
    ========================================================================== */
 (function () {
   'use strict';
+  var I18N = (window.SATONA_I18N && window.SATONA_I18N.academy) || null;
+  var LOCALE = (window.SATONA_I18N && window.SATONA_I18N.locale) || 'fr-FR';
 
   var STORAGE_KEY = 'satona_academy_v3_progress';
   var TOTAL_LESSONS = 45;
@@ -18,10 +20,13 @@
     { id: 'p5', name: 'Souverain', code: 'N5', minExams: 5 },
     { id: 'p6', name: 'Trader averti', code: 'N6', minExams: 6 }
   ];
+  if (I18N && Array.isArray(I18N.ranks)) {
+    RANKS.forEach(function (r, idx) { if (I18N.ranks[idx]) r.name = I18N.ranks[idx]; });
+  }
 
   var PALIER_COUNTS = { p0: 5, p1: 6, p2: 6, p3: 8, p4: 6, p5: 6, p6: 8 };
 
-  var GLOSSARY = {
+  var GLOSSARY = (I18N && I18N.glossary) || {
     inflation: {
       title: 'Inflation',
       def: 'Hausse générale des prix dans le temps. Concrètement, 100 € achètent moins de biens aujourd’hui qu’il y a dix ans.'
@@ -350,14 +355,14 @@
         var txt = card.querySelector('[data-palier-prog-text]');
         var bar = card.querySelector('[data-palier-prog-fill]');
         var cta = card.querySelector('[data-palier-cta]');
-        if (txt) txt.textContent = info.done + ' / ' + info.total + ' leçons';
+        if (txt) txt.textContent = info.done + ' / ' + info.total + ' ' + ((I18N && I18N.hub && I18N.hub.lessonsUnit) || 'leçons');
         if (bar) bar.style.width = info.pct + '%';
         var palierHref = card.getAttribute('data-palier-href');
         if (cta && palierHref && info.done > 0) {
           var pNum = pid.replace('p', '');
           cta.textContent = info.done >= info.total
-            ? 'Revoir le Palier ' + pNum
-            : 'Continuer le Palier ' + pNum + ' (' + info.done + '/' + info.total + ')';
+            ? (I18N && I18N.hub && I18N.hub.reviewPalier ? I18N.hub.reviewPalier(pNum) : 'Revoir le Palier ' + pNum)
+            : (I18N && I18N.hub && I18N.hub.continuePalier ? I18N.hub.continuePalier(pNum, info.done, info.total) : 'Continuer le Palier ' + pNum + ' (' + info.done + '/' + info.total + ')');
         }
       });
     }
@@ -371,17 +376,17 @@
       resetBtn.addEventListener('click', function () {
         if (!resetBtn.classList.contains('is-confirm')) {
           resetBtn.classList.add('is-confirm');
-          resetBtn.textContent = 'Confirmer la réinitialisation ?';
+          resetBtn.textContent = (I18N && I18N.hub && I18N.hub.confirmReset) || 'Confirmer la réinitialisation ?';
           confirmTimer = window.setTimeout(function () {
             resetBtn.classList.remove('is-confirm');
-            resetBtn.textContent = 'Réinitialiser';
+            resetBtn.textContent = (I18N && I18N.hub && I18N.hub.reset) || 'Réinitialiser';
           }, 4000);
           return;
         }
         if (confirmTimer) window.clearTimeout(confirmTimer);
         saveState(defaultState());
         resetBtn.classList.remove('is-confirm');
-        resetBtn.textContent = 'Réinitialiser';
+        resetBtn.textContent = (I18N && I18N.hub && I18N.hub.reset) || 'Réinitialiser';
         renderDashboard();
       });
     }
@@ -448,14 +453,14 @@
             return levelMatch && item.haystack.indexOf(q) !== -1;
           });
           resultsBox.classList.add('is-visible');
-          resultsCount.textContent = matches.length + (matches.length > 1 ? ' leçons trouvées' : ' leçon trouvée');
+          resultsCount.textContent = I18N && I18N.hub && I18N.hub.lessonsFound ? I18N.hub.lessonsFound(matches.length) : (matches.length + (matches.length > 1 ? ' leçons trouvées' : ' leçon trouvée'));
           if (!matches.length) {
-            resultsList.innerHTML = '<p style="margin:0;color:var(--steel);font-size:0.88rem;">Aucune leçon ne correspond à « ' + (searchInput.value || '') + ' ». Essayez « bitcoin », « wallet », « seed » ou « trading ».</p>';
+            resultsList.innerHTML = '<p style="margin:0;color:var(--steel);font-size:0.88rem;">' + (I18N && I18N.hub && I18N.hub.noLessonFound ? I18N.hub.noLessonFound(searchInput.value || '') : 'Aucune leçon ne correspond à « ' + (searchInput.value || '') + ' ». Essayez « bitcoin », « wallet », « seed » ou « trading ».') + '</p>';
           } else {
             resultsList.innerHTML = matches.map(function (m) {
               var tag = m.href ? '<a class="ac-search-item" href="' + m.href + '#lecon-' + m.num.replace('.', '-') + '">' : '<div class="ac-search-item">';
               var closeTag = m.href ? '</a>' : '</div>';
-              var badge = m.href ? 'Disponible · ' + m.dur : 'Bientôt · ' + m.dur;
+              var badge = m.href ? ((I18N && I18N.hub && I18N.hub.available) || 'Disponible') + ' · ' + m.dur : ((I18N && I18N.hub && I18N.hub.comingSoon) || 'Bientôt') + ' · ' + m.dur;
               return tag +
                 '<div class="ac-search-item-top"><span>' + m.palierName + ' · ' + m.num + '</span><span>' + badge + '</span></div>' +
                 '<h3>' + m.title + '</h3>' +
@@ -516,7 +521,7 @@
 
       var metaEl = document.querySelector('[data-ac-palier-meta]');
       if (metaEl) {
-        metaEl.textContent = pInfo.done + ' / ' + pInfo.total + ' leçons · ' + stats.xp + ' XP';
+        metaEl.textContent = pInfo.done + ' / ' + pInfo.total + ' ' + ((I18N && I18N.hub && I18N.hub.lessonsUnit) || 'leçons') + ' · ' + stats.xp + ' XP';
       }
 
       document.querySelectorAll('[data-lesson-id]').forEach(function (sec) {
@@ -527,7 +532,7 @@
         if (btn) {
           btn.classList.toggle('is-done', isDone);
           btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
-          btn.textContent = isDone ? '✓ Leçon terminée (+50 XP)' : 'Marquer la leçon comme terminée (+50 XP)';
+          btn.textContent = isDone ? ((I18N && I18N.course && I18N.course.lessonDone) || '✓ Leçon terminée (+50 XP)') : ((I18N && I18N.course && I18N.course.markLessonDone) || 'Marquer la leçon comme terminée (+50 XP)');
         }
         var pill = document.querySelector('[data-step-pill="' + lid + '"]');
         if (pill) pill.classList.toggle('is-done', isDone);
@@ -561,7 +566,7 @@
           }
         });
         if (scoreEl) {
-          scoreEl.textContent = 'Score : ' + correct + ' / ' + qCards.length;
+          scoreEl.textContent = ((I18N && I18N.course && I18N.course.scorePrefix) || 'Score : ') + correct + ' / ' + qCards.length;
         }
         if (answered === qCards.length) {
           var st = loadState();
@@ -573,8 +578,8 @@
       qCards.forEach(function (card) {
         var opts = Array.prototype.slice.call(card.querySelectorAll('[data-q-opt]'));
         var fb = card.querySelector('[data-q-feedback]');
-        var okText = card.getAttribute('data-exp-ok') || 'Bonne réponse !';
-        var errText = card.getAttribute('data-exp-err') || 'Pas tout à fait.';
+        var okText = card.getAttribute('data-exp-ok') || (I18N && I18N.course && I18N.course.defaultOk) || 'Bonne réponse !';
+        var errText = card.getAttribute('data-exp-err') || (I18N && I18N.course && I18N.course.defaultErr) || 'Pas tout à fait.';
 
         opts.forEach(function (opt) {
           opt.addEventListener('click', function () {
@@ -629,7 +634,7 @@
           var minPass = totalQ >= 6 ? 5 : 4;
           if (answered < totalQ) {
             resultBox.className = 'ac-exam-result is-visible is-fail';
-            resultBox.innerHTML = '<strong>Il reste ' + (totalQ - answered) + ' question(s) sans réponse.</strong> Sélectionnez une réponse pour chacune des ' + totalQ + ' questions avant de valider.';
+            resultBox.innerHTML = I18N && I18N.course && I18N.course.examUnanswered ? I18N.course.examUnanswered(totalQ - answered, totalQ) : ('<strong>Il reste ' + (totalQ - answered) + ' question(s) sans réponse.</strong> Sélectionnez une réponse pour chacune des ' + totalQ + ' questions avant de valider.');
             return;
           }
           var score = 0;
@@ -656,7 +661,7 @@
           saveState(st);
           syncCourseUI();
 
-          var EXAM_META = {
+          var EXAM_META = (I18N && I18N.course && I18N.course.examMeta) || {
             p0: {
               rank: 'Initié',
               summary: 'Vous maîtrisez désormais les fondations de la monnaie numérique, les grandes familles de crypto, la volatilité et les pièges à éviter lors d’un premier achat.',
@@ -719,15 +724,15 @@
           if (passed) {
             resultBox.className = 'ac-exam-result is-visible is-pass';
             resultBox.innerHTML =
-              '<p style="margin:0 0 8px;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#9be8bc;">Examen réussi · ' + score + ' / ' + totalQ + ' · +150 XP</p>' +
-              '<h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.65rem;color:var(--ivory);">Félicitations ! Vous débloquez le rang « ' + meta.rank + ' ».</h3>' +
+              '<p style="margin:0 0 8px;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#9be8bc;">' + (I18N && I18N.course && I18N.course.examPassHeader ? I18N.course.examPassHeader(score, totalQ) : 'Examen réussi · ' + score + ' / ' + totalQ + ' · +150 XP') + '</p>' +
+              '<h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.65rem;color:var(--ivory);">' + (I18N && I18N.course && I18N.course.examPassTitle ? I18N.course.examPassTitle(meta.rank) : 'Félicitations ! Vous débloquez le rang « ' + meta.rank + ' ».') + '</h3>' +
               '<p style="margin:0 0 16px;color:var(--ivory-soft);font-size:0.93rem;">' + meta.summary + '</p>' +
               '<div style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn-gold" href="' + meta.nextHref + '">' + meta.nextLabel + '</a><a class="btn-glass" href="' + meta.altHref + '">' + meta.altLabel + '</a></div>';
           } else {
             resultBox.className = 'ac-exam-result is-visible is-fail';
             resultBox.innerHTML =
-              '<p style="margin:0 0 6px;font-family:var(--font-mono);font-size:0.78rem;color:#ffb4b4;">Score : ' + score + ' / ' + totalQ + ' (' + minPass + '/' + totalQ + ' requis)</p>' +
-              '<p style="margin:0;color:var(--ivory-soft);font-size:0.92rem;">Relisez les explications affichées sous chaque question et retentez votre chance tout de suite : l’important est de comprendre, pas de mémoriser par cœur.</p>';
+              '<p style="margin:0 0 6px;font-family:var(--font-mono);font-size:0.78rem;color:#ffb4b4;">' + (I18N && I18N.course && I18N.course.examFailScore ? I18N.course.examFailScore(score, totalQ, minPass) : 'Score : ' + score + ' / ' + totalQ + ' (' + minPass + '/' + totalQ + ' requis)') + '</p>' +
+              '<p style="margin:0;color:var(--ivory-soft);font-size:0.92rem;">' + ((I18N && I18N.course && I18N.course.examFailBody) || 'Relisez les explications affichées sous chaque question et retentez votre chance tout de suite : l’important est de comprendre, pas de mémoriser par cœur.') + '</p>';
           }
         });
       }
@@ -798,7 +803,7 @@
       var outTakeaway = sim.querySelector('[data-out-takeaway]');
 
       function fmtEur(n) {
-        return n.toFixed(2).replace('.', ',') + ' €';
+        return I18N && I18N.simP0 && I18N.simP0.fmtEur ? I18N.simP0.fmtEur(n) : (n.toFixed(2).replace('.', ',') + ' €');
       }
 
       function renderSim() {
@@ -808,26 +813,27 @@
         var sovSub = 'Garde déléguée (PSAN/MiCA)';
         var takeaway = '';
 
+        var sp0 = I18N && I18N.simP0;
         if (scenario === 'app') {
           feePct = 0.03;
           flatFee = 0;
-          sovLabel = 'Faible (garde appli)';
-          sovSub = 'Vous détenez une créance, pas vos clés';
-          takeaway = 'Les applications « 0 % de commission » se rémunèrent presque toujours sur un spread caché d’environ 2,5 % à 4 %. Sur ' + amount + ' €, vous démarrez déjà en négatif avant même que le marché ne bouge, et vos fonds restent chez l’intermédiaire.';
+          sovLabel = (sp0 && sp0.app.sovLabel) || 'Faible (garde appli)';
+          sovSub = (sp0 && sp0.app.sovSub) || 'Vous détenez une créance, pas vos clés';
+          takeaway = (sp0 && sp0.app.takeaway) ? sp0.app.takeaway(amount) : 'Les applications « 0 % de commission » se rémunèrent presque toujours sur un spread caché d’environ 2,5 % à 4 %. Sur ' + amount + ' €, vous démarrez déjà en négatif avant même que le marché ne bouge, et vos fonds restent chez l’intermédiaire.';
         } else if (scenario === 'dca') {
           feePct = 0.005;
           flatFee = 0;
-          sovLabel = 'Intermédiaire';
-          sovSub = 'Frais maîtrisés, idéal pour débuter';
-          takeaway = 'Un achat récurrent (DCA) sur une plateforme européenne régulée limite les frais autour de 0,5 % et évite d’acheter sous le coup de l’émotion. Dès que votre épargne devient significative, l’étape suivante est de transférer vers votre propre wallet.';
+          sovLabel = (sp0 && sp0.dca.sovLabel) || 'Intermédiaire';
+          sovSub = (sp0 && sp0.dca.sovSub) || 'Frais maîtrisés, idéal pour débuter';
+          takeaway = (sp0 && sp0.dca.takeaway) ? sp0.dca.takeaway(amount) : 'Un achat récurrent (DCA) sur une plateforme européenne régulée limite les frais autour de 0,5 % et évite d’acheter sous le coup de l’émotion. Dès que votre épargne devient significative, l’étape suivante est de transférer vers votre propre wallet.';
         } else {
           feePct = 0.005;
           flatFee = 1.5;
-          sovLabel = 'Totale (self-custody)';
-          sovSub = 'Vos clés, votre souveraineté';
-          takeaway = amount < 100
+          sovLabel = (sp0 && sp0.self.sovLabel) || 'Totale (self-custody)';
+          sovSub = (sp0 && sp0.self.sovSub) || 'Vos clés, votre souveraineté';
+          takeaway = (sp0 && sp0.self.takeaway) ? sp0.self.takeaway(amount) : (amount < 100
             ? 'La souveraineté est totale, mais sur un petit montant (' + amount + ' €), des frais de retrait réseau fixes (~1,50 €) pèsent plus lourd en pourcentage. Astuce : cumulez quelques achats DCA avant de transférer en une seule fois vers votre wallet personnel.'
-            : 'À partir de ' + amount + ' €, les frais réseau fixes (~1,50 €) deviennent raisonnables en pourcentage et vous profitez d’une souveraineté complète : vos bitcoins ne dépendent plus d’aucune plateforme.';
+            : 'À partir de ' + amount + ' €, les frais réseau fixes (~1,50 €) deviennent raisonnables en pourcentage et vous profitez d’une souveraineté complète : vos bitcoins ne dépendent plus d’aucune plateforme.');
         }
 
         var totalFees = Math.min(amount, amount * feePct + flatFee);
@@ -836,17 +842,17 @@
         var finalVal = invested * (1 + marketPct / 100);
         var netDiff = finalVal - amount;
 
-        if (amtLabel) amtLabel.textContent = amount + ' €';
+        if (amtLabel) amtLabel.textContent = (sp0 && sp0.fmtAmt) ? sp0.fmtAmt(amount) : (amount + ' €');
         if (range) range.value = String(amount);
         amtBtns.forEach(function (b) { b.classList.toggle('is-active', Number(b.getAttribute('data-sim-amt')) === amount); });
         scenBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-sim-scen') === scenario); });
         mktBtns.forEach(function (b) { b.classList.toggle('is-active', Number(b.getAttribute('data-sim-mkt')) === marketPct); });
 
         if (outFees) outFees.textContent = fmtEur(totalFees);
-        if (outFeesSub) outFeesSub.textContent = effFeePct.toFixed(1).replace('.', ',') + ' % de votre dépôt';
+        if (outFeesSub) outFeesSub.textContent = (sp0 && sp0.pctOfDeposit) ? sp0.pctOfDeposit(effFeePct) : (effFeePct.toFixed(1).replace('.', ',') + ' % de votre dépôt');
         if (outInvested) outInvested.textContent = fmtEur(invested);
         if (outValue) outValue.textContent = fmtEur(finalVal);
-        if (outValueSub) outValueSub.textContent = (netDiff >= 0 ? '+' : '') + fmtEur(netDiff) + ' par rapport au dépôt';
+        if (outValueSub) outValueSub.textContent = (sp0 && sp0.vsDeposit) ? sp0.vsDeposit(netDiff, fmtEur) : ((netDiff >= 0 ? '+' : '') + fmtEur(netDiff) + ' par rapport au dépôt');
         if (outSov) outSov.textContent = sovLabel;
         if (outSovSub) outSovSub.textContent = sovSub;
         if (outTakeaway) outTakeaway.textContent = takeaway;
@@ -947,7 +953,8 @@
     var chainSim = document.querySelector('[data-ac-sim-chain]');
     if (chainSim) {
       var GENESIS_PREV = '0000000000000000000000000000000000000000000000000000000000000000';
-      var DEFAULTS = [
+      var sc1 = I18N && I18N.simChain;
+      var DEFAULTS = (sc1 && sc1.defaults) || [
         'Alice envoie 0,25 BTC à Bob',
         'Bob envoie 0,10 BTC à Claire',
         'Claire paie 0,04 BTC à Atelier SATONA'
@@ -997,9 +1004,9 @@
           }
           if (hashOut) hashOut.textContent = currentHash;
           if (pill) {
-            if (!isBroken) pill.textContent = 'Chaîne valide';
-            else if (isDirectTamper) pill.textContent = 'Bloc falsifié';
-            else pill.textContent = 'Rompu en cascade';
+            if (!isBroken) pill.textContent = (sc1 && sc1.validPill) || 'Chaîne valide';
+            else if (isDirectTamper) pill.textContent = (sc1 && sc1.tamperedPill) || 'Bloc falsifié';
+            else pill.textContent = (sc1 && sc1.cascadePill) || 'Rompu en cascade';
           }
           prev = currentHash;
         });
@@ -1007,14 +1014,14 @@
         if (statusEl) statusEl.classList.toggle('is-broken', anyBroken);
         if (statusTextEl) {
           statusTextEl.textContent = anyBroken
-            ? 'Chaîne rompue / falsifiée — détection instantanée à partir du Bloc #' + (firstBrokenIdx + 1)
-            : 'Chaîne valide · 3 blocs scellés et vérifiés par SHA-256';
+            ? (sc1 && sc1.statusBroken ? sc1.statusBroken(firstBrokenIdx + 1) : 'Chaîne rompue / falsifiée — détection instantanée à partir du Bloc #' + (firstBrokenIdx + 1))
+            : ((sc1 && sc1.statusValid) || 'Chaîne valide · 3 blocs scellés et vérifiés par SHA-256');
         }
         if (explainEl) {
           if (!anyBroken) {
-            explainEl.innerHTML = '<strong>Chaîne intègre :</strong> chaque bloc intègre dans son calcul le hash SHA-256 du bloc précédent. Essayez de modifier un seul chiffre ou une seule lettre dans le <strong>Bloc #1</strong> (par exemple remplacer 0,25 par 0,26) pour voir l’effet domino.';
+            explainEl.innerHTML = (sc1 && sc1.explainValid) || '<strong>Chaîne intègre :</strong> chaque bloc intègre dans son calcul le hash SHA-256 du bloc précédent. Essayez de modifier un seul chiffre ou une seule lettre dans le <strong>Bloc #1</strong> (par exemple remplacer 0,25 par 0,26) pour voir l’effet domino.';
           } else {
-            explainEl.innerHTML = '<strong>Effet domino cryptographique détecté !</strong> En modifiant le Bloc #' + (firstBrokenIdx + 1) + ', son empreinte SHA-256 a totalement changé. Comme le bloc suivant dépend de cette empreinte, toute la suite de la chaîne devient immédiatement invalide aux yeux des nœuds Bitcoin.';
+            explainEl.innerHTML = (sc1 && sc1.explainBroken ? sc1.explainBroken(firstBrokenIdx + 1) : '<strong>Effet domino cryptographique détecté !</strong> En modifiant le Bloc #' + (firstBrokenIdx + 1) + ', son empreinte SHA-256 a totalement changé. Comme le bloc suivant dépend de cette empreinte, toute la suite de la chaîne devient immédiatement invalide aux yeux des nœuds Bitcoin.');
           }
         }
       }
@@ -1037,7 +1044,7 @@
       if (tamperBtn) {
         tamperBtn.addEventListener('click', function () {
           var firstInput = blockEls[0] && blockEls[0].querySelector('[data-block-tx]');
-          if (firstInput) firstInput.value = 'Alice envoie 2,50 BTC à Bob';
+          if (firstInput) firstInput.value = (sc1 && sc1.tamperValue) || 'Alice envoie 2,50 BTC à Bob';
           renderChain();
         });
       }
@@ -1066,8 +1073,10 @@
         var t = wizState.tech;
         var p = wizState.prio;
 
+        var ww = I18N && I18N.walletWiz;
         if (a === 'large' || (a === 'medium' && (p === 'sovereign' || f === 'hodl'))) {
           if (f === 'trade') {
+            if (ww && ww.hybridTrade) return ww.hybridTrade;
             return {
               title: 'Architecture hybride : poche liquide (10–20 %) + Hardware Wallet & plaque SATONA (80–90 %)',
               sov: 'Souveraineté : Maximale sur l’épargne',
@@ -1079,6 +1088,7 @@
               ]
             };
           }
+          if (ww && ww.coldStorage) return ww.coldStorage;
           return {
             title: 'Hardware Wallet hors ligne + sauvegarde physique en laiton massif SATONA',
             sov: 'Souveraineté : Maximale (Cold Storage)',
@@ -1092,6 +1102,7 @@
         }
 
         if (a === 'small' && p === 'simple' && t === 'novice') {
+          if (ww && ww.mobileStarter) return ww.mobileStarter;
           return {
             title: 'Software Wallet mobile non-custodial réputé (ex. BlueWallet / Green) — apprentissage progressif',
             sov: 'Souveraineté : Élevée (auto-garde mobile)',
@@ -1105,6 +1116,7 @@
         }
 
         if (f === 'trade' && a !== 'large') {
+          if (ww && ww.twoPockets) return ww.twoPockets;
           return {
             title: 'Répartition 2 poches : Exchange régulé (PSAN/MiCA) pour les ordres + Wallet personnel pour sécuriser les gains',
             sov: 'Souveraineté : Hybride maîtrisée',
@@ -1117,6 +1129,7 @@
           };
         }
 
+        if (ww && ww.dcaProgressive) return ww.dcaProgressive;
         return {
           title: 'Épargne DCA progressive : Wallet non-custodial aujourd’hui → Hardware Wallet + SATONA dès le seuil atteint',
           sov: 'Souveraineté : Élevée & évolutive',
@@ -1211,9 +1224,10 @@
         if (outWord) outWord.textContent = word;
         if (outIndex) outIndex.textContent = '#' + pad4(currentIndex);
         if (outBin) outBin.textContent = bin;
+        var l11 = I18N && I18N.lab11;
         if (outSum) {
-          var expr = activeWeights.length ? activeWeights.join(' + ') + ' = ' + currentIndex : '0 (aucune case poinçonnée)';
-          outSum.innerHTML = 'Décomposition binaire : <code>' + expr + '</code> → index <code>#' + pad4(currentIndex) + '</code> → mot BIP39 <strong>' + word + '</strong> (' + activeWeights.length + ' coup' + (activeWeights.length > 1 ? 's' : '') + ' de pointeau sur la pièce SATONA).';
+          var expr = activeWeights.length ? activeWeights.join(' + ') + ' = ' + currentIndex : ((l11 && l11.zeroExpr) || '0 (aucune case poinçonnée)');
+          outSum.innerHTML = (l11 && l11.sumHtml) ? l11.sumHtml(expr, pad4(currentIndex), word, activeWeights.length) : ('Décomposition binaire : <code>' + expr + '</code> → index <code>#' + pad4(currentIndex) + '</code> → mot BIP39 <strong>' + word + '</strong> (' + activeWeights.length + ' coup' + (activeWeights.length > 1 ? 's' : '') + ' de pointeau sur la pièce SATONA).');
         }
         presetBtns.forEach(function (b) {
           b.classList.toggle('is-active', b.getAttribute('data-lab11-preset') === word);
@@ -1233,7 +1247,7 @@
             if (feedbackEl) feedbackEl.textContent = '';
             renderLab11();
           } else if (feedbackEl) {
-            feedbackEl.textContent = 'L’index BIP39 doit être compris entre 0 et 2047.';
+            feedbackEl.textContent = (I18N && I18N.lab11 && I18N.lab11.indexRangeErr) || 'L’index BIP39 doit être compris entre 0 et 2047.';
           }
           return;
         }
@@ -1251,12 +1265,12 @@
           }
           if (prefix !== -1) {
             currentIndex = prefix;
-            if (feedbackEl) feedbackEl.textContent = '4 premières lettres reconnues → « ' + words[prefix] + ' » (#' + pad4(prefix) + ').';
+            if (feedbackEl) feedbackEl.textContent = (I18N && I18N.lab11 && I18N.lab11.prefixMatch) ? I18N.lab11.prefixMatch(words[prefix], pad4(prefix)) : ('4 premières lettres reconnues → « ' + words[prefix] + ' » (#' + pad4(prefix) + ').');
             renderLab11();
             return;
           }
         }
-        if (feedbackEl) feedbackEl.textContent = 'Mot non trouvé dans la liste officielle BIP39 (2 048 mots anglais).';
+        if (feedbackEl) feedbackEl.textContent = (I18N && I18N.lab11 && I18N.lab11.notFoundErr) || 'Mot non trouvé dans la liste officielle BIP39 (2 048 mots anglais).';
       }
 
       bitBtns.forEach(function (btn, idx) {
@@ -1309,7 +1323,7 @@
     // ==================== PALIER 4: CRASH-TEST DE SAUVEGARDE ====================
     var crash = document.querySelector('[data-ac-crashtest]');
     if (crash) {
-      var CRASH_DATA = {
+      var CRASH_DATA = (I18N && I18N.crashTest) || {
         fire: {
           title: 'Scénario : Incendie domestique (~600 à 800 °C)',
           desc: 'Un feu d’habitation atteint couramment 600 à 800 °C en quelques minutes. Tout support inflammable ou plastique disparaît avant l’arrivée des secours.',
@@ -1427,7 +1441,9 @@
 
       function computeThreatPlan() {
         // High patrimoine + advanced or high theft/disaster risk -> Multisig 2-of-3
+        var tm = I18N && I18N.threatModel;
         if ((tState.amount === 'high' && tState.tech === 'adv') || (tState.amount === 'high' && tState.risk === 'theft')) {
+          if (tm && tm.multisig) return { title: tm.multisig.title, resilience: tm.multisig.resilience, summary: tm.multisig.summary, rules: tm.multisig.rules(tState.family === 'solo') };
           return {
             title: 'Architecture Multisig 2-sur-3 distribuée géographiquement',
             resilience: 'Résilience : Très élevée (sans point unique de défaillance)',
@@ -1445,6 +1461,7 @@
 
         // Inheritance priority or family with non-tech relatives
         if (tState.risk === 'death' || (tState.family === 'family' && tState.tech !== 'adv')) {
+          if (tm && tm.inheritance) return tm.inheritance;
           return {
             title: 'Single-sig Hardware Wallet + 2 sauvegardes métal SATONA + Protocole de transmission',
             resilience: 'Résilience : Élevée & transmissible sans friction',
@@ -1460,6 +1477,7 @@
 
         // Theft priority with mid/high amount -> Single-sig + Passphrase séparée
         if (tState.risk === 'theft' || (tState.amount === 'high' && tState.tech === 'mid')) {
+          if (tm && tm.passphrase) return tm.passphrase;
           return {
             title: 'Single-sig Hardware Wallet + Passphrase BIP39 (25e mot) séparée',
             resilience: 'Résilience : Élevée contre le vol physique',
@@ -1475,6 +1493,7 @@
 
         // Disaster priority -> Dual-site SATONA
         if (tState.risk === 'disaster' || tState.amount === 'mid') {
+          if (tm && tm.dualSite) return tm.dualSite;
           return {
             title: 'Single-sig Hardware Wallet + Sauvegarde SATONA sur deux sites géographiques',
             resilience: 'Résilience : Forte contre incendie, inondation et perte locale',
@@ -1489,6 +1508,7 @@
         }
 
         // Default: Beginner / modest amount / personal loss risk
+        if (tm && tm.singleSig) return tm.singleSig;
         return {
           title: 'Single-sig simple : Hardware Wallet + 1 pièce SATONA + Test de restauration',
           resilience: 'Résilience : Optimale pour débuter sans erreur humaine',
@@ -1579,11 +1599,14 @@
       var elVerdictTag = tLab.querySelector('[data-out-verdict-tag]');
       var elVerdictText = tLab.querySelector('[data-out-verdict-text]');
 
+      var tl = I18N && I18N.tradingLab;
       function fmtEur(n) {
+        if (tl && tl.fmtEur) return tl.fmtEur(n);
         if (!isFinite(n)) return '—';
         return Math.round(n).toLocaleString('fr-FR') + ' €';
       }
       function fmtEurDec(n) {
+        if (tl && tl.fmtEurDec) return tl.fmtEurDec(n);
         if (!isFinite(n)) return '—';
         return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
       }
@@ -1610,16 +1633,16 @@
 
         if (slDiff < 0.0001 || tpDiff <= 0) {
           if (elVerdict) elVerdict.className = 'ac-tlab-verdict is-warn';
-          if (elVerdictTag) elVerdictTag.textContent = 'Paramètres à ajuster';
-          if (elVerdictText) elVerdictText.textContent = 'Placez le Stop-Loss et le Take-Profit de part et d’autre du prix d’entrée (ex. pour un achat : SL sous l’entrée, TP au-dessus).';
+          if (elVerdictTag) elVerdictTag.textContent = (tl && tl.adjustTag) || 'Paramètres à ajuster';
+          if (elVerdictText) elVerdictText.textContent = (tl && tl.adjustMsg) || 'Placez le Stop-Loss et le Take-Profit de part et d’autre du prix d’entrée (ex. pour un achat : SL sous l’entrée, TP au-dessus).';
           if (elRiskEur) elRiskEur.textContent = fmtEurDec(riskEur);
-          if (elSlDist) elSlDist.textContent = slDistPct.toFixed(2).replace('.', ',') + ' %';
+          if (elSlDist) elSlDist.textContent = tl && tl.fmtPct ? tl.fmtPct(slDistPct, 2) : (slDistPct.toFixed(2).replace('.', ',') + ' %');
           if (elPosSize) elPosSize.textContent = '—';
-          if (elPosUnits) elPosUnits.textContent = 'Position invalide';
+          if (elPosUnits) elPosUnits.textContent = (tl && tl.invalidPos) || 'Position invalide';
           if (elRR) elRR.textContent = '—';
           if (elGain) elGain.textContent = '—';
           if (elWinrate) elWinrate.textContent = '—';
-          if (elLiq) elLiq.textContent = currentLev === 1 ? 'Aucune (Spot ×1)' : '—';
+          if (elLiq) elLiq.textContent = currentLev === 1 ? ((tl && tl.noneSpot1) || 'Aucune (Spot ×1)') : '—';
           return;
         }
 
@@ -1638,49 +1661,51 @@
         var liqBeforeSl = currentLev > 1 && liqDistPct <= slDistPct;
 
         if (elRiskEur) elRiskEur.textContent = fmtEurDec(riskEur);
-        if (elSlDist) elSlDist.textContent = slDistPct.toFixed(2).replace('.', ',') + ' %';
+        if (elSlDist) elSlDist.textContent = tl && tl.fmtPct ? tl.fmtPct(slDistPct, 2) : (slDistPct.toFixed(2).replace('.', ',') + ' %');
         if (elPosSize) elPosSize.textContent = fmtEur(posEur);
         if (elPosUnits) {
-          var marginTxt = currentLev > 1 ? ' · marge ≈ ' + fmtEur(marginReq) : (posEur > cap ? ' (plafonné au capital en Spot)' : ' · Spot ×1');
-          elPosUnits.textContent = posUnits.toFixed(4).replace('.', ',') + ' unité(s)' + marginTxt;
+          var marginTxt = currentLev > 1
+            ? (tl && tl.marginNote ? tl.marginNote(fmtEur(marginReq)) : ' · marge ≈ ' + fmtEur(marginReq))
+            : (posEur > cap ? ((tl && tl.spotCapNote) || ' (plafonné au capital en Spot)') : ((tl && tl.spot1Note) || ' · Spot ×1'));
+          elPosUnits.textContent = (tl && tl.unitsLabel ? tl.unitsLabel(posUnits) : posUnits.toFixed(4).replace('.', ',') + ' unité(s)') + marginTxt;
         }
-        if (elRR) elRR.textContent = rr.toFixed(2).replace('.', ',') + ' : 1';
+        if (elRR) elRR.textContent = tl && tl.rrFmt ? tl.rrFmt(rr) : (rr.toFixed(2).replace('.', ',') + ' : 1');
         if (elGain) elGain.textContent = '+' + fmtEurDec(gainEur);
-        if (elWinrate) elWinrate.textContent = winRate.toFixed(1).replace('.', ',') + ' %';
+        if (elWinrate) elWinrate.textContent = tl && tl.fmtPct ? tl.fmtPct(winRate, 1) : (winRate.toFixed(1).replace('.', ',') + ' %');
 
         if (elLiq) {
           if (currentLev === 1) {
-            elLiq.textContent = 'Aucune (Spot)';
+            elLiq.textContent = (tl && tl.noneSpot) || 'Aucune (Spot)';
             elLiq.className = 'ac-tlab-metric-v is-ok';
-            if (elLiqSub) elLiqSub.textContent = 'En Spot ×1, impossible d’être liquidé par la plateforme.';
+            if (elLiqSub) elLiqSub.textContent = (tl && tl.spotNoLiq) || 'En Spot ×1, impossible d’être liquidé par la plateforme.';
           } else {
             elLiq.textContent = fmtEur(Math.max(0, liqPrice));
             elLiq.className = 'ac-tlab-metric-v ' + (liqBeforeSl || currentLev >= 10 ? 'is-danger' : 'is-gold');
             if (elLiqSub) {
               elLiqSub.textContent = liqBeforeSl
-                ? 'ALERTE : liquidation (≈ ' + liqDistPct.toFixed(1).replace('.', ',') + ' %) atteinte AVANT le Stop-Loss !'
-                : 'À ≈ ' + liqDistPct.toFixed(1).replace('.', ',') + ' % du prix d’entrée (levier ×' + currentLev + ').';
+                ? (tl && tl.liqBeforeSlAlert ? tl.liqBeforeSlAlert(liqDistPct) : 'ALERTE : liquidation (≈ ' + liqDistPct.toFixed(1).replace('.', ',') + ' %) atteinte AVANT le Stop-Loss !')
+                : (tl && tl.liqAtDist ? tl.liqAtDist(liqDistPct, currentLev) : 'À ≈ ' + liqDistPct.toFixed(1).replace('.', ',') + ' % du prix d’entrée (levier ×' + currentLev + ').');
             }
           }
         }
 
         // Visual verdict
         var vClass = 'ac-tlab-verdict';
-        var vTag = 'Discipline saine';
-        var vMsg = 'Risque maîtrisé (' + riskPct.toString().replace('.', ',') + ' % du capital), ratio R:R cohérent (' + rr.toFixed(2).replace('.', ',') + ':1) et exposition contrôlée. Il suffit d’avoir raison ' + winRate.toFixed(1).replace('.', ',') + ' % du temps pour être à l’équilibre.';
+        var vTag = (tl && tl.verdictHealthyTag) || 'Discipline saine';
+        var vMsg = tl && tl.verdictHealthyMsg ? tl.verdictHealthyMsg(riskPct, rr, winRate) : ('Risque maîtrisé (' + riskPct.toString().replace('.', ',') + ' % du capital), ratio R:R cohérent (' + rr.toFixed(2).replace('.', ',') + ':1) et exposition contrôlée. Il suffit d’avoir raison ' + winRate.toFixed(1).replace('.', ',') + ' % du temps pour être à l’équilibre.');
 
         if (liqBeforeSl || currentLev >= 10 || riskPct >= 5) {
           vClass = 'ac-tlab-verdict is-danger';
-          vTag = liqBeforeSl ? 'Danger critique de liquidation' : 'Risque critique — compte en danger';
+          vTag = liqBeforeSl ? ((tl && tl.verdictLiqTag) || 'Danger critique de liquidation') : ((tl && tl.verdictCritTag) || 'Risque critique — compte en danger');
           vMsg = liqBeforeSl
-            ? 'Avec un levier ×' + currentLev + ', la liquidation survient avant même votre Stop-Loss. Réduisez le levier (idéalement ×1 Spot) ou rapprochez le Stop-Loss.'
-            : 'Risquer ' + riskPct.toString().replace('.', ',') + ' % par trade ou utiliser un levier ×' + currentLev + ' expose le compte à une série perdante destructrice. Les traders disciplinés restent à 0,5–2 % et privilégient le Spot.';
+            ? (tl && tl.verdictLiqMsg ? tl.verdictLiqMsg(currentLev) : 'Avec un levier ×' + currentLev + ', la liquidation survient avant même votre Stop-Loss. Réduisez le levier (idéalement ×1 Spot) ou rapprochez le Stop-Loss.')
+            : (tl && tl.verdictCritMsg ? tl.verdictCritMsg(riskPct, currentLev) : 'Risquer ' + riskPct.toString().replace('.', ',') + ' % par trade ou utiliser un levier ×' + currentLev + ' expose le compte à une série perdante destructrice. Les traders disciplinés restent à 0,5–2 % et privilégient le Spot.');
         } else if (riskPct > 2 || rr < 1.5 || currentLev >= 5) {
           vClass = 'ac-tlab-verdict is-warn';
-          vTag = 'Risque élevé — prudence';
+          vTag = (tl && tl.verdictWarnTag) || 'Risque élevé — prudence';
           vMsg = rr < 1.5
-            ? 'Le ratio R:R (' + rr.toFixed(2).replace('.', ',') + ':1) est inférieur à 1,5:1 : il vous faudra un taux de réussite élevé (' + winRate.toFixed(1).replace('.', ',') + ' %) pour durer.'
-            : 'Exposition agressive (risque ' + riskPct.toString().replace('.', ',') + ' % ou levier ×' + currentLev + '). Vérifiez que ce scénario reste supportable sur 5 pertes d’affilée.';
+            ? (tl && tl.verdictLowRRMsg ? tl.verdictLowRRMsg(rr, winRate) : 'Le ratio R:R (' + rr.toFixed(2).replace('.', ',') + ':1) est inférieur à 1,5:1 : il vous faudra un taux de réussite élevé (' + winRate.toFixed(1).replace('.', ',') + ' %) pour durer.')
+            : (tl && tl.verdictAggMsg ? tl.verdictAggMsg(riskPct, currentLev) : 'Exposition agressive (risque ' + riskPct.toString().replace('.', ',') + ' % ou levier ×' + currentLev + '). Vérifiez que ce scénario reste supportable sur 5 pertes d’affilée.');
         }
 
         if (elVerdict) elVerdict.className = vClass;
@@ -1808,6 +1833,11 @@
       var readNovice = tLab.querySelector('[data-scen-novice]');
       var readPro = tLab.querySelector('[data-scen-pro]');
 
+      if (tl && tl.scenarios) {
+        Object.keys(tl.scenarios).forEach(function (k) {
+          if (SCENARIOS[k]) Object.assign(SCENARIOS[k], tl.scenarios[k]);
+        });
+      }
       function renderScenario(key) {
         var sc = SCENARIOS[key] || SCENARIOS.breakout;
         scenBtns.forEach(function (b) {
@@ -1913,11 +1943,12 @@
         var st = loadState();
         var stats = computeStats(st);
         var p6Passed = !!(st.exams && st.exams.p6 && st.exams.p6.passed);
-        var rawName = (certInput && certInput.value.trim()) || 'Apprenant Souverain';
+        var ci = I18N && I18N.cert;
+        var rawName = (certInput && certInput.value.trim()) || (ci && ci.defaultName) || 'Apprenant Souverain';
         var displayName = escXml(rawName.slice(0, 42));
-        var rankLabel = p6Passed ? 'Trader averti (N6 · Diplôme final)' : (stats.rank.name + ' (' + stats.rank.code + ')');
-        var statusLabel = p6Passed ? 'EXAMEN FINAL PALIER 6 VALIDÉ' : 'APERÇU EN COURS DE PARCOURS';
-        var today = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+        var rankLabel = p6Passed ? ((ci && ci.rankFinal) || 'Trader averti (N6 · Diplôme final)') : (stats.rank.name + ' (' + stats.rank.code + ')');
+        var statusLabel = p6Passed ? ((ci && ci.statusPassed) || 'EXAMEN FINAL PALIER 6 VALIDÉ') : ((ci && ci.statusPreview) || 'APERÇU EN COURS DE PARCOURS');
+        var today = new Date().toLocaleDateString(LOCALE, { day: '2-digit', month: 'long', year: 'numeric' });
 
         return [
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">',
@@ -1936,29 +1967,29 @@
           '<circle cx="0" cy="0" r="19" fill="none" stroke="#c9a96e" stroke-width="1.2" opacity="0.65"/>',
           '<circle cx="0" cy="0" r="6" fill="#e4c98f"/>',
           '</g>',
-          '<text x="600" y="192" text-anchor="middle" fill="#c9a96e" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="5">SATONA ACADEMY · CERTIFICAT DE PARCOURS</text>',
-          '<text x="600" y="248" text-anchor="middle" fill="#f5f1e8" font-family="Cormorant Garamond, Georgia, serif" font-size="48" font-weight="600">Certificat de Souveraineté &amp; Marchés</text>',
+          '<text x="600" y="192" text-anchor="middle" fill="#c9a96e" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="5">' + ((ci && ci.eyebrow) || 'SATONA ACADEMY · CERTIFICAT DE PARCOURS') + '</text>',
+          '<text x="600" y="248" text-anchor="middle" fill="#f5f1e8" font-family="Cormorant Garamond, Georgia, serif" font-size="48" font-weight="600">' + ((ci && ci.title) || 'Certificat de Souveraineté &amp; Marchés') + '</text>',
           '<line x1="390" y1="274" x2="810" y2="274" stroke="url(#gold)" stroke-width="1.2" opacity="0.65"/>',
-          '<text x="600" y="324" text-anchor="middle" fill="#9ea6b5" font-family="Plus Jakarta Sans, sans-serif" font-size="17">Décerné localement à</text>',
+          '<text x="600" y="324" text-anchor="middle" fill="#9ea6b5" font-family="Plus Jakarta Sans, sans-serif" font-size="17">' + ((ci && ci.awardedTo) || 'Décerné localement à') + '</text>',
           '<text x="600" y="392" text-anchor="middle" fill="#e4c98f" font-family="Cormorant Garamond, Georgia, serif" font-size="56" font-weight="600">' + displayName + '</text>',
-          '<text x="600" y="440" text-anchor="middle" fill="#d8d3c8" font-family="Plus Jakarta Sans, sans-serif" font-size="18">Pour son parcours pédagogique en autonomie Bitcoin, sécurité BIP39 et discipline de marché.</text>',
+          '<text x="600" y="440" text-anchor="middle" fill="#d8d3c8" font-family="Plus Jakarta Sans, sans-serif" font-size="18">' + ((ci && ci.subtitle) || 'Pour son parcours pédagogique en autonomie Bitcoin, sécurité BIP39 et discipline de marché.') + '</text>',
           // Stats boxes
           '<g transform="translate(130,486)">',
           '<rect x="0" y="0" width="290" height="96" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(201,169,110,0.34)"/>',
-          '<text x="145" y="34" text-anchor="middle" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">RANG ATTEINT</text>',
+          '<text x="145" y="34" text-anchor="middle" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">' + ((ci && ci.boxRank) || 'RANG ATTEINT') + '</text>',
           '<text x="145" y="68" text-anchor="middle" fill="#f5f1e8" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="600">' + escXml(rankLabel) + '</text>',
           '<rect x="325" y="0" width="290" height="96" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(201,169,110,0.34)"/>',
-          '<text x="470" y="34" text-anchor="middle" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">LEÇONS VALIDÉES</text>',
+          '<text x="470" y="34" text-anchor="middle" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">' + ((ci && ci.boxLessons) || 'LEÇONS VALIDÉES') + '</text>',
           '<text x="470" y="68" text-anchor="middle" fill="#e4c98f" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">' + stats.doneCount + ' / ' + TOTAL_LESSONS + '</text>',
           '<rect x="650" y="0" width="290" height="96" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(201,169,110,0.34)"/>',
-          '<text x="795" y="34" text-anchor="middle" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">EXPÉRIENCE TOTALE</text>',
+          '<text x="795" y="34" text-anchor="middle" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">' + ((ci && ci.boxXp) || 'EXPÉRIENCE TOTALE') + '</text>',
           '<text x="795" y="68" text-anchor="middle" fill="#f5f1e8" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">' + stats.xp + ' / ' + MAX_XP + ' XP</text>',
           '</g>',
           // Footer
-          '<text x="130" y="646" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="13">DATE D’ÉDITION : ' + escXml(today.toUpperCase()) + '</text>',
+          '<text x="130" y="646" fill="#8b92a1" font-family="JetBrains Mono, monospace" font-size="13">' + ((ci && ci.issuedDate) || 'DATE D’ÉDITION : ') + escXml(today.toUpperCase()) + '</text>',
           '<text x="600" y="646" text-anchor="middle" fill="' + (p6Passed ? '#9be8bc' : '#c9a96e') + '" font-family="JetBrains Mono, monospace" font-size="13">' + statusLabel + '</text>',
           '<text x="1070" y="646" text-anchor="end" fill="#c9a96e" font-family="JetBrains Mono, monospace" font-size="13">SEED NEVER DIES · SATONA.FR</text>',
-          '<text x="600" y="686" text-anchor="middle" fill="#6f7787" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Document strictement éducatif généré 100 % localement dans votre navigateur — aucune donnée transmise.</text>',
+          '<text x="600" y="686" text-anchor="middle" fill="#6f7787" font-family="Plus Jakarta Sans, sans-serif" font-size="12">' + ((ci && ci.footerNote) || 'Document strictement éducatif généré 100 % localement dans votre navigateur — aucune donnée transmise.') + '</text>',
           '</svg>'
         ].join('');
       }
@@ -1972,9 +2003,10 @@
 
         if (certStatus) {
           certStatus.classList.toggle('is-unlocked', p6Passed);
+          var ci2 = I18N && I18N.cert;
           certStatus.textContent = p6Passed
-            ? '✓ Examen final validé · Rang « Trader averti » (' + stats.xp + ' XP)'
-            : 'Statut actuel : ' + stats.rank.name + ' · ' + stats.doneCount + ' / ' + TOTAL_LESSONS + ' leçons · ' + stats.xp + ' XP';
+            ? (ci2 && ci2.statusUnlocked ? ci2.statusUnlocked(stats.xp) : '✓ Examen final validé · Rang « Trader averti » (' + stats.xp + ' XP)')
+            : (ci2 && ci2.statusCurrent ? ci2.statusCurrent(stats.rank.name, stats.doneCount, TOTAL_LESSONS, stats.xp) : 'Statut actuel : ' + stats.rank.name + ' · ' + stats.doneCount + ' / ' + TOTAL_LESSONS + ' leçons · ' + stats.xp + ' XP');
         }
         if (certWrap) {
           certWrap.classList.toggle('is-visible', shouldShow);
@@ -1996,7 +2028,7 @@
       if (certPreviewBtn) {
         certPreviewBtn.addEventListener('click', function () {
           certManualPreview = !certManualPreview;
-          certPreviewBtn.textContent = certManualPreview ? 'Masquer l’aperçu' : 'Aperçu du certificat';
+          certPreviewBtn.textContent = certManualPreview ? ((I18N && I18N.cert && I18N.cert.hidePreview) || 'Masquer l’aperçu') : ((I18N && I18N.cert && I18N.cert.showPreview) || 'Aperçu du certificat');
           renderCert(false);
         });
       }
@@ -2007,7 +2039,7 @@
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
-          a.download = 'certificat-satona-academy.svg';
+          a.download = (I18N && I18N.cert && I18N.cert.filename) || 'certificat-satona-academy.svg';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
