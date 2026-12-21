@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sicurezza & Buone pratiche — SATONA</title>
+  <meta name="description" content="Regole d’oro, igiene offline, resistenza fisica dell’ottone massiccio (≈ 930 °C, ≈ 100 MPa) e checklist pre-punzonatura per la tua frase BIP39.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/pages-v3.css">
+</head>
+<body>
+
+  <!-- ==================== TOP SITE HEADER (UNIFIED V3 · IT) ==================== -->
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="test-accueil-v3.html" aria-label="SATONA Home">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Navigazione principale">
+        <a href="test-accueil-v3.html">Home</a>
+        <a href="test-howitworks-v3.html">Come funziona</a>
+        <a href="test-bip39-v3.html">BIP39</a>
+        <a href="test-security-v3.html" aria-current="page">Sicurezza</a>
+        <a href="test-product-v3.html">Il Kit</a>
+        <a href="test-faq-v3.html">FAQ</a>
+        <a class="nav-academy" href="test-academy-v3.html">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Lingua">
+        <a href="../test-security-v3.html" lang="en">EN</a>
+        <a href="../fr/test-security-v3.html" lang="fr">FR</a>
+        <a href="../de/test-security-v3.html" lang="de">DE</a>
+        <a href="./test-security-v3.html" lang="it" aria-current="true">IT</a>
+        <a href="../es/test-security-v3.html" lang="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="test-product-v3.html">Ordina</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Apri il menu" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="test-accueil-v3.html">Home</a>
+    <a href="test-howitworks-v3.html">Come funziona</a>
+    <a href="test-bip39-v3.html">BIP39</a>
+    <a href="test-security-v3.html" aria-current="page">Sicurezza</a>
+    <a href="test-product-v3.html">Il Kit</a>
+    <a href="test-faq-v3.html">FAQ</a>
+    <a href="test-academy-v3.html" class="text-gold">SATONA ACADEMY</a>
+  </div>
+
+  <main id="main" class="p3-main">
+    <section class="p3-hero">
+      <div class="v3-container">
+        <div class="p3-hero-inner">
+          <p class="eyebrow">SICUREZZA &amp; BUONE PRATICHE</p>
+          <h1>Proteggere una frase di recupero inizia prima ancora di riporla.</h1>
+          <p class="p3-hero-lead">SATONA ti offre una rappresentazione fisica permanente della tua frase BIP39. La vera sicurezza dipende anche da come la converti, la verifichi e la custodisci.</p>
+          <nav class="p3-pills" aria-label="Accesso rapido alle sezioni">
+            <a class="p3-pill" href="#golden-rules"><span class="p3-pill-num">01</span> Regole d’oro</a>
+            <a class="p3-pill" href="#ecosystem"><span class="p3-pill-num">02</span> Wallet vs SATONA</a>
+            <a class="p3-pill" href="#offline"><span class="p3-pill-num">03</span> Procedura offline</a>
+            <a class="p3-pill" href="#resistance"><span class="p3-pill-num">04</span> Resistenza fisica</a>
+            <a class="p3-pill" href="#storage"><span class="p3-pill-num">05</span> Custodia e verifica</a>
+            <a class="p3-pill" href="#checklist"><span class="p3-pill-num">06</span> Checklist pre-punzonatura</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section id="golden-rules" class="p3-section">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">01 · PRINCIPIO FONDAMENTALE</p>
+          <h2>La tua frase di recupero è la chiave.</h2>
+        </div>
+        <div class="p3-prose">
+          <p>Chiunque entri in possesso della tua frase di recupero completa può ripristinare il tuo wallet su un altro dispositivo e assumere il pieno controllo degli asset che protegge.</p>
+          <p>SATONA non cambia questa regola. La moneta esiste unicamente per preservare questa informazione in una forma fisica durevole, resistente al fuoco e all’acqua.</p>
+        </div>
+        <div class="p3-dodont">
+          <article class="p3-do">
+            <h3 class="p3-dodont-title"><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span> Cosa fare sempre</h3>
+            <ul class="p3-list">
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Scarica la tabella BIP39 e converti la tua vera frase di recupero <strong>completamente offline</strong>.</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Verifica l’ordine delle parole (Fronte 1–12, Retro 13–24) e tutti gli 11 bit di ogni riga prima di riporre la moneta.</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Custodisci la moneta punzonata in un luogo discreto e sicuro, separato da qualsiasi libretto esplicativo.</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Adatta la strategia di custodia (ed eventuale seconda copia fisica) al tuo modello di minaccia personale.</span></li>
+            </ul>
+          </article>
+          <article class="p3-dont">
+            <h3 class="p3-dodont-title"><span class="p3-ico p3-ico--no" aria-hidden="true">✕</span> Cosa non fare mai</h3>
+            <ul class="p3-list">
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">✕</span><span>Non inserire mai la tua frase di recupero completa su satona.fr né su alcun altro sito web.</span></li>
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">✕</span><span>Non fotografare né filmare mai la tua moneta punzonata con uno smartphone o una fotocamera.</span></li>
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">✕</span><span>Evita qualsiasi copia digitale (app di note, cloud, e-mail, screenshot o appunti).</span></li>
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">✕</span><span>Non rivelare inutilmente il luogo in cui custodisci la moneta e non conservarla insieme a istruzioni che ne spieghino la funzione.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem" class="p3-section p3-section--alt">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">02 · SAPERE COSA PROTEGGI</p>
+          <h2>Exchange, wallet, cold wallet: qual è la differenza?</h2>
+          <p>Ogni strumento svolge un ruolo preciso. La distinzione essenziale è chi controlla le chiavi private che autorizzano l’accesso ai tuoi asset.</p>
+        </div>
+        <div class="p3-grid-4">
+          <article class="p3-card">
+            <span class="p3-card-tag">Custodial</span>
+            <h3>Piattaforma / Exchange</h3>
+            <p>Su una piattaforma custodial, una terza parte custodisce o controlla le chiavi private per tuo conto. Gli exchange crypto centralizzati sono l’esempio più comune.</p>
+          </article>
+          <article class="p3-card">
+            <span class="p3-card-tag">Autocustodia</span>
+            <h3>Wallet non-custodial</h3>
+            <p>Controlli direttamente le tue chiavi e ti assumi la piena responsabilità della salvaguardia della tua frase di recupero.</p>
+          </article>
+          <article class="p3-card">
+            <span class="p3-card-tag">Hardware</span>
+            <h3>Hardware Wallet / Cold wallet</h3>
+            <p>Dispositivo dedicato progettato per custodire e usare le chiavi private isolandole dai computer connessi. Ledger, Trezor e BitBox02 sono tra i più noti.</p>
+          </article>
+          <article class="p3-card p3-card--accent">
+            <span class="p3-card-tag">Backup fisico</span>
+            <h3>SATONA</h3>
+            <p>SATONA non è un wallet. SATONA preserva fisicamente i tuoi dati di recupero BIP39 così da poter ripristinare il wallet in qualsiasi momento.</p>
+          </article>
+        </div>
+
+        <div class="p3-flow" aria-label="Catena di protezione: Wallet o Hardware Wallet, frase di recupero BIP39, backup fisico SATONA">
+          <div class="p3-flow-step">
+            <strong>WALLET / HARDWARE WALLET</strong>
+            <small>Genera e firma con le chiavi</small>
+          </div>
+          <span class="p3-flow-arrow" aria-hidden="true">→</span>
+          <div class="p3-flow-step">
+            <strong>FRASE DI RECUPERO BIP39</strong>
+            <small>12 o 24 parole (indice 0–2047)</small>
+          </div>
+          <span class="p3-flow-arrow" aria-hidden="true">→</span>
+          <div class="p3-flow-step p3-flow-step--gold">
+            <strong>SATONA</strong>
+            <small>Backup metallico binario</small>
+          </div>
+        </div>
+
+        <div class="p3-callout">
+          <strong>Un Hardware Wallet protegge l’utilizzo delle tue chiavi. SATONA protegge il backup che permette di ripristinarle.</strong>
+          <p>Chiunque possieda la tua frase di recupero completa può ripristinare il wallet su qualsiasi dispositivo compatibile. Proteggere quella frase è vitale quanto proteggere l’Hardware Wallet stesso.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="offline" class="p3-section">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">03 · IGIENE DIGITALE</p>
+          <h2>Lavora offline per principio.</h2>
+          <p>Per una frase di recupero reale, SATONA raccomanda di scaricare la tabella BIP39 ed eseguire ogni ricerca completamente offline.</p>
+        </div>
+        <div class="p3-grid-4">
+          <article class="p3-card">
+            <span class="p3-card-tag">Rischio 01</span>
+            <h3>Keylogger e malware</h3>
+            <p>Un dispositivo compromesso può registrare silenziosamente i tasti premuti o qualsiasi dato digitato sullo schermo.</p>
+          </article>
+          <article class="p3-card">
+            <span class="p3-card-tag">Rischio 02</span>
+            <h3>Estensioni del browser</h3>
+            <p>Un’estensione malevola o violata può leggere i contenuti della pagina e i campi digitati in tempo reale.</p>
+          </article>
+          <article class="p3-card">
+            <span class="p3-card-tag">Rischio 03</span>
+            <h3>Screenshot, appunti e sync cloud</h3>
+            <p>Uno screenshot, una copia negli appunti o una sincronizzazione cloud automatica possono lasciare una traccia digitale indesiderata.</p>
+          </article>
+          <article class="p3-card">
+            <span class="p3-card-tag">Rischio 04</span>
+            <h3>Dispositivo già infetto</h3>
+            <p>Anche un sito web affidabile non può proteggerti da un computer o uno smartphone già compromesso.</p>
+          </article>
+        </div>
+
+        <div class="p3-callout p3-callout--warn">
+          <strong>Non inserire mai la tua frase di recupero completa su satona.fr né su alcun altro sito web.</strong>
+          <p>Gli strumenti su satona.fr servono per imparare il sistema, verificare una singola parola BIP39 o esercitarsi nella punzonatura con parole di prova. Non richiedono mai il tuo wallet, la tua chiave privata né la tua frase reale. Per l’uso reale, affidati esclusivamente al PDF BIP39 scaricato offline.</p>
+        </div>
+
+        <div class="p3-action-row">
+          <a class="btn-gold" href="../assets/pdf/bip39binary.pdf" download>Scarica la Lista BIP39 (PDF Offline)</a>
+          <a class="btn-ghost" href="test-howitworks-v3.html">Apri la guida illustrata</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="resistance" class="p3-section p3-section--alt">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">04 · SUPPORTO FISICO &amp; CODIFICA BINARIA</p>
+          <h2>Costruita per durare senza elettronica, inchiostro né parole in chiaro.</h2>
+          <p>A differenza della carta — vulnerabile a fuoco, acqua e invecchiamento — la moneta SATONA in ottone massiccio preserva il tuo backup tramite profonde punzonature meccaniche a 11 bit, decodificabili solo con lo standard aperto BIP39.</p>
+        </div>
+        <div class="p3-metrics" aria-label="Specifiche fisiche SATONA">
+          <div class="p3-metric"><span class="p3-metric-val">≈ 930 °C</span><span class="p3-metric-label">Punto di fusione dell’ottone massiccio</span></div>
+          <div class="p3-metric"><span class="p3-metric-val">≈ 100 MPa</span><span class="p3-metric-label">Resistenza a urti e schiacciamento</span></div>
+          <div class="p3-metric"><span class="p3-metric-val">Inossidabile</span><span class="p3-metric-label">L’ottone massiccio non arrugginisce</span></div>
+          <div class="p3-metric"><span class="p3-metric-val">0 elettronica</span><span class="p3-metric-label">Nessun chip, batteria né guasto</span></div>
+          <div class="p3-metric"><span class="p3-metric-val">100% offline</span><span class="p3-metric-label">Zero connettività richiesta</span></div>
+          <div class="p3-metric"><span class="p3-metric-val">BIP39 aperto</span><span class="p3-metric-label">Standard universale da 2.048 parole</span></div>
+        </div>
+
+        <figure class="p3-visual-card" style="margin:0;">
+          <picture>
+            <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/03_resistance_mobile.svg">
+            <img src="../assets/accueil-v3/img/03_resistance_desktop.svg" alt="Moneta SATONA Genesis Edition in ottone massiccio progettata per condizioni estreme">
+          </picture>
+          <figcaption class="p3-visual-caption">
+            <span><strong>Ottone massiccio Ø 40 × 3 mm · 31 g</strong> — Fronte (parole 1–12) &amp; Retro (parole 13–24)</span>
+            <span>Codifica binaria a 11 bit · Zero parole incise in chiaro</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="storage" class="p3-section">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">05 · CUSTODIA, VERIFICA &amp; TRASPARENZA</p>
+          <h2>Una moneta punzonata va controllata e protetta.</h2>
+          <p>Una volta codificata, la tua moneta SATONA contiene tutto il necessario per ricostruire la frase. Un singolo errore di trascrizione può rendere il ripristino difficile o impossibile.</p>
+        </div>
+        <div class="p3-grid-3">
+          <article class="p3-card">
+            <span class="p3-card-tag">Custodia e discrezione</span>
+            <h3>Proteggi la moneta punzonata</h3>
+            <ul class="p3-list" style="margin-top:14px;">
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">✕</span><span>Non fotografare mai la tua moneta;</span></li>
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">✕</span><span>Non conservare alcuna copia digitale della frase;</span></li>
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">✕</span><span>Non condividere inutilmente il suo nascondiglio;</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Custodiscila in un luogo discreto e sicuro;</span></li>
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">✕</span><span>Evita di riporla insieme a manuali che ne svelino lo scopo.</span></li>
+            </ul>
+            <p style="margin-top:14px;font-size:0.84rem;color:var(--steel-muted);">La scelta del luogo di custodia e di un’eventuale seconda copia fisica dipende dalla tua strategia di sicurezza.</p>
+          </article>
+
+          <article class="p3-card p3-card--accent">
+            <span class="p3-card-tag">Verifica rigorosa</span>
+            <h3>Controlla prima di riporla</h3>
+            <ul class="p3-list" style="margin-top:14px;">
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Ordine esatto delle parole;</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Fronte: parole da 1 a 12;</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Retro: parole da 13 a 24;</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Tutte le 11 posizioni bit su ogni riga;</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Ogni casella punzonata equivale al bit <strong>1</strong>;</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>Ogni casella vuota equivale al bit <strong>0</strong>.</span></li>
+            </ul>
+            <div style="margin-top:18px;">
+              <a class="btn-ghost" href="test-howitworks-v3.html" style="padding:10px 18px;font-size:0.86rem;">Verifica le mie marcature →</a>
+            </div>
+          </article>
+
+          <article class="p3-card">
+            <span class="p3-card-tag">Perimetro esatto</span>
+            <h3>Cosa SATONA non fa</h3>
+            <ul class="p3-list" style="margin-top:14px;">
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">•</span><span>SATONA non è un wallet elettronico.</span></li>
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">•</span><span>SATONA non genera la tua frase di recupero.</span></li>
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">•</span><span>SATONA non custodisce i tuoi asset digitali.</span></li>
+              <li><span class="p3-ico p3-ico--no" aria-hidden="true">•</span><span>SATONA non sostituisce una corretta igiene di sicurezza.</span></li>
+              <li><span class="p3-ico p3-ico--ok" aria-hidden="true">✓</span><span>SATONA è un supporto fisico puro per il backup BIP39.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist" class="p3-section p3-section--alt">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">06 · CHECKLIST INTERATTIVA LOCALE</p>
+          <h2>Checklist di sicurezza pre-punzonatura</h2>
+          <p>Spunta ogni passaggio prima di punzonare la tua vera moneta. Tutto resta al 100% locale nel browser.</p>
+        </div>
+
+        <div class="p3-checklist" data-sec-checklist>
+          <div class="p3-checklist-head">
+            <strong data-sec-status>0 / 6 verifiche completate</strong>
+            <div class="p3-progress-track" aria-hidden="true"><div class="p3-progress-fill" data-sec-progress></div></div>
+          </div>
+
+          <div class="p3-check-grid">
+            <label class="p3-check-item">
+              <input type="checkbox">
+              <span class="p3-check-text">
+                <strong>Ambiente riservato e privo di telecamere</strong>
+                <span>Sono da solo, lontano da finestre, webcam, smartphone e telecamere di sorveglianza.</span>
+              </span>
+            </label>
+            <label class="p3-check-item">
+              <input type="checkbox">
+              <span class="p3-check-text">
+                <strong>Tabella BIP39 offline pronta</strong>
+                <span>Uso il PDF BIP39 stampato o una copia offline isolata dalla rete — mai un sito online.</span>
+              </span>
+            </label>
+            <label class="p3-check-item">
+              <input type="checkbox">
+              <span class="p3-check-text">
+                <strong>Punzone automatico montato e provato</strong>
+                <span>Ho verificato la punta in acciaio temprato e testato la pressione di percussione su una superficie di prova.</span>
+              </span>
+            </label>
+            <label class="p3-check-item">
+              <input type="checkbox">
+              <span class="p3-check-text">
+                <strong>Piano di lavoro rigido e stabile</strong>
+                <span>La moneta appoggia bene in piano su un tavolo solido o un supporto protettivo per ottenere impronte nette.</span>
+              </span>
+            </label>
+            <label class="p3-check-item">
+              <input type="checkbox">
+              <span class="p3-check-text">
+                <strong>Verifica riga per riga</strong>
+                <span>Ricontrollo ogni parola (Fronte 1–12, Retro 13–24) e tutti gli 11 bit (1 punzonato, 0 vuoto) dopo la punzonatura.</span>
+              </span>
+            </label>
+            <label class="p3-check-item">
+              <input type="checkbox">
+              <span class="p3-check-text">
+                <strong>Luogo di custodia discreto scelto</strong>
+                <span>La moneta sarà riposta senza foto, senza copia digitale e separata dal cofanetto e dalla guida.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="p3-checklist-foot">
+            <span>Elaborazione 100% locale · Zero cookie, zero richieste di rete, zero archiviazione server.</span>
+            <button type="button" class="p3-link-btn" data-sec-reset>Azzera checklist</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p3-cta-band">
+      <div class="v3-container">
+        <div class="p3-cta-box">
+          <div class="p3-cta-copy">
+            <p class="eyebrow">PASSA ALLA PRATICA</p>
+            <h2>Pronto ad ancorare la tua frase BIP39 nell’ottone massiccio?</h2>
+            <p>Segui la nostra guida interattiva passo dopo passo per padroneggiare la codifica binaria e la punzonatura, oppure ordina il tuo kit SATONA Genesis Edition.</p>
+          </div>
+          <div class="p3-cta-actions">
+            <a class="btn-ghost" href="test-howitworks-v3.html">Guida alla punzonatura</a>
+            <a class="btn-gold" href="test-product-v3.html">Ordina il kit · 49,90 €</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== UNIFIED FOOTER (IT) ==================== -->
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Backup fisico BIP39 in ottone massiccio. Progettato offline in Europa per resistere a fuoco, acqua e decenni.</p>
+        </div>
+
+        <nav aria-label="Esplora">
+          <h2>ESPLORA</h2>
+          <a href="test-accueil-v3.html">Home</a>
+          <a href="test-howitworks-v3.html">Come funziona</a>
+          <a href="test-product-v3.html">Il Kit</a>
+          <a href="test-academy-v3.html">SATONA Academy</a>
+        </nav>
+
+        <nav aria-label="Strumenti e sicurezza">
+          <h2>STRUMENTI &amp; SICUREZZA</h2>
+          <a href="test-bip39-v3.html">Lista BIP39</a>
+          <a href="test-binary-v3.html">Codice Binario</a>
+          <a href="test-visualizer-v3.html">Visualizzatore</a>
+          <a href="test-security-v3.html">Sicurezza</a>
+          <a href="test-faq-v3.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>SERVE AIUTO?</h2>
+          <p style="margin:0;">Domande sul kit, sulla punzonatura o sul tuo ordine?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">Scarica il PDF BIP39</a>
+        </div>
+
+        <nav aria-label="Informazioni legali">
+          <h2>LEGALE</h2>
+          <a href="test-legal-v3.html">Note legali</a>
+          <a href="test-privacy-v3.html">Informativa sulla privacy</a>
+          <a href="test-terms-v3.html">Condizioni di vendita</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Tutti i diritti riservati. <span>Seed Never Dies.</span></p>
+        <nav class="v3-langs" style="display:flex;" aria-label="Lingua">
+          <a href="../test-security-v3.html" lang="en">EN</a>
+          <a href="../fr/test-security-v3.html" lang="fr">FR</a>
+          <a href="../de/test-security-v3.html" lang="de">DE</a>
+          <a href="./test-security-v3.html" lang="it" aria-current="true">IT</a>
+          <a href="../es/test-security-v3.html" lang="es">ES</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/accueil-v3/i18n/it.js"></script>
+  <script src="../assets/accueil-v3/v3.js"></script>
+  <script src="../assets/accueil-v3/faq-v3.js"></script>
+</body>
+</html>
