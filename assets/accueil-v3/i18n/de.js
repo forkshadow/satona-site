@@ -340,49 +340,49 @@ window.SATONA_I18N = {
         p0: {
           rank: 'Eingeweihter',
           summary: 'Sie beherrschen nun die Grundlagen digitalen Geldes, die großen Krypto-Kategorien, Volatilität sowie die typischen Fallstricke beim ersten Kauf.',
-          nextHref: 'test-academy-palier-1-v3.html',
+          nextHref: 'academy-palier-1.html',
           nextLabel: 'Weiter zu Stufe 1 — Bitcoin →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'Meinen Rang im Hub ansehen'
         },
         p1: {
           rank: 'Autonom',
           summary: 'Sie verstehen, wie Bitcoin im Kern funktioniert: SHA-256-verkettete Blöcke, Nodes und Miner, kryptografische Schlüssel sowie den gesamten Lebenszyklus einer Transaktion.',
-          nextHref: 'test-academy-palier-2-v3.html',
+          nextHref: 'academy-palier-2.html',
           nextLabel: 'Weiter zu Stufe 2 — Wallets →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'Meinen Rang im Hub ansehen'
         },
         p2: {
           rank: 'Wächter',
           summary: 'Sie wissen genau, wo Ihre Bitcoins liegen, warum die Kontrolle über Ihre Schlüssel entscheidend ist und wie ein Hardware Wallet Ihre Signaturen offline schützt.',
-          nextHref: 'test-academy-palier-3-v3.html',
+          nextHref: 'academy-palier-3.html',
           nextLabel: 'Weiter zu Stufe 3 — Seed & BIP39 →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'Meinen Rang im Hub ansehen'
         },
         p3: {
           rank: 'Unvergänglich',
           summary: 'Sie beherrschen den BIP39-Standard von Grund auf: 128/256-Bit-Entropie, die 2.048-Wörter-Liste, 11-Bit-Binärcodierung, Prüfsummen und Offline-Wiederherstellung.',
-          nextHref: 'test-academy-palier-4-v3.html',
+          nextHref: 'academy-palier-4.html',
           nextLabel: 'Weiter zu Stufe 4 — Krypto schützen →',
-          altHref: 'test-visualizer-v3.html',
+          altHref: 'visualizer.html',
           altLabel: '24-Wörter-Visualisierer testen'
         },
         p4: {
           rank: 'Souverän',
           summary: 'Sie wissen, wie Sie Ihr Backup gegen Feuer, Wasser, Zeit und Phishing absichern und eine diskrete, widerstandsfähige physische Aufbewahrung organisieren.',
-          nextHref: 'test-academy-palier-5-v3.html',
+          nextHref: 'academy-palier-5.html',
           nextLabel: 'Weiter zu Stufe 5 — Souveränität & Architektur →',
-          altHref: 'test-product-v3.html',
+          altHref: 'product.html',
           altLabel: 'Das SATONA-Kit entdecken'
         },
         p5: {
           rank: 'Erfahrener Trader',
           summary: 'Sie beherrschen fortgeschrittene Souveränitätsarchitekturen: Passphrases, BIP32/BIP44, 2-aus-3-Multisig, Nachlassprotokolle und realistische Bedrohungsmodelle.',
-          nextHref: 'test-academy-palier-6-v3.html',
+          nextHref: 'academy-palier-6.html',
           nextLabel: 'Weiter zu Stufe 6 — Märkte & Trading →',
-          altHref: 'test-security-v3.html',
+          altHref: 'security.html',
           altLabel: 'Sicherheits-Checkliste prüfen'
         },
         p6: {
@@ -390,7 +390,7 @@ window.SATONA_I18N = {
           summary: 'Gesamtes Curriculum gemeistert! Sie lesen Orderbücher und Candlesticks, bemessen Positionen diszipliniert, meiden Hebelfallen und sichern langfristiges Vermögen offline auf Hardware Wallet + SATONA.',
           nextHref: '#certificat-satona',
           nextLabel: 'Mein SATONA-Zertifikat erstellen →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'Meinen Fortschritt im Hub ansehen'
         }
       }

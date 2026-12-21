@@ -340,49 +340,49 @@ window.SATONA_I18N = {
         p0: {
           rank: 'Initiate',
           summary: 'You now master the foundations of digital money, the major crypto families, volatility, and the pitfalls to avoid on a first purchase.',
-          nextHref: 'test-academy-palier-1-v3.html',
+          nextHref: 'academy-palier-1.html',
           nextLabel: 'Continue to Tier 1 — Bitcoin →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'View my rank on the Hub'
         },
         p1: {
           rank: 'Autonomous',
           summary: 'You understand how Bitcoin works under the hood: SHA-256 chained blocks, nodes and miners, cryptographic keys, and a transaction’s full lifecycle.',
-          nextHref: 'test-academy-palier-2-v3.html',
+          nextHref: 'academy-palier-2.html',
           nextLabel: 'Continue to Tier 2 — Wallets →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'View my rank on the Hub'
         },
         p2: {
           rank: 'Guardian',
           summary: 'You know exactly where your bitcoins live, why holding your keys is decisive, and how a hardware wallet protects your signatures offline.',
-          nextHref: 'test-academy-palier-3-v3.html',
+          nextHref: 'academy-palier-3.html',
           nextLabel: 'Continue to Tier 3 — Seed & BIP39 →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'View my rank on the Hub'
         },
         p3: {
           rank: 'Unalterable',
           summary: 'You master the BIP39 standard end to end: 128/256-bit entropy, the 2,048-word list, 11-bit binary encoding, checksums, and offline recovery.',
-          nextHref: 'test-academy-palier-4-v3.html',
+          nextHref: 'academy-palier-4.html',
           nextLabel: 'Continue to Tier 4 — Protecting Your Crypto →',
-          altHref: 'test-visualizer-v3.html',
+          altHref: 'visualizer.html',
           altLabel: 'Try the 24-Word Visualizer'
         },
         p4: {
           rank: 'Sovereign',
           summary: 'You know how to protect your backup against fire, water, time, and phishing, and how to organize discreet, resilient physical storage.',
-          nextHref: 'test-academy-palier-5-v3.html',
+          nextHref: 'academy-palier-5.html',
           nextLabel: 'Continue to Tier 5 — Sovereignty & Architecture →',
-          altHref: 'test-product-v3.html',
+          altHref: 'product.html',
           altLabel: 'Explore the SATONA Kit'
         },
         p5: {
           rank: 'Seasoned Trader',
           summary: 'You master advanced sovereignty architectures: passphrases, BIP32/BIP44, 2-of-3 multisig, inheritance protocols, and tailored threat modeling.',
-          nextHref: 'test-academy-palier-6-v3.html',
+          nextHref: 'academy-palier-6.html',
           nextLabel: 'Continue to Tier 6 — Markets & Trading →',
-          altHref: 'test-security-v3.html',
+          altHref: 'security.html',
           altLabel: 'Review the Security Checklist'
         },
         p6: {
@@ -390,7 +390,7 @@ window.SATONA_I18N = {
           summary: 'Full curriculum mastered! You can read an order book and candlestick chart, size a position with discipline, avoid leverage traps, and keep long-term savings offline on a hardware wallet + SATONA.',
           nextHref: '#certificat-satona',
           nextLabel: 'Generate my SATONA Certificate →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'View my progress on the Hub'
         }
       }

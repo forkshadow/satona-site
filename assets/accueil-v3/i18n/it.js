@@ -340,49 +340,49 @@ window.SATONA_I18N = {
         p0: {
           rank: 'Iniziato',
           summary: 'Ora padroneggi le basi della moneta digitale, le grandi famiglie di criptovalute, la volatilità e le trappole da evitare al primo acquisto.',
-          nextHref: 'test-academy-palier-1-v3.html',
+          nextHref: 'academy-palier-1.html',
           nextLabel: 'Passa al Livello 1 — Bitcoin →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'Vedi il mio grado sull’Hub'
         },
         p1: {
           rank: 'Autonomo',
           summary: 'Comprendi il funzionamento interno di Bitcoin: blocchi concatenati in SHA-256, nodi e miner, chiavi crittografiche e ciclo completo di una transazione.',
-          nextHref: 'test-academy-palier-2-v3.html',
+          nextHref: 'academy-palier-2.html',
           nextLabel: 'Passa al Livello 2 — Wallet →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'Vedi il mio grado sull’Hub'
         },
         p2: {
           rank: 'Custode',
           summary: 'Sai esattamente dove si trovano i tuoi bitcoin, perché possedere le chiavi è decisivo e come un Hardware Wallet protegge le firme offline.',
-          nextHref: 'test-academy-palier-3-v3.html',
+          nextHref: 'academy-palier-3.html',
           nextLabel: 'Passa al Livello 3 — Seed & BIP39 →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'Vedi il mio grado sull’Hub'
         },
         p3: {
           rank: 'Inalterabile',
           summary: 'Padroneggi lo standard BIP39 in ogni dettaglio: entropia a 128/256 bit, lista di 2.048 parole, codifica binaria a 11 bit, checksum e ripristino offline.',
-          nextHref: 'test-academy-palier-4-v3.html',
+          nextHref: 'academy-palier-4.html',
           nextLabel: 'Passa al Livello 4 — Proteggere le proprie crypto →',
-          altHref: 'test-visualizer-v3.html',
+          altHref: 'visualizer.html',
           altLabel: 'Prova il Visualizzatore 24 parole'
         },
         p4: {
           rank: 'Sovrano',
           summary: 'Sai proteggere il tuo backup da fuoco, acqua, tempo e phishing, e organizzare una custodia fisica discreta e resistente.',
-          nextHref: 'test-academy-palier-5-v3.html',
+          nextHref: 'academy-palier-5.html',
           nextLabel: 'Passa al Livello 5 — Sovranità & Architettura →',
-          altHref: 'test-product-v3.html',
+          altHref: 'product.html',
           altLabel: 'Scopri il Kit SATONA'
         },
         p5: {
           rank: 'Trader esperto',
           summary: 'Padroneggi le architetture avanzate di sovranità: passphrase, BIP32/BIP44, multisig 2 su 3, protocolli di trasmissione ereditaria e modello di minaccia su misura.',
-          nextHref: 'test-academy-palier-6-v3.html',
+          nextHref: 'academy-palier-6.html',
           nextLabel: 'Passa al Livello 6 — Mercati & Trading →',
-          altHref: 'test-security-v3.html',
+          altHref: 'security.html',
           altLabel: 'Rivedi la Checklist Sicurezza'
         },
         p6: {
@@ -390,7 +390,7 @@ window.SATONA_I18N = {
           summary: 'Percorso completo padroneggiato! Sai leggere un book ordini e le candele giapponesi, dimensionare una posizione con disciplina, evitare le trappole della leva e custodire il risparmio di lungo periodo offline su Hardware Wallet + SATONA.',
           nextHref: '#certificat-satona',
           nextLabel: 'Genera il mio Certificato SATONA →',
-          altHref: 'test-academy-v3.html',
+          altHref: 'academy.html',
           altLabel: 'Vedi i miei progressi sull’Hub'
         }
       }
