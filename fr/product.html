@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
-  <link rel="stylesheet" href="../assets/accueil-v3/product.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/product.css?v=genesis-261222">
 </head>
 <body>
 
@@ -80,18 +80,20 @@
           <!-- Left: Studio Gallery -->
           <div class="prod-gallery" aria-label="Galerie studio SATONA">
             <div class="prod-stage">
+              <div class="prod-stage-frame">
               <span class="prod-stage-badge">GENESIS EDITION</span>
               <img
                 id="prodStageImg"
                 class="prod-stage-img"
-                src="../assets/accueil-v3/img/01_hero_desktop.svg"
-                alt="Pièce SATONA Genesis Edition en laiton massif, poinçon et coffret"
+                src="../assets/accueil-v3/img/genesis/v2_coffret.webp"
+                alt="Coffret Genesis Edition ouvert"
                 fetchpriority="high"
               >
               <button class="prod-stage-nav prod-stage-nav--prev" type="button" data-prod-prev aria-label="Visuel précédent">‹</button>
               <button class="prod-stage-nav prod-stage-nav--next" type="button" data-prod-next aria-label="Visuel suivant">›</button>
+              </div>
               <div class="prod-stage-bar">
-                <p id="prodStageCaption" class="prod-stage-caption">Vue d’ensemble — Plaque en laiton massif, poinçon &amp; coffret</p>
+                <p id="prodStageCaption" class="prod-stage-caption">Coffret Genesis Edition ouvert</p>
                 <button class="prod-video-pill" type="button" data-v3-video>
                   <svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg>
                   Voir le film
@@ -101,40 +103,40 @@
 
             <div class="prod-thumbs" role="group" aria-label="Choisir un visuel">
               <button class="prod-thumb is-active" type="button" data-prod-thumb aria-pressed="true"
-                data-src="../assets/accueil-v3/img/01_hero_desktop.svg"
-                data-alt="Pièce SATONA Genesis Edition en laiton massif, poinçon et coffret"
-                data-caption="Vue d’ensemble — Plaque en laiton massif, poinçon &amp; coffret">
-                <img src="../assets/accueil-v3/img/01_hero_desktop.svg" alt="Miniature vue d’ensemble">
+                data-src="../assets/accueil-v3/img/genesis/v2_coffret.webp"
+                data-alt="Coffret Genesis Edition ouvert"
+                data-caption="Coffret Genesis Edition ouvert">
+                <img src="../assets/accueil-v3/img/genesis/v2_coffret-thumb.webp" alt="Coffret Genesis Edition ouvert">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/07_kit_produit_desktop.svg"
-                data-alt="Contenu du coffret magnétique SATONA Genesis Edition"
-                data-caption="Le coffret complet — Boîte magnétique, plaque, poinçon &amp; pointes">
-                <img src="../assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="Miniature coffret complet">
+                data-src="../assets/accueil-v3/img/genesis/v2_details.webp"
+                data-alt="Pièce en laiton et poinçon en acier moleté dans le coffret"
+                data-caption="Pièce en laiton et poinçon en acier moleté dans le coffret">
+                <img src="../assets/accueil-v3/img/genesis/v2_details-thumb.webp" alt="Pièce en laiton et poinçon en acier moleté dans le coffret">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/02_piece_macro_desktop.svg"
-                data-alt="Gros plan de la plaque SATONA en laiton massif 40 mm"
-                data-caption="La plaque — Laiton massif Ø 40 × 3 mm, 31 g, recto &amp; verso">
-                <img src="../assets/accueil-v3/img/02_piece_macro_desktop.svg" alt="Miniature plaque macro">
+                data-src="../assets/accueil-v3/img/genesis/v2_atelier.webp"
+                data-alt="Pièce, poinçon automatique et deux pointes"
+                data-caption="Pièce, poinçon automatique et deux pointes">
+                <img src="../assets/accueil-v3/img/genesis/v2_atelier-thumb.webp" alt="Pièce, poinçon automatique et deux pointes">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/03_resistance_desktop.svg"
-                data-alt="Résistance extrême de la plaque en laiton massif SATONA"
-                data-caption="Résistance — Fusion ≈ 930 °C, compression ≈ 100 MPa">
-                <img src="../assets/accueil-v3/img/03_resistance_desktop.svg" alt="Miniature résistance">
+                data-src="../assets/accueil-v3/img/genesis/signature.webp"
+                data-alt="Pièce SATONA debout devant le coffret"
+                data-caption="Pièce SATONA debout devant le coffret">
+                <img src="../assets/accueil-v3/img/genesis/signature-thumb.webp" alt="Pièce SATONA debout devant le coffret">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/05_poincon_desktop.svg"
-                data-alt="Poinçon à percussion automatique SATONA"
-                data-caption="Poinçon automatique — Percussion mécanique sans marteau">
-                <img src="../assets/accueil-v3/img/05_poincon_desktop.svg" alt="Miniature poinçon automatique">
+                data-src="../assets/accueil-v3/img/genesis/impact.webp"
+                data-alt="Pointe du poinçon alignée sur une case en relief"
+                data-caption="Pointe du poinçon alignée sur une case en relief">
+                <img src="../assets/accueil-v3/img/genesis/impact-thumb.webp" alt="Pointe du poinçon alignée sur une case en relief">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/08_cloture_desktop.svg"
-                data-alt="Plaque SATONA gravée pour conservation hors ligne"
-                data-caption="Conservation hors ligne — Encodage binaire 11 bits permanent">
-                <img src="../assets/accueil-v3/img/08_cloture_desktop.svg" alt="Miniature plaque gravée">
+                data-src="../assets/accueil-v3/img/genesis/inventaire.webp"
+                data-alt="Pièce, poinçon et deux pointes vus du dessus"
+                data-caption="Pièce, poinçon et deux pointes vus du dessus">
+                <img src="../assets/accueil-v3/img/genesis/inventaire-thumb.webp" alt="Pièce, poinçon et deux pointes vus du dessus">
               </button>
             </div>
           </div>

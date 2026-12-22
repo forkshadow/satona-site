@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/accueil-v3/v3.css">
-  <link rel="stylesheet" href="../assets/accueil-v3/product.css">
+  <link rel="stylesheet" href="../assets/accueil-v3/product.css?v=genesis-261222">
 </head>
 <body>
 
@@ -76,18 +76,20 @@
         <div class="prod-buybox">
           <div class="prod-gallery" aria-label="SATONA Studio-Galerie">
             <div class="prod-stage">
+              <div class="prod-stage-frame">
               <span class="prod-stage-badge">GENESIS EDITION</span>
               <img
                 id="prodStageImg"
                 class="prod-stage-img"
-                src="../assets/accueil-v3/img/01_hero_desktop.svg"
-                alt="SATONA Genesis Edition massive Messingplatte, automatischer Stahlkörner und Magnetbox"
+                src="../assets/accueil-v3/img/genesis/v2_coffret.webp"
+                alt="Geöffnete Genesis Edition Box"
                 fetchpriority="high"
               >
               <button class="prod-stage-nav prod-stage-nav--prev" type="button" data-prod-prev aria-label="Vorheriges Bild">‹</button>
               <button class="prod-stage-nav prod-stage-nav--next" type="button" data-prod-next aria-label="Nächstes Bild">›</button>
+              </div>
               <div class="prod-stage-bar">
-                <p id="prodStageCaption" class="prod-stage-caption">Überblick — Massive Messingplatte, automatischer Körner &amp; Magnetbox</p>
+                <p id="prodStageCaption" class="prod-stage-caption">Geöffnete Genesis Edition Box</p>
                 <button class="prod-video-pill" type="button" data-v3-video>
                   <svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg>
                   Film ansehen
@@ -97,40 +99,40 @@
 
             <div class="prod-thumbs" role="group" aria-label="Ansicht wählen">
               <button class="prod-thumb is-active" type="button" data-prod-thumb aria-pressed="true"
-                data-src="../assets/accueil-v3/img/01_hero_desktop.svg"
-                data-alt="SATONA Genesis Edition massive Messingplatte, automatischer Stahlkörner und Magnetbox"
-                data-caption="Überblick — Massive Messingplatte, automatischer Körner &amp; Magnetbox">
-                <img src="../assets/accueil-v3/img/01_hero_desktop.svg" alt="Vorschaubild Überblick">
+                data-src="../assets/accueil-v3/img/genesis/v2_coffret.webp"
+                data-alt="Geöffnete Genesis Edition Box"
+                data-caption="Geöffnete Genesis Edition Box">
+                <img src="../assets/accueil-v3/img/genesis/v2_coffret-thumb.webp" alt="Geöffnete Genesis Edition Box">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/07_kit_produit_desktop.svg"
-                data-alt="Inhalt der SATONA Genesis Edition Magnetbox"
-                data-caption="Komplettes Kit — Magnetbox, Messingplatte, automatischer Körner &amp; 2 Spitzen">
-                <img src="../assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="Vorschaubild Komplettes Kit">
+                data-src="../assets/accueil-v3/img/genesis/v2_details.webp"
+                data-alt="Messingmünze und gerändelter Stahlkörner in der Box"
+                data-caption="Messingmünze und gerändelter Stahlkörner in der Box">
+                <img src="../assets/accueil-v3/img/genesis/v2_details-thumb.webp" alt="Messingmünze und gerändelter Stahlkörner in der Box">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/02_piece_macro_desktop.svg"
-                data-alt="Makroaufnahme der 40 mm massiven SATONA-Messingplatte"
-                data-caption="Die Platte — Massives Messing Ø 40 × 3 mm, 31 g, Vorder- &amp; Rückseite">
-                <img src="../assets/accueil-v3/img/02_piece_macro_desktop.svg" alt="Vorschaubild Makro Platte">
+                data-src="../assets/accueil-v3/img/genesis/v2_atelier.webp"
+                data-alt="Münze, Automatikkörner und zwei Spitzen"
+                data-caption="Münze, Automatikkörner und zwei Spitzen">
+                <img src="../assets/accueil-v3/img/genesis/v2_atelier-thumb.webp" alt="Münze, Automatikkörner und zwei Spitzen">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/03_resistance_desktop.svg"
-                data-alt="Extreme physische Widerstandskraft der massiven SATONA-Messingplatte"
-                data-caption="Belastbarkeit — Schmelzpunkt ≈ 930 °C, Druckfestigkeit ≈ 100 MPa">
-                <img src="../assets/accueil-v3/img/03_resistance_desktop.svg" alt="Vorschaubild Belastbarkeit">
+                data-src="../assets/accueil-v3/img/genesis/signature.webp"
+                data-alt="Aufrecht stehende SATONA-Münze vor der Box"
+                data-caption="Aufrecht stehende SATONA-Münze vor der Box">
+                <img src="../assets/accueil-v3/img/genesis/signature-thumb.webp" alt="Aufrecht stehende SATONA-Münze vor der Box">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/05_poincon_desktop.svg"
-                data-alt="Automatischer SATONA-Stahlkörner mit Federmechanismus"
-                data-caption="Automatischer Körner — Mechanischer Schlag ganz ohne Hammer">
-                <img src="../assets/accueil-v3/img/05_poincon_desktop.svg" alt="Vorschaubild Automatischer Körner">
+                data-src="../assets/accueil-v3/img/genesis/impact.webp"
+                data-alt="Körnerspitze über einem erhabenen Feld"
+                data-caption="Körnerspitze über einem erhabenen Feld">
+                <img src="../assets/accueil-v3/img/genesis/impact-thumb.webp" alt="Körnerspitze über einem erhabenen Feld">
               </button>
               <button class="prod-thumb" type="button" data-prod-thumb aria-pressed="false"
-                data-src="../assets/accueil-v3/img/08_cloture_desktop.svg"
-                data-alt="Gekörnte SATONA-Platte für dauerhafte Offline-Aufbewahrung"
-                data-caption="Offline Cold Storage — Dauerhafte 11-Bit-Binärcodierung">
-                <img src="../assets/accueil-v3/img/08_cloture_desktop.svg" alt="Vorschaubild Gekörnte Platte">
+                data-src="../assets/accueil-v3/img/genesis/inventaire.webp"
+                data-alt="Münze, Körner und zwei Spitzen von oben"
+                data-caption="Münze, Körner und zwei Spitzen von oben">
+                <img src="../assets/accueil-v3/img/genesis/inventaire-thumb.webp" alt="Münze, Körner und zwei Spitzen von oben">
               </button>
             </div>
           </div>
