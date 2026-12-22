@@ -2157,3 +2157,19 @@ html.v3-noscroll,html.v3-noscroll body{overflow:hidden}
     font-size: 16px !important;
   }
 }
+
+/* Genesis studio photos: preserve the clear area beside the copy. */
+@media (min-width: 769px) {
+  #percussion .showcase-media img { object-position: right center; }
+  :is(#poincon, #percussion) .showcase-media {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    max-height: 60vw;
+    mask-image: linear-gradient(transparent, black 10%, black 92%, transparent);
+  }
+  :is(#poincon, #percussion) .showcase-panel { width: min(43vw, 100%); }
+}
+@media (min-aspect-ratio: 2/1) and (min-width: 769px) {
+  :is(#poincon, #percussion) .showcase-media img { object-fit: contain; }
+}
