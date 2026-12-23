@@ -337,58 +337,146 @@
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 
-/* ===== Hero 360 video (base64 chunks — Mac Safari/Chrome hardened) ===== */
-(function(){
-  var v=document.getElementById('v3HeroVideo'); if(!v) return;
-  var k=window.matchMedia('(max-width: 768px)').matches?'mobile':'desktop';
-  var base=(document.documentElement.lang==='en'?'assets/accueil-v3/video/':'../assets/accueil-v3/video/');
-  v.muted=true; v.defaultMuted=true; v.setAttribute('muted','');
-  v.playsInline=true; v.setAttribute('playsinline','');
-  v.loop=true; v.autoplay=true;
-  var inView=true;
-  var revealed=false;
-  function tryPlay(){
-    if(!inView || !v.src) return;
-    v.muted=true;
-    var p=v.play();
-    if(p && typeof p.catch==='function'){
-      p.catch(function(){
-        var resume=function(){
-          v.muted=true;
-          var p2=v.play();
-          if(p2 && p2.catch) p2.catch(function(){});
-        };
-        window.addEventListener('pointerdown',resume,{once:true,passive:true});
-        window.addEventListener('touchstart',resume,{once:true,passive:true});
-      });
+/* Genesis 360: 180 unique views at 24 fps. One revolution in 7.5 s. */
+(function () {
+  'use strict';
+  const video = document.getElementById('v3HeroVideo');
+  const control = document.querySelector('.hero-spin');
+  if (!video || !control) return;
+  const screen = control.parentElement;
+  const media = matchMedia('(max-width: 768px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const base = new URL('spin-v2/', document.currentScript.src);
+  const lengths = { desktop: 7, mobile: 8 };
+  let pointer = null, originX, originTime, span, resumeTime = 0;
+  let visible = true, paused = reduced.matches, ready = false;
+  let request, url, pending = null, tick = 0;
+  function position() {
+    // Match object-fit: cover, including the responsive mobile offset.
+    const mobile = media.matches;
+    const w = video.clientWidth, h = video.clientHeight;
+    const scale = Math.max(w / (mobile ? 1080 : 1920), h / (mobile ? 1920 : 1080));
+    const size = scale * (mobile ? 672 : 560);
+    const offset = mobile ? 0 : Math.min(352 * scale, Math.max(0, (w - size) / 2 - 8));
+    const crop = scale * 1920 - w;
+    if (!mobile && crop > 0) video.style.objectPosition = (50 + 100 * (352 * scale - offset) / crop) + '% center';
+    else video.style.objectPosition = '';
+    control.style.width = size + 'px';
+    control.style.left = (screen.clientWidth / 2 + offset) + 'px';
+    control.style.top = (video.getBoundingClientRect().top - screen.getBoundingClientRect().top + h / 2 - (mobile ? 226 : 40) * scale) + 'px';
+  }
+  function sync() {
+    control.setAttribute('aria-pressed', String(paused));
+    if (!ready || !visible || document.hidden || paused || pointer !== null) {
+      video.pause();
+    } else {
+      video.play().catch(() => {});
     }
   }
-  function reveal(){
-    if(!revealed){
-      revealed=true;
-      v.classList.add('is-ready');
+  function seek() {
+    tick = 0;
+    if (pending === null || !ready || video.seeking) return;
+    video.currentTime = pending;
+    pending = null;
+  }
+  video.addEventListener('seeked', seek);
+  function release(e) {
+    if (pointer === null || (e && e.pointerId !== pointer)) return;
+    pointer = null;
+    control.classList.remove('dragging');
+    if (tick) cancelAnimationFrame(tick);
+    seek();
+    sync();
+  }
+  control.addEventListener('pointerdown', e => {
+    if (!ready || pointer !== null || !e.isPrimary || e.button !== 0) return;
+    control.setPointerCapture(e.pointerId);
+    pointer = e.pointerId;
+    video.pause();
+    originTime = pending ?? video.currentTime;
+    originX = e.clientX;
+    span = Math.max(180, control.clientWidth * 1.55);
+    control.classList.add('dragging');
+  });
+  control.addEventListener('pointermove', e => {
+    if (e.pointerId !== pointer) return;
+    const turns = originTime / video.duration + (e.clientX - originX) / span;
+    pending = Math.min(video.duration - 1/48, (turns - Math.floor(turns)) * video.duration);
+    if (!tick) tick = requestAnimationFrame(seek);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => control.addEventListener(name, release));
+  control.addEventListener('contextmenu', e => e.preventDefault());
+  control.addEventListener('click', e => {
+    if (e.detail === 0) { paused = !paused; sync(); }
+  });
+  control.addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    paused = true;
+    sync();
+    const d = video.duration;
+    pending = ((pending ?? video.currentTime) + d + (e.key === 'ArrowLeft' ? -1 : 1) * d / 24) % d;
+    seek();
+  });
+  window.addEventListener('blur', () => release());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(); sync(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) release();
+      sync();
+    }).observe(screen.closest('.hero-stage'));
+  }
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(position);
+    observer.observe(video);
+    observer.observe(screen);
+  }
+  window.addEventListener('resize', position);
+  window.addEventListener('scroll', () => {
+    if (ready && visible && pointer === null) position();
+  }, { passive: true });
+  video.addEventListener('loadeddata', () => {
+    if (!url || video.currentSrc !== url || !Number.isFinite(video.duration)) return;
+    ready = true;
+    if (resumeTime) video.currentTime = resumeTime % video.duration;
+    position();
+    control.hidden = false;
+    video.classList.add('is-ready');
+    sync();
+  });
+  async function load() {
+    if (request) request.abort();
+    const { signal } = request = new AbortController();
+    const name = media.matches ? 'mobile' : 'desktop';
+    if (ready) resumeTime = video.currentTime;
+    ready = false;
+    release();
+    pending = null;
+    control.hidden = true;
+    video.classList.remove('is-ready');
+    video.pause();
+    if (url) URL.revokeObjectURL(url);
+    url = null;
+    try {
+      const parts = await Promise.all(Array.from({ length: lengths[name] }, async (_, i) => {
+        const path = name + '.part' + String(i).padStart(2, '0');
+        const res = await fetch(new URL(path, base), { signal });
+        if (!res.ok) throw new Error(path);
+        return res.blob();
+      }));
+      if (signal.aborted) return;
+      url = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+      video.muted = true;
+      video.src = url;
+      video.load();
+    } catch (error) {
+      if (!signal.aborted) console.warn('SATONA 360', error);
     }
-    tryPlay();
   }
-  fetch(base+'hero_manifest.json').then(function(r){if(!r.ok) throw new Error('manifest'); return r.json();}).then(function(m){
-    return Promise.all(m[k].map(function(f){return fetch(base+f).then(function(r){if(!r.ok) throw new Error(f); return r.text();});}));
-  }).then(function(parts){
-    var s=atob(parts.join('').replace(/\s+/g,'')); var u=new Uint8Array(s.length);
-    for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i);
-    var blobUrl=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));
-    v.addEventListener('loadeddata',reveal,{once:true});
-    v.addEventListener('canplay',reveal,{once:true});
-    v.addEventListener('playing',reveal,{once:true});
-    v.src=blobUrl;
-    v.load();
-    if(v.readyState>=2) reveal();
-    else tryPlay();
-  }).catch(function(){});
-  var hero=document.getElementById('top');
-  if(hero && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting;
-      if(!v.src) return; if(inView){ tryPlay(); } else v.pause(); }); },{threshold:0.01}).observe(hero);
-  }
+  media.addEventListener('change', load);
+  reduced.addEventListener('change', () => { paused = reduced.matches; sync(); });
+  load();
 })();
 
 /* ===== Lazy 3D mechanical videos (poincon & percussion) on HomePage ===== */

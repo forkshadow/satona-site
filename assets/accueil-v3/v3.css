@@ -2173,3 +2173,8 @@ html.v3-noscroll,html.v3-noscroll body{overflow:hidden}
 @media (min-aspect-ratio: 2/1) and (min-width: 769px) {
   :is(#poincon, #percussion) .showcase-media img { object-fit: contain; }
 }
+
+.hero-spin { position:absolute; transform:translate(-50%,-50%); aspect-ratio:1; border-radius:50%; background:transparent; padding:0; border:0; cursor:grab; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; pointer-events:auto }
+.hero-spin.dragging { cursor:grabbing }
+.hero-spin:focus-visible { outline:2px solid #deb879; outline-offset:3px }
+.hero-copy a,.hero-copy button { position:relative; z-index:2 }

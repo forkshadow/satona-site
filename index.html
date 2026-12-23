@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/accueil-v3/v3.css?v=20261222-studio">
+  <link rel="stylesheet" href="assets/accueil-v3/v3.css?v=spin-1223">
 </head>
 <body>
 
@@ -68,10 +68,10 @@
     <section class="hero-stage" id="top">
       <div class="hero-backdrop" aria-hidden="true">
         <picture class="hero-media">
-          <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/01_hero_mobile.svg">
-          <img src="assets/accueil-v3/img/01_hero_desktop.svg" alt="SATONA Genesis Edition solid brass coin, automatic punch, and magnetic box" fetchpriority="high">
+          <source media="(max-width: 768px)" srcset="assets/accueil-v3/spin-v2/mobile.webp">
+          <img src="assets/accueil-v3/spin-v2/desktop.webp" alt="SATONA Genesis Edition solid brass coin, automatic punch, and magnetic box" fetchpriority="high">
         </picture>
-        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
+        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline preload="auto" aria-hidden="true"></video>
         <canvas id="emberCanvas"></canvas>
         <div class="hero-scrim-base"></div>
         <div class="hero-scrim-scroll"></div>
@@ -79,6 +79,7 @@
 
       <div class="hero-foreground">
         <div class="v3-container hero-screen">
+          <button type="button" class="hero-spin" hidden aria-pressed="false" aria-label="Pause SATONA coin. Drag or use arrow keys to rotate"></button>
           <div class="hero-copy">
             <p class="eyebrow">SATONA · GENESIS EDITION</p>
             <h1 class="hero-title">Your words vanish.<br><span class="text-gold">Your backup remains.</span></h1>
@@ -549,7 +550,7 @@
 
   <script src="assets/accueil-v3/i18n/en.js"></script>
   <script src="assets/accueil-v3/bip39-words.js"></script>
-  <script src="assets/accueil-v3/v3.js?v=20261221b"></script>
+  <script src="assets/accueil-v3/v3.js?v=spin-1223"></script>
   <script defer src="assets/accueil-v3/lang-detect.js"></script>
 </body>
 </html>
