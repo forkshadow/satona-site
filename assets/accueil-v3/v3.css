@@ -2189,3 +2189,28 @@ html.demo-open{overflow:hidden}
 #demo-player button{font:26px/1 sans-serif;color:#e4c287;background:transparent;border:0;cursor:pointer;width:44px;height:44px}
 #demo-player video{width:100%;aspect-ratio:16/9;display:block;background:#050609}
 #demo-player p{position:absolute;top:50%;width:100%;text-align:center;pointer-events:none}
+
+/* Desktop resistance: preserve logo and engraving orientation. */
+@media (min-width:769px) {
+  #resistance .showcase-panel {margin-left:auto;max-width:min(44vw,500px)}
+  #resistance .showcase-media picture {
+    position:absolute;inset:0 auto 0 0;width:61%;overflow:hidden;
+    -webkit-mask-image:linear-gradient(to right,#000 74%,transparent);
+    mask-image:linear-gradient(to right,#000 74%,transparent);
+  }
+  #resistance .showcase-media img {
+    object-position:right center;
+    object-fit:cover;
+    width:100%;height:100%;
+  }
+  #resistance .showcase-media::after {
+    background:linear-gradient(270deg,rgba(5,6,8,.95),rgba(5,6,8,.78) 38%,transparent 60%),
+      linear-gradient(180deg,rgba(5,6,8,.26),transparent 16%,transparent 86%,rgba(5,6,8,.54));
+  }
+}
+@media(min-width:769px) and (max-aspect-ratio: 6/5){
+  #resistance .showcase-media {height:60vw;top:50%;transform:translateY(-50%)}
+}
+@media(min-width:769px) and (min-aspect-ratio: 19/10){
+  #resistance .showcase-media picture {width:calc(30% + 45svh)}
+}
