@@ -1439,3 +1439,18 @@
   content-visibility: auto;
   contain-intrinsic-size: 38px;
 }
+
+/* Frame the same HD box photograph for the banner and kit checklist. */
+.hiw-hero-bg img[src*="SATONA_01_Coffret"] { object-position: 90% 42%; }
+#coffret .hiw-visual-frame img[src*="SATONA_01_Coffret"] {
+  aspect-ratio: 1.17;
+  object-fit: cover;
+  object-position: right center;
+}
+@media (max-width: 768px) {
+  .hiw-hero-bg img[src*="SATONA_01_Coffret"] { object-position: center 12%; }
+  #coffret .hiw-visual-frame img[src*="SATONA_01_Coffret"] {
+    aspect-ratio: 1 / 1;
+    object-position: center top;
+  }
+}
