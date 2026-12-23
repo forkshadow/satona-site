@@ -346,8 +346,8 @@
   const screen = control.parentElement;
   const media = matchMedia('(max-width: 768px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const base = new URL('spin-v2/', document.currentScript.src);
-  const lengths = { desktop: 7, mobile: 8 };
+  const base = new URL('spin-v3/', document.currentScript.src);
+  const lengths = { desktop: 10, mobile: 8 };
   let pointer = null, originX, originTime, span, resumeTime = 0;
   let visible = true, paused = reduced.matches, ready = false;
   let request, url, pending = null, tick = 0;
@@ -490,7 +490,7 @@
   function getBlobUrl(key) {
     if (blobCache[key]) return blobCache[key];
     if (!manifestPromise) {
-      manifestPromise = fetch(base + 'howitworks_videos.json').then(function (r) {
+      manifestPromise = fetch(base + 'howitworks_videos.json?v=hd3').then(function (r) {
         if (!r.ok) throw new Error('manifest');
         return r.json();
       });
