@@ -479,18 +479,16 @@
   load();
 })();
 
-/* ===== Lazy 3D mechanical videos (poincon & percussion) on HomePage ===== */
+/* On-demand mechanical demonstrations */
 (function () {
-  var vids = document.querySelectorAll('video[data-v3-b64video]');
-  if (!vids.length) return;
-  var base = (document.documentElement.lang === 'en' ? 'assets/accueil-v3/video/' : '../assets/accueil-v3/video/');
-  var manifestPromise = null;
-  var blobCache = {};
-
+  const box=document.getElementById('demo-player');
+  if (!box) return;
+  const base=new URL('video/', document.currentScript.src).href;
+  var manifestPromise = null, blobCache = {};
   function getBlobUrl(key) {
     if (blobCache[key]) return blobCache[key];
     if (!manifestPromise) {
-      manifestPromise = fetch(base + 'howitworks_videos.json?v=hd3').then(function (r) {
+      manifestPromise = fetch(base + 'demos-hd01.json').then(function (r) {
         if (!r.ok) throw new Error('manifest');
         return r.json();
       });
@@ -513,66 +511,32 @@
     return blobCache[key];
   }
 
-  function setupVideo(v) {
-    var key = v.getAttribute('data-v3-b64video');
-    if (!key) return;
-    v.muted = true;
-    v.defaultMuted = true;
-    v.setAttribute('muted', '');
-    v.playsInline = true;
-    v.setAttribute('playsinline', '');
-    v.loop = true;
-    v.autoplay = true;
-
-    var loaded = false;
-    var inView = false;
-
-    function tryPlay() {
-      if (!inView || !v.src) return;
-      v.muted = true;
-      var p = v.play();
-      if (p && typeof p.catch === 'function') p.catch(function () {});
+  
+  const v=box.querySelector('video'),status=box.querySelector('p');
+  let serial=0;
+  box.querySelector('button').onclick=()=>box.close();
+  box.addEventListener('click',e=>{if(e.target===box)box.close()});
+  box.addEventListener('close',()=>{
+    serial++;v.pause();v.removeAttribute('src');v.load();
+    document.documentElement.classList.remove('demo-open');
+  });
+  v.oncanplay=()=>status.textContent='';
+  v.onerror=()=>{if(box.open&&v.hasAttribute('src'))status.textContent=box.dataset.failure};
+  document.querySelectorAll('[data-demo]').forEach(button=>button.onclick=async()=>{
+    const key=button.dataset.demo,seq=++serial;
+    box.querySelector('strong').textContent=button.lastChild.textContent;
+    status.textContent='…';
+    box.showModal();
+    document.documentElement.classList.add('demo-open');
+    try{
+      const src=await getBlobUrl(key);
+      if(!box.open||seq!==serial)return;
+      v.muted=true;v.src=src;v.play().catch(()=>{});
+    }catch(err){
+      delete blobCache[key];manifestPromise=null;
+      if(seq===serial)status.textContent=box.dataset.failure;
     }
-
-    function reveal() {
-      v.classList.add('is-ready');
-      tryPlay();
-    }
-
-    function startLoad() {
-      if (loaded) return;
-      loaded = true;
-      getBlobUrl(key).then(function (blobUrl) {
-        v.addEventListener('loadeddata', reveal, { once: true });
-        v.addEventListener('canplay', reveal, { once: true });
-        v.addEventListener('playing', reveal, { once: true });
-        v.src = blobUrl;
-        v.load();
-        if (v.readyState >= 2) reveal();
-        else tryPlay();
-      }).catch(function () {});
-    }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            inView = true;
-            startLoad();
-            tryPlay();
-          } else {
-            inView = false;
-            if (v.src && !v.paused) v.pause();
-          }
-        });
-      }, { rootMargin: '240px 0px', threshold: 0.01 }).observe(v);
-    } else {
-      inView = true;
-      startLoad();
-    }
-  }
-
-  for (var i = 0; i < vids.length; i++) setupVideo(vids[i]);
+  });
 })();
 
 /* iOS/Chrome iOS: no input zoom + reset zoom when keyboard closes */

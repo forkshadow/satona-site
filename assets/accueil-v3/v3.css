@@ -2178,3 +2178,14 @@ html.v3-noscroll,html.v3-noscroll body{overflow:hidden}
 .hero-spin.dragging { cursor:grabbing }
 .hero-spin:focus-visible { outline:2px solid #deb879; outline-offset:3px }
 .hero-copy a,.hero-copy button { position:relative; z-index:2 }
+
+.demo-trigger{display:flex;align-items:center;gap:10px;padding:11px 17px;min-height:44px;margin:20px 0 0;background:#c9a96e14;color:#efd29b;border:1px solid #c9a96e88;border-radius:30px;line-height:1.35;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.demo-trigger span{font-size:11px}
+.demo-trigger:hover,.demo-trigger:focus-visible{color:#090909;background:#e6c58e}
+html.demo-open{overflow:hidden}
+#demo-player{margin:auto;padding:0;width:min(94vw,1320px,calc((96dvh - 76px)*1.7778));max-width:96vw;color:white;background:#090b0f;border:1px solid #c9a96e66;border-radius:16px;box-shadow:0 16px 70px #000b}
+#demo-player::backdrop{background:#020407e8}
+#demo-player header{position:static;display:flex;justify-content:space-between;padding:6px 12px 6px 20px;align-items:center;font-size:15px}
+#demo-player button{font:26px/1 sans-serif;color:#e4c287;background:transparent;border:0;cursor:pointer;width:44px;height:44px}
+#demo-player video{width:100%;aspect-ratio:16/9;display:block;background:#050609}
+#demo-player p{position:absolute;top:50%;width:100%;text-align:center;pointer-events:none}

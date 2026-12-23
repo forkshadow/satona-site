@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/accueil-v3/v3.css?v=spin-hd-3">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css?v=demo-hd01">
 </head>
 <body>
 
@@ -307,6 +307,7 @@
               <span class="spec-label">Arquitectura 100 % mecánica, 0 baterías</span>
             </div>
           </div>
+          <button type="button" class="demo-trigger" data-demo="poincon" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Ver el montaje</button>
         </div>
       </div>
     </section>
@@ -349,6 +350,7 @@
             </li>
           </ul>
 
+          <button type="button" class="demo-trigger" data-demo="percussion" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Ver la percusión progresiva</button>
           <a class="cta-3d-card" href="#video" data-v3-video>
             <span class="cta-3d-badge">▶</span>
             <span class="cta-3d-text">
@@ -361,40 +363,10 @@
     </section>
 
     <!-- ==================== ANIMATIONS 3D MÉCANIQUES ==================== -->
-    <section class="v3-mech-band" id="animations-3d">
-      <div class="v3-container">
-        <div class="v3-mech-header">
-          <p class="eyebrow">EL MECANISMO EN 3D</p>
-          <h2 class="v3-mech-title">Precisión mecánica, paso a paso.</h2>
-        </div>
-
-        <div class="v3-mech-grid">
-          <figure class="v3-mech-card">
-            <div class="v3-mech-frame">
-              <video class="v3-mech-video" data-v3-b64video="poincon" muted autoplay loop playsinline preload="none" aria-label="Animación 3D del montaje del punzón automático SATONA"></video>
-            </div>
-            <figcaption class="v3-mech-caption">
-              <strong>01 · Montaje del punzón</strong>
-              <span>Desenrosca la punta, inserta la punta templada y vuelve a enroscar: 100 % mecánico, sin pilas.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="v3-mech-card">
-            <div class="v3-mech-frame">
-              <video class="v3-mech-video" data-v3-b64video="percussion" muted autoplay loop playsinline preload="none" aria-label="Animación 3D de la percusión cónica progresiva sobre la moneda SATONA de latón"></video>
-            </div>
-            <figcaption class="v3-mech-caption">
-              <strong>02 · Percusión progresiva</strong>
-              <span>Recorrido calibrado de 13 mm para una marca nítida y permanente en latón macizo, sin martillo.</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="v3-mech-footer">
-          <a class="v3-inline-guide-link" href="howitworks.html">Abrir el manual ilustrado <span class="v3-arrow" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
+    <dialog id="demo-player" aria-labelledby="demo-heading" data-failure="Vídeo no disponible. Inténtalo de nuevo.">
+      <header><strong id="demo-heading"></strong><button type="button" aria-label="Cerrar el vídeo" autofocus>×</button></header>
+      <p role="status"></p><video controls playsinline loop muted></video>
+    </dialog>
 
     <!-- ==================== 7. CHAPITRE 06 — LE KIT GENESIS EDITION + SPECS + FAQ ==================== -->
     <section class="kit-section" id="coffret">
@@ -605,7 +577,7 @@
 
   <script defer src="../assets/accueil-v3/i18n/es.js"></script>
   <script defer src="../assets/accueil-v3/bip39-words.js"></script>
-  <script defer src="../assets/accueil-v3/v3.js?v=spin-1223"></script>
+  <script defer src="../assets/accueil-v3/v3.js?v=demo-hd01"></script>
   <script defer src="../assets/accueil-v3/lang-detect.js"></script>
 </body>
 </html>

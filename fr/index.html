@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/accueil-v3/v3.css?v=spin-hd-3">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css?v=demo-hd01">
 </head>
 <body>
 
@@ -324,6 +324,7 @@
               <span class="spec-label">Architecture 100 % mécanique, 0 batterie</span>
             </div>
           </div>
+          <button type="button" class="demo-trigger" data-demo="poincon" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Voir l’assemblage</button>
         </div>
       </div>
     </section>
@@ -366,6 +367,7 @@
             </li>
           </ul>
 
+          <button type="button" class="demo-trigger" data-demo="percussion" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Voir la percussion progressive</button>
           <a class="cta-3d-card" href="#video" data-v3-video>
             <span class="cta-3d-badge">▶</span>
             <span class="cta-3d-text">
@@ -378,40 +380,10 @@
     </section>
 
     <!-- ==================== ANIMATIONS 3D MÉCANIQUES ==================== -->
-    <section class="v3-mech-band" id="animations-3d">
-      <div class="v3-container">
-        <div class="v3-mech-header">
-          <p class="eyebrow">LE GESTE EN 3D</p>
-          <h2 class="v3-mech-title">Précision mécanique, étape par étape.</h2>
-        </div>
-
-        <div class="v3-mech-grid">
-          <figure class="v3-mech-card">
-            <div class="v3-mech-frame">
-              <video class="v3-mech-video" data-v3-b64video="poincon" muted autoplay loop playsinline preload="none" aria-label="Animation 3D de l’assemblage du poinçon automatique SATONA"></video>
-            </div>
-            <figcaption class="v3-mech-caption">
-              <strong>01 · Assemblage du poinçon</strong>
-              <span>Dévissez l’embout, insérez la pointe trempée, revissez : 100 % mécanique, zéro batterie.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="v3-mech-card">
-            <div class="v3-mech-frame">
-              <video class="v3-mech-video" data-v3-b64video="percussion" muted autoplay loop playsinline preload="none" aria-label="Animation 3D de la percussion conique progressive sur la pièce SATONA"></video>
-            </div>
-            <figcaption class="v3-mech-caption">
-              <strong>02 · Percussion progressive</strong>
-              <span>Course calibrée de 13 mm et empreinte conique nette dans le laiton massif, sans marteau.</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="v3-mech-footer">
-          <a class="v3-inline-guide-link" href="howitworks.html">Ouvrir le mode d'emploi illustré <span class="v3-arrow" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
+    <dialog id="demo-player" aria-labelledby="demo-heading" data-failure="Vidéo indisponible. Réessayez.">
+      <header><strong id="demo-heading"></strong><button type="button" aria-label="Fermer la vidéo" autofocus>×</button></header>
+      <p role="status"></p><video controls playsinline loop muted></video>
+    </dialog>
 
     <!-- ==================== 7. CHAPITRE 06 — LE KIT GENESIS EDITION + SPECS + FAQ ==================== -->
     <section class="kit-section" id="coffret">
@@ -620,7 +592,7 @@
     </div>
   </div>
   <script src="../assets/accueil-v3/bip39-words.js"></script>
-  <script src="../assets/accueil-v3/v3.js?v=spin-1223"></script>
+  <script src="../assets/accueil-v3/v3.js?v=demo-hd01"></script>
 
   <script defer src="../assets/accueil-v3/lang-detect.js"></script>
 </body>
