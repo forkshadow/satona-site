@@ -1,19 +1,59 @@
-# SATONA
+# SATONA — Solid Brass BIP39 Seed Phrase Backup
 
-> Physical backup for BIP39 recovery phrases.
-> Converts each word into its 11-bit binary index and marks it permanently on a solid brass plate.
-> Offline-first. No seed phrase is ever stored in plain text.
+> SATONA Genesis Edition is a 100% offline, mechanical physical backup for 12-word and 24-word BIP39 cryptocurrency recovery phrases, machined from solid brass in a discreet coin format (Ø 40 mm × 3 mm, 31 g). Words are never written in plaintext: each BIP39 word is encoded as an 11-bit binary index (0000–2047) using the included automatic spring-loaded steel punch — no hammer required.
 
-## Product
-- Solid brass plate (up to 24 BIP39 words)
-- Automatic center punch included
-- Fully offline process
-- Compatible with any BIP39 wallet (Ledger, Trezor, MetaMask, etc.)
+## Product Specifications (SATONA Genesis Edition)
+- **Format**: Discreet solid brass coin, Ø 40 mm × 3 mm, 31 g (looks like a simple decorative medallion or metal token with no plaintext words).
+- **Capacity**: Up to 24 BIP39 English words (words 1–12 on the front, words 13–24 on the back). Compatible with 12-word and 24-word phrases.
+- **Encoding**: Open-standard BIP39 11-bit binary grid (2,048 words = 2¹¹, indices 0000 to 2047). Decodable decades from now without any proprietary app or company dependency.
+- **Material — Solid Brass**: Dense, noble, corrosion-resistant alloy that never rusts, with a high melting point (≈ 930 °C) and high mechanical strength (≈ 100 MPa). Solid brass takes crisp, deep, permanent conical marks from the automatic punch without needing a hammer.
+- **Complete Ready-to-Use Kit**: Magnetic presentation box (13 × 8 × 2.8 cm, 175 g) containing the solid brass SATONA coin, an automatic spring-loaded steel punch (105 mm), 2 hardened interchangeable tips, printed guide, and QR code to the interactive manual.
+- **Compatibility**: Works with any hardware or software wallet using the standard English BIP39 wordlist (Ledger, Trezor, MetaMask, BitBox, Coldcard, Jade, Phantom, Trust Wallet, etc.).
+- **Pricing & Availability**:
+  - **€49.90** with free shipping in metropolitan France (secure Stripe checkout on https://satona.fr/).
+  - **€62.80** for European delivery (€49.90 + €12.90 shipping).
+  - Also available on Amazon France: https://www.amazon.fr/dp/B0H889LV8Q
+- **Official Contact**: contact@satona.fr
 
-## Site
-- Main: https://satona.fr/
-- Academy: https://satona.fr/academy/
-- BIP39 converter: https://satona.fr/bip39.html
+## Security & Discretion Notes
+- **Visual Discretion vs. Encryption**: 11-bit binary encoding removes plaintext words so a casual observer cannot read the recovery phrase at a glance. Binary encoding is a physical obfuscation/discretion layer rather than cryptographic encryption; anyone who possesses the coin and knows the public BIP39 standard can decode it, so the coin should always be stored in a secure, discreet place.
+- **100% Offline Workflow**: Users should never type their real recovery phrase on any website. Download the printable BIP39 PDF wordlist from satona.fr and perform conversion and punching completely offline.
 
-## Key principle
-Never enter a full recovery phrase on any website. Work offline.
+## Canonical Pages (5 Languages)
+- English (Default): https://satona.fr/
+- French: https://satona.fr/fr/
+- German: https://satona.fr/de/
+- Italian: https://satona.fr/it/
+- Spanish: https://satona.fr/es/
+
+## Key Resources
+- **Product & Order (EN / FR / DE / IT / ES)**:
+  - https://satona.fr/product.html
+  - https://satona.fr/fr/product.html
+  - https://satona.fr/de/product.html
+  - https://satona.fr/it/product.html
+  - https://satona.fr/es/product.html
+- **How It Works — 4-Step Illustrated Guide & 3D Animations (QR Code Target)**:
+  - https://satona.fr/howitworks.html
+  - https://satona.fr/fr/howitworks.html
+  - https://satona.fr/de/howitworks.html
+  - https://satona.fr/it/howitworks.html
+  - https://satona.fr/es/howitworks.html
+- **Objective Metal Backup Comparison (SATONA vs Cryptosteel, OneKey KeyTag, Trezor Keep Metal, Blockplate, Keystone Tablet)**:
+  - https://satona.fr/compare.html
+  - https://satona.fr/fr/compare.html
+  - https://satona.fr/de/compare.html
+  - https://satona.fr/it/compare.html
+  - https://satona.fr/es/compare.html
+- **FAQ (31 Questions & Answers)**:
+  - https://satona.fr/faq.html
+  - https://satona.fr/fr/faq.html
+  - https://satona.fr/de/faq.html
+  - https://satona.fr/it/faq.html
+  - https://satona.fr/es/faq.html
+- **Offline Tools & Education**:
+  - BIP39 Wordlist & PDF: https://satona.fr/bip39.html (and /fr/, /de/, /it/, /es/)
+  - 11-Bit Binary Encoder: https://satona.fr/binary.html
+  - Coin Visualizer: https://satona.fr/visualizer.html
+  - Security Checklist: https://satona.fr/security.html
+  - SATONA Academy (7 tiers, 45 lessons, 7 interactive labs): https://satona.fr/academy.html

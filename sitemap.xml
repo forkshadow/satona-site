@@ -855,4 +855,49 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://satona.fr/es/academy-palier-6.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://satona.fr/academy-palier-6.html" />
   </url>
+  <url>
+    <loc>https://satona.fr/compare.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://satona.fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://satona.fr/fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://satona.fr/de/compare.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://satona.fr/it/compare.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://satona.fr/es/compare.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://satona.fr/compare.html" />
+  </url>
+  <url>
+    <loc>https://satona.fr/fr/compare.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://satona.fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://satona.fr/fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://satona.fr/de/compare.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://satona.fr/it/compare.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://satona.fr/es/compare.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://satona.fr/compare.html" />
+  </url>
+  <url>
+    <loc>https://satona.fr/de/compare.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://satona.fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://satona.fr/fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://satona.fr/de/compare.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://satona.fr/it/compare.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://satona.fr/es/compare.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://satona.fr/compare.html" />
+  </url>
+  <url>
+    <loc>https://satona.fr/it/compare.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://satona.fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://satona.fr/fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://satona.fr/de/compare.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://satona.fr/it/compare.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://satona.fr/es/compare.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://satona.fr/compare.html" />
+  </url>
+  <url>
+    <loc>https://satona.fr/es/compare.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://satona.fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://satona.fr/fr/compare.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://satona.fr/de/compare.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://satona.fr/it/compare.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://satona.fr/es/compare.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://satona.fr/compare.html" />
+  </url>
 </urlset>
