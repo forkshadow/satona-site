@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="de" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <link rel="canonical" href="https://satona.fr/de/compare.html">
+  <link rel="alternate" hreflang="en" href="https://satona.fr/compare.html">
+  <link rel="alternate" hreflang="fr" href="https://satona.fr/fr/compare.html">
+  <link rel="alternate" hreflang="de" href="https://satona.fr/de/compare.html">
+  <link rel="alternate" hreflang="it" href="https://satona.fr/it/compare.html">
+  <link rel="alternate" hreflang="es" href="https://satona.fr/es/compare.html">
+  <link rel="alternate" hreflang="x-default" href="https://satona.fr/compare.html">
+  <title>BIP39-Metall-Backup-Vergleich — SATONA vs Cryptosteel, OneKey, Trezor, Blockplate, Keystone</title>
+  <meta name="description" content="Objektiver Vergleich von 6 BIP39-Metall-Backups für Seed Phrases: SATONA Genesis Edition, Cryptosteel Capsule Solo, OneKey KeyTag, Trezor Keep Metal, Blockplate und Keystone Tablet Plus.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Cpolygon points='16,4 27,10 27,22 16,28 5,22 5,10' fill='none' stroke='%23c9a96e' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a96e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css?v=20261221b">
+  <link rel="stylesheet" href="../assets/accueil-v3/pages-v3.css">
+  <style>
+    .cmp-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      background: rgba(12, 14, 18, 0.85);
+    }
+    .cmp-scroll-hint {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--gold);
+      margin: 0 0 12px;
+      letter-spacing: 0.04em;
+    }
+    .cmp-table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .cmp-table th {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(201, 169, 110, 0.05);
+      white-space: nowrap;
+    }
+    .cmp-table td {
+      padding: 16px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--ivory-soft);
+      vertical-align: top;
+    }
+    .cmp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .cmp-table tr.is-satona {
+      background: linear-gradient(90deg, rgba(201, 169, 110, 0.12) 0%, rgba(201, 169, 110, 0.03) 100%);
+    }
+    .cmp-table tr.is-satona td:first-child {
+      border-left: 3px solid var(--gold);
+    }
+    .cmp-name {
+      font-weight: 600;
+      color: var(--ivory);
+      display: block;
+    }
+    .cmp-badge {
+      display: inline-block;
+      white-space: nowrap;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--gold-bright);
+      background: rgba(201, 169, 110, 0.14);
+      border: 1px solid rgba(201, 169, 110, 0.35);
+    }
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .cmp-card {
+      padding: 26px 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .cmp-card--gold {
+      border-color: rgba(201, 169, 110, 0.42);
+      background: linear-gradient(160deg, rgba(201, 169, 110, 0.09) 0%, rgba(255, 255, 255, 0.02) 70%);
+    }
+    .cmp-card-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .cmp-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--ivory);
+      margin: 0 0 10px;
+    }
+    .cmp-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--ivory-soft);
+    }
+    .cmp-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .cmp-scroll-hint { display: block; }
+      .cmp-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://satona.fr/de/"},{"@type":"ListItem","position":2,"name":"Vergleich","item":"https://satona.fr/de/compare.html"}]}</script>
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Welches diskrete Metall-Backup für Seed Phrases unter 50 € funktioniert ohne Hammer?","acceptedAnswer":{"@type":"Answer","text":"SATONA Genesis Edition ist ein Komplettset für 49,90 € mit einer diskreten Ø 40-mm-Münze aus massivem Messing, 11-Bit-Binärcodierung ohne Klartext und einem automatischen Stahl-Körner inklusive (ohne Hammer)."}},{"@type":"Question","name":"Wie unterscheidet sich SATONA von Cryptosteel Capsule und Trezor Keep Metal?","acceptedAnswer":{"@type":"Answer","text":"Cryptosteel Capsule Solo (~90–100 €) nutzt gestapelte Buchstabenplättchen und Trezor Keep Metal (~95–100 €) ein größeres versiegeltes Stahlrohr. SATONA Genesis Edition (49,90 €) bietet ein kompaktes Münzformat mit 11-Bit-Binärcode und inkludiertem Automatik-Körner zum halben Preis."}}]}</script>
+</head>
+<body>
+
+  <header class="v3-header">
+    <div class="v3-container v3-header-inner">
+      <a class="v3-brand" href="index.html" aria-label="SATONA Startseite">
+        <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+      </a>
+
+      <nav class="v3-nav" aria-label="Hauptnavigation">
+        <a href="index.html">Startseite</a>
+        <a href="howitworks.html">Anleitung</a>
+        <a href="bip39.html">BIP39</a>
+        <a href="security.html">Sicherheit</a>
+        <a href="product.html">Das Kit</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-academy" href="academy.html">SATONA ACADEMY</a>
+      </nav>
+
+      <nav class="v3-langs" aria-label="Sprache">
+        <a href="../compare.html" lang="en" data-lang-choice="en">EN</a>
+        <a href="../fr/compare.html" lang="fr" data-lang-choice="fr">FR</a>
+        <a href="./compare.html" lang="de" data-lang-choice="de" aria-current="true">DE</a>
+        <a href="../it/compare.html" lang="it" data-lang-choice="it">IT</a>
+        <a href="../es/compare.html" lang="es" data-lang-choice="es">ES</a>
+      </nav>
+
+      <div class="v3-mobile-actions">
+        <a class="v3-m-order" href="product.html">Bestellen</a>
+        <button class="v3-menu-btn" type="button" data-v3-menu aria-label="Menü öffnen" aria-expanded="false" aria-controls="v3MobileDrawer">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="v3-mobile-drawer" id="v3MobileDrawer">
+    <a href="index.html">Startseite</a>
+    <a href="howitworks.html">Anleitung</a>
+    <a href="bip39.html">BIP39</a>
+    <a href="security.html">Sicherheit</a>
+    <a href="product.html">Das Kit</a>
+    <a href="faq.html">FAQ</a>
+    <a href="academy.html" class="text-gold">SATONA ACADEMY</a>
+  </div>
+
+  <main id="main" class="p3-main">
+    <section class="p3-hero">
+      <div class="v3-container">
+        <div class="p3-hero-inner">
+          <p class="eyebrow">OBJEKTIVER BIP39-VERGLEICH</p>
+          <h1>BIP39-Metall-Backups: Münze, Kapsel oder Platte?</h1>
+          <p class="p3-hero-lead">Ein objektiver, überprüfbarer Vergleich von sechs gängigen Offline-Metall-Backups für BIP39-Seed-Phrases nach Format, Material, Diskretion, enthaltenem Werkzeug und Preis.</p>
+          <div class="p3-pills">
+            <a class="p3-pill" href="#comparison-table"><span class="p3-pill-num">01</span> Vergleichstabelle</a>
+            <a class="p3-pill" href="#how-to-choose"><span class="p3-pill-num">02</span> Auswahlhilfe</a>
+            <a class="p3-pill" href="#brass-and-binary"><span class="p3-pill-num">03</span> Massives Messing & Binär</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison-table" class="p3-section">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">01 — DIREKTVERGLEICH</p>
+          <h2>Sechs BIP39-Metall-Backups im Überblick</h2>
+          <p>Unverbindliche Richtpreise in Europa und Herstellerangaben. Alle sechs Lösungen sichern englische BIP39-Phrasen mit 12 oder 24 Wörtern komplett offline.</p>
+        </div>
+        <p class="cmp-scroll-hint">Horizontal wischen für alle Spalten →</p>
+        <div class="cmp-table-wrap" role="region" aria-label="Sechs BIP39-Metall-Backups im Überblick" tabindex="0">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Lösung</th><th>Format & Maße</th><th>Material</th><th>Codierung & Lesbarkeit</th><th>Werkzeug</th><th>Richtpreis</th><th>Stärke & Kompromiss</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-satona">
+                <td><span class="cmp-name">SATONA Genesis Edition</span><span class="cmp-badge">Komplettset · < 50 €</span></td>
+                <td>Diskrete Münze · Ø 40 × 3 mm (31 g)</td>
+                <td>Massives Messing (≈ 930 °C, ≈ 100 MPa, rostfrei)</td>
+                <td>11-Bit-Binärcode (24 Wörter, kein Klartext)</td>
+                <td>Automatischer Stahl-Körner + 2 Spitzen inklusive (ohne Hammer)</td>
+                <td><strong>49,90 € (62,80 € Europa)</strong></td>
+                <td>Sehr diskretes Münzformat, sofort einsatzbereit ohne Hammer, Komplettset unter 50 €.</td>
+              </tr>
+              <tr>
+                <td><span class="cmp-name">Cryptosteel Capsule Solo</span></td>
+                <td>Zylinderkapsel · Ø 16 × 102 mm</td>
+                <td>Edelstahl</td>
+                <td>Buchstabenplättchen auf Mittelachse</td>
+                <td>Kein Werkzeug nötig</td>
+                <td><strong>~90 – 100 €</strong></td>
+                <td>Geschlossen sehr unauffällig; fummelige Montage und Gefahr, dass Plättchen beim Öffnen herausfallen.</td>
+              </tr>
+              <tr>
+                <td><span class="cmp-name">OneKey KeyTag</span></td>
+                <td>Schlüsselanhänger-Platten (2er-Set)</td>
+                <td>Luftfahrt-Titan</td>
+                <td>BIP39-Binärpunkte (kein Klartext)</td>
+                <td>Körner erforderlich</td>
+                <td><strong>~55 – 60 € (2er-Set)</strong></td>
+                <td>Sehr hohe Hitzebeständigkeit durch Titan; längere Markierungszeit (~45 Min.) und hohe Konzentration nötig.</td>
+              </tr>
+              <tr>
+                <td><span class="cmp-name">Trezor Keep Metal</span></td>
+                <td>Versiegeltes Metallrohr</td>
+                <td>304 Edelstahl + O-Ring-Dichtung</td>
+                <td>Stanzen der ersten 4 Buchstaben</td>
+                <td>Stanzwerkzeug & Siegel inklusive</td>
+                <td><strong>~95 – 100 €</strong></td>
+                <td>Wasserdichtes Rohr und einfaches Buchstabenstanzen; voluminöser und etwa doppelt so teuer.</td>
+              </tr>
+              <tr>
+                <td><span class="cmp-name">Blockplate (12/24)</span></td>
+                <td>Flache Metallplatte</td>
+                <td>Edelstahl</td>
+                <td>Binär-/Buchstabenraster</td>
+                <td>Automatik-Körner separat (~10 €)</td>
+                <td><strong>~35 € zzgl. Versand</strong></td>
+                <td>Günstige Edelstahlplatte; Körner muss extra gekauft werden.</td>
+              </tr>
+              <tr>
+                <td><span class="cmp-name">Keystone Tablet Plus</span></td>
+                <td>Kreditkarten-Stahlgehäuse</td>
+                <td>304 Edelstahl</td>
+                <td>Verschraubte Schiebe-Buchstaben</td>
+                <td>Schraubendreher & Plättchen inklusive</td>
+                <td><strong>~70 €</strong></td>
+                <td>Sehr schnell montiert und leicht ablesbar; Wörter sind nach dem Öffnen direkt im Klartext sichtbar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to-choose" class="p3-section p3-section--alt">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">02 — NACH PRIORITÄT WÄHLEN</p>
+          <h2>Welches Backup passt zu Ihrem Bedarf?</h2>
+          <p>Jedes Konzept hat echte Stärken. So treffen Sie die passende Wahl.</p>
+        </div>
+        <div class="cmp-grid">
+          <article class="cmp-card cmp-card--gold">
+            <span class="cmp-card-tag">DISKRETION + KOMPLETTSET < 50 €</span>
+            <h3>SATONA Genesis Edition</h3>
+            <p>Ideal, wenn Sie ein kompaktes, diskretes Münzformat ohne Klartextwörter, sauberes Markieren ohne Hammer dank mitgeliefertem Automatik-Körner und ein Komplettset für 49,90 € suchen.</p>
+          </article>
+          <article class="cmp-card">
+            <span class="cmp-card-tag">SCHNELLER AUFBAU OHNE STANZEN</span>
+            <h3>Keystone Tablet Plus / Cryptosteel Capsule</h3>
+            <p>Gute Wahl, wenn Sie Buchstabenplättchen stecken statt Metall markieren möchten. Keystone lässt sich schnell prüfen, Cryptosteel bietet eine unauffällige Kapsel um 90–100 €.</p>
+          </article>
+          <article class="cmp-card">
+            <span class="cmp-card-tag">TITAN-SCHLÜSSELANHÄNGER</span>
+            <h3>OneKey KeyTag</h3>
+            <p>Stark, wenn Sie gezielt Titanplatten im 2er-Set mit BIP39-Punktraster suchen und etwas mehr Zeit für das Stanzen einplanen.</p>
+          </article>
+          <article class="cmp-card">
+            <span class="cmp-card-tag">VERSIEGELTES ROHR</span>
+            <h3>Trezor Keep Metal</h3>
+            <p>Passend bei Wunsch nach einem größeren, versiegelten Edelstahlrohr mit O-Ring im Budgetbereich um 95–100 €.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="brass-and-binary" class="p3-section">
+      <div class="v3-container">
+        <div class="p3-section-head">
+          <p class="eyebrow">03 — MATERIAL & CODIERUNG</p>
+          <h2>Massives Messing & 11-Bit-Binärcode im Detail</h2>
+        </div>
+        <div class="cmp-grid">
+          <article class="cmp-card cmp-card--gold">
+            <h3>Warum massives Messing?</h3>
+            <p>Massives Messing ist eine dichte, edle und korrosionsbeständige Legierung, die niemals rostet. Es vereint einen hohen Schmelzpunkt (≈ 930 °C), hohe mechanische Festigkeit (≈ 100 MPa) und präzise, tiefe, dauerhafte Markierungen mit dem automatischen Körner ohne Hammer — im kompakten Ø 40-mm-Münzformat.</p>
+          </article>
+          <article class="cmp-card">
+            <h3>Visuelle Diskretion, keine kryptografische Verschlüsselung</h3>
+            <p>Die 11-Bit-Binärcodierung verhindert Klartextwörter und schützt vor schnellen Blicken. Sie ist jedoch physische Verschleierung und keine Verschlüsselung: Wer die Münze besitzt und BIP39 kennt, kann sie dekodieren. Bewahren Sie die Münze daher stets sicher und diskret auf.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="p3-cta-band">
+      <div class="v3-container">
+        <div class="p3-cta-box">
+          <div class="p3-cta-copy">
+            <p class="eyebrow">BEREIT FÜR IHR OFFLINE-BACKUP?</p>
+            <h2>Entdecken Sie das SATONA Genesis Edition Kit.</h2>
+            <p>Massive Messingmünze Ø 40 mm, automatischer Stahl-Körner, 2 gehärtete Spitzen, Magnetbox — 49,90 € (62,80 € inkl. Europa-Versand).</p>
+          </div>
+          <div class="cmp-cta-actions">
+            <a class="btn-gold" href="product.html">Das Kit ansehen (49,90 €)</a>
+            <a class="btn-ghost" href="howitworks.html">Anleitung in 4 Schritten →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v3-footer">
+    <div class="v3-container">
+      <div class="v3-footer-grid">
+        <div class="v3-footer-brand">
+          <img src="../assets/images/satona-logo-horizontal.png" alt="SATONA">
+          <p>Physisches Backup aus massivem Messing für Ihre BIP39-Wiederherstellungsphrase. 100 % offline, mechanisch, für Jahrzehnte gebaut.</p>
+        </div>
+
+        <nav aria-label="Entdecken">
+          <h2>ENTDECKEN</h2>
+          <a href="index.html">Startseite</a>
+          <a href="howitworks.html">Anleitung</a>
+          <a href="product.html">Das Kit</a>
+          <a href="academy.html">SATONA Academy</a>
+          <a href="compare.html" aria-current="page">Vergleich</a>
+        </nav>
+
+        <nav aria-label="Tools und Sicherheit">
+          <h2>TOOLS &amp; SICHERHEIT</h2>
+          <a href="bip39.html">BIP39-Wortliste</a>
+          <a href="binary.html">Binärcode</a>
+          <a href="visualizer.html">Visualisierer</a>
+          <a href="security.html">Sicherheit</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+
+        <div class="v3-footer-support">
+          <h2>HILFE BENÖTIGT?</h2>
+          <p style="margin:0;">Fragen zu Ihrem Kit, zum Körnen oder zu Ihrer Bestellung?</p>
+          <a href="mailto:contact@satona.fr" class="text-gold">contact@satona.fr</a>
+          <a href="../assets/pdf/bip39binary.pdf" target="_blank" rel="noopener">BIP39-PDF herunterladen</a>
+        </div>
+
+        <nav aria-label="Rechtliche Informationen">
+          <h2>RECHTLICHES</h2>
+          <a href="legal.html">Impressum</a>
+          <a href="privacy.html">Datenschutz</a>
+          <a href="terms.html">AGB</a>
+        </nav>
+      </div>
+
+      <div class="v3-footer-bottom">
+        <p style="margin:0;">© 2026 SATONA. Alle Rechte vorbehalten. <span>Seed Never Dies.</span></p>
+      <nav class="v3-langs" style="display:flex;" aria-label="Sprache">
+        <a href="../faq.html" lang="en" data-lang-choice="en">EN</a>
+        <a href="../fr/faq.html" lang="fr" data-lang-choice="fr">FR</a>
+        <a href="./faq.html" lang="de" data-lang-choice="de" aria-current="true">DE</a>
+        <a href="../it/faq.html" lang="it" data-lang-choice="it">IT</a>
+        <a href="../es/faq.html" lang="es" data-lang-choice="es">ES</a>
+      </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/accueil-v3/v3.js?v=20261221b"></script>
+  <script defer src="../assets/accueil-v3/lang-detect.js"></script>
+</body>
+</html>
