@@ -17,7 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/accueil-v3/v3.css?v=res-left01">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css?v=20261221b">
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"Organization","name":"SATONA","url":"https://satona.fr/","logo":"https://satona.fr/assets/images/satona-logo-horizontal.png","email":"contact@satona.fr","sameAs":["https://www.amazon.fr/dp/B0H889LV8Q"]}</script>
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"WebSite","name":"SATONA","url":"https://satona.fr/it/","inLanguage":"it"}</script>
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"Product","name":"SATONA Genesis Edition","sku":"SATONA-GENESIS-01","brand":{"@type":"Brand","name":"SATONA"},"description":"Backup fisico offline per seed phrase BIP39 in formato moneta in ottone massiccio (Ø 40 mm × 3 mm, 31 g). Codifica 12 o 24 parole in binario a 11 bit senza alcuna parola in chiaro. Kit completo con punzone automatico in acciaio e 2 punte temprate — senza martello.","image":["https://satona.fr/assets/accueil-v3/img/01_hero_desktop.svg","https://satona.fr/assets/accueil-v3/img/07_kit_produit_desktop.svg"],"material":"Ottone massiccio","weight":{"@type":"QuantitativeValue","value":31,"unitCode":"GRM"},"width":{"@type":"QuantitativeValue","value":40,"unitCode":"MMT"},"depth":{"@type":"QuantitativeValue","value":3,"unitCode":"MMT"},"offers":{"@type":"Offer","url":"https://satona.fr/it/product.html","priceCurrency":"EUR","price":"49.90","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"SATONA"}}}</script>
 </head>
 <body>
 
@@ -63,31 +66,14 @@
     <a href="academy.html" class="text-gold">SATONA ACADEMY</a>
   </div>
 
-  <nav class="v3-subnav" aria-label="Capitoli SATONA">
-    <div class="v3-container v3-subnav-inner">
-      <div class="v3-chapters">
-        <a class="v3-chapter-pill is-active" href="#piece">La moneta</a>
-        <a class="v3-chapter-pill" href="#resistance">Resistenza</a>
-        <a class="v3-chapter-pill" href="#bip39">BIP39</a>
-        <a class="v3-chapter-pill" href="#poincon">Punzone</a>
-        <a class="v3-chapter-pill" href="#percussion">Percussione</a>
-        <a class="v3-chapter-pill" href="#coffret">Il kit</a>
-      </div>
-      <div class="v3-subnav-ctas">
-        <a class="v3-subnav-3d" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Guarda il video</a>
-        <a class="btn-gold btn-sm" href="product.html">Ordina · 49,90 €</a>
-      </div>
-    </div>
-  </nav>
-
   <main>
     <section class="hero-stage" id="top">
       <div class="hero-backdrop" aria-hidden="true">
         <picture class="hero-media">
-          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/spin-v3/mobile.webp">
-          <img src="../assets/accueil-v3/spin-v3/desktop.webp" alt="Moneta SATONA Genesis Edition in ottone massiccio, punzone automatico e cofanetto magnetico" fetchpriority="high">
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/01_hero_mobile.svg">
+          <img src="../assets/accueil-v3/img/01_hero_desktop.svg" alt="Moneta SATONA Genesis Edition in ottone massiccio, punzone automatico e cofanetto magnetico" fetchpriority="high">
         </picture>
-        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
         <canvas id="emberCanvas"></canvas>
         <div class="hero-scrim-base"></div>
         <div class="hero-scrim-scroll"></div>
@@ -95,7 +81,6 @@
 
       <div class="hero-foreground">
         <div class="v3-container hero-screen">
-          <button type="button" class="hero-spin" hidden aria-pressed="false" aria-label="Metti in pausa la moneta SATONA. Trascina o usa le frecce per ruotare"></button>
           <div class="hero-copy">
             <p class="eyebrow">SATONA · GENESIS EDITION</p>
             <h1 class="hero-title">Le parole svaniscono.<br><span class="text-gold">Il tuo backup resta.</span></h1>
@@ -160,46 +145,14 @@
       <div class="v3-container showcase-content">
         <div class="showcase-panel">
           <p class="eyebrow">02 — RESISTENZA</p>
-          <h2 class="section-title">Progettata per durare.</h2>
-          <p class="section-lead">Il punzone imprime i segni direttamente nell’ottone massiccio. Per leggerli non servono inchiostro né elettricità.</p>
+          <h2 class="section-title">Costruita per resistere<br>agli elementi.</h2>
+          <p class="section-lead">Un backup fisico progettato per resistere a fuoco, corrosione, schiacciamento e tempo — all’aria aperta o in immersione prolungata.</p>
 
           <div class="spec-grid">
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Temperatura</span>
-              <span class="spec-label">≈ 900 °C — Temperatura di fusione indicativa dell’ottone.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Dettagli e fonte — ≈ 900 °C — Temperatura di fusione indicativa dell’ottone." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Dettagli e fonte</summary>
-                <p style="margin:2px 0 8px">I segni sono impressi direttamente nel metallo. La fusione dipende dalla lega. Per esempio, l’ottone C26000 inizia a fondere a 916 °C. Questo valore non garantisce la leggibilità dopo un incendio.</p>
-                <a href="https://alloys.copper.org/alloy/C26000" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">Copper.org · C26000 ↗</a>
-              </details>
-            </div>
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Urti</span>
-              <span class="spec-label">3 mm — Ottone massiccio per una robustezza duratura.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Dettagli e fonte — 3 mm — Ottone massiccio per una robustezza duratura." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Dettagli e fonte</summary>
-                <p style="margin:2px 0 8px">Un pezzo unico con segni incavati, senza cerniere né giunzioni fragili. I 3 mm indicano lo spessore. La norma ASTM E23 descrive le prove di impatto sui metalli.</p>
-                <a href="https://store.astm.org/standards/e23" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">ASTM E23 ↗</a>
-              </details>
-            </div>
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Ossidazione</span>
-              <span class="spec-label">2 metalli — Rame e zinco, una lega resistente alla corrosione.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Dettagli e fonte — 2 metalli — Rame e zinco, una lega resistente alla corrosione." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Dettagli e fonte</summary>
-                <p style="margin:2px 0 8px">L’ottone resiste naturalmente alla corrosione atmosferica. Nel tempo può formarsi una patina che aiuta a proteggere la superficie. I segni sono impressi nel metallo.</p>
-                <a href="https://www.copper.org/applications/rodbar/pdf/corrosion_tests.pdf#page=3" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">Copper.org · PDF ↗</a>
-              </details>
-            </div>
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Zero elettronica</span>
-              <span class="spec-label">100% meccanica — Nessuna alimentazione necessaria.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Dettagli e fonte — 100% meccanica — Nessuna alimentazione necessaria." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Dettagli e fonte</summary>
-                <p style="margin:2px 0 8px">Nessuna pila da sostituire né software proprietario da conservare. Grazie allo standard pubblico BIP39, basta una lista inglese stampata per ritrovare le parole anche dopo decenni.</p>
-                <a href="https://bips.dev/39/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">BIP39 ↗</a>
-              </details>
-            </div>
+            <div class="spec-cell"><span class="spec-val">≈ 930 °C</span><span class="spec-label">Punto di fusione dell’ottone</span></div>
+            <div class="spec-cell"><span class="spec-val">≈ 100 MPa</span><span class="spec-label">Resistenza a urti e schiacciamento</span></div>
+            <div class="spec-cell"><span class="spec-val">Inossidabile</span><span class="spec-label">L’ottone non arrugginisce</span></div>
+            <div class="spec-cell"><span class="spec-val">0 elettronica</span><span class="spec-label">Nessuna batteria, nessun chip, 100% offline</span></div>
           </div>
 
         </div>
@@ -295,8 +248,8 @@
     <section class="showcase showcase--right" id="poincon">
       <div class="showcase-media">
         <picture>
-          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/05_poincon_mobile_v3.webp">
-          <img src="../assets/accueil-v3/img/05_poincon_desktop_v3.webp" alt="Punzone automatico SATONA in acciaio zigrinato con due punte temprate intercambiabili">
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/05_poincon_mobile.svg">
+          <img src="../assets/accueil-v3/img/05_poincon_desktop.svg" alt="Punzone automatico SATONA in acciaio zigrinato con due punte temprate intercambiabili">
         </picture>
       </div>
 
@@ -312,7 +265,6 @@
             <div class="spec-cell"><span class="spec-val">2 punte</span><span class="spec-label">Punte in acciaio temprato intercambiabili</span></div>
             <div class="spec-cell"><span class="spec-val">Manutenibile</span><span class="spec-label">100% meccanico, zero batterie</span></div>
           </div>
-          <button type="button" class="demo-trigger" data-demo="poincon" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Guarda il montaggio</button>
         </div>
       </div>
     </section>
@@ -320,8 +272,8 @@
     <section class="showcase showcase--left" id="percussion">
       <div class="showcase-media">
         <picture>
-          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/06_percussion_mobile_v3.webp">
-          <img src="../assets/accueil-v3/img/06_percussion_desktop_v3.webp" alt="Punta del punzone automatico posizionata verticalmente su una casella in ottone massiccio">
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/06_percussion_mobile.svg">
+          <img src="../assets/accueil-v3/img/06_percussion_desktop.svg" alt="Punta del punzone automatico posizionata verticalmente su una casella in ottone massiccio">
         </picture>
       </div>
 
@@ -354,7 +306,6 @@
             </li>
           </ul>
 
-          <button type="button" class="demo-trigger" data-demo="percussion" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Guarda la percussione progressiva</button>
           <a class="cta-3d-card" href="#video" data-v3-video>
             <span class="cta-3d-badge">▶</span>
             <span class="cta-3d-text">
@@ -367,18 +318,48 @@
     </section>
 
     <!-- ==================== ANIMATIONS 3D MÉCANIQUES ==================== -->
-    <dialog id="demo-player" aria-labelledby="demo-heading" data-failure="Video non disponibile. Riprova.">
-      <header><strong id="demo-heading"></strong><button type="button" aria-label="Chiudi il video" autofocus>×</button></header>
-      <p role="status"></p><video controls playsinline loop muted></video>
-    </dialog>
+    <section class="v3-mech-band" id="animations-3d">
+      <div class="v3-container">
+        <div class="v3-mech-header">
+          <p class="eyebrow">IL MECCANISMO IN 3D</p>
+          <h2 class="v3-mech-title">Precisione meccanica, passo dopo passo.</h2>
+        </div>
+
+        <div class="v3-mech-grid">
+          <figure class="v3-mech-card">
+            <div class="v3-mech-frame">
+              <video class="v3-mech-video" data-v3-b64video="poincon" muted autoplay loop playsinline preload="none" aria-label="Animazione 3D dell’assemblaggio del punzone automatico SATONA"></video>
+            </div>
+            <figcaption class="v3-mech-caption">
+              <strong>01 · Assemblaggio del punzone</strong>
+              <span>Svita la punta, inserisci l’inserto in acciaio temperato, riavvita: 100 % meccanico, zero batterie.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="v3-mech-card">
+            <div class="v3-mech-frame">
+              <video class="v3-mech-video" data-v3-b64video="percussion" muted autoplay loop playsinline preload="none" aria-label="Animazione 3D della percussione conica progressiva sulla moneta SATONA in ottone"></video>
+            </div>
+            <figcaption class="v3-mech-caption">
+              <strong>02 · Percussione progressiva</strong>
+              <span>Corsa calibrata da 13 mm per un’impronta nitida e definitiva sull’ottone massiccio, senza martello.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="v3-mech-footer">
+          <a class="v3-inline-guide-link" href="howitworks.html">Apri la guida illustrata <span class="v3-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
 
     <section class="kit-section" id="coffret">
       <div class="v3-container">
         <div class="kit-card">
           <div class="kit-visual">
             <picture>
-              <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/07_kit_produit_mobile_v3.webp">
-              <img src="../assets/accueil-v3/img/07_kit_produit_desktop_v3.webp" alt="Kit SATONA Genesis Edition aperto con moneta in ottone massiccio, punzone automatico, due punte e guida">
+              <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/07_kit_produit_mobile.svg">
+              <img src="../assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="Kit SATONA Genesis Edition aperto con moneta in ottone massiccio, punzone automatico, due punte e guida">
             </picture>
           </div>
 
@@ -529,6 +510,7 @@
           <a href="howitworks.html">Come funziona</a>
           <a href="product.html">Il Kit</a>
           <a href="academy.html">SATONA Academy</a>
+          <a href="compare.html">Confronto</a>
         </nav>
 
         <nav aria-label="Strumenti e sicurezza">
@@ -570,7 +552,7 @@
 
   <script src="../assets/accueil-v3/i18n/it.js"></script>
   <script src="../assets/accueil-v3/bip39-words.js"></script>
-  <script src="../assets/accueil-v3/v3.js?v=demo-hd01"></script>
+  <script src="../assets/accueil-v3/v3.js?v=20261221b"></script>
   <script defer src="../assets/accueil-v3/lang-detect.js"></script>
 </body>
 </html>
