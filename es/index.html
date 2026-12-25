@@ -17,7 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/accueil-v3/v3.css?v=res-left01">
+  <link rel="stylesheet" href="../assets/accueil-v3/v3.css?v=20261221b">
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"Organization","name":"SATONA","url":"https://satona.fr/","logo":"https://satona.fr/assets/images/satona-logo-horizontal.png","email":"contact@satona.fr","sameAs":["https://www.amazon.fr/dp/B0H889LV8Q"]}</script>
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"WebSite","name":"SATONA","url":"https://satona.fr/es/","inLanguage":"es"}</script>
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"Product","name":"SATONA Genesis Edition","sku":"SATONA-GENESIS-01","brand":{"@type":"Brand","name":"SATONA"},"description":"Copia de seguridad física sin conexión de seed phrase BIP39 en formato moneda de latón macizo (Ø 40 mm × 3 mm, 31 g). Codifica 12 o 24 palabras en binario de 11 bits sin texto en claro. Kit completo con punzón automático de acero y 2 puntas templadas — sin martillo.","image":["https://satona.fr/assets/accueil-v3/img/01_hero_desktop.svg","https://satona.fr/assets/accueil-v3/img/07_kit_produit_desktop.svg"],"material":"Latón macizo","weight":{"@type":"QuantitativeValue","value":31,"unitCode":"GRM"},"width":{"@type":"QuantitativeValue","value":40,"unitCode":"MMT"},"depth":{"@type":"QuantitativeValue","value":3,"unitCode":"MMT"},"offers":{"@type":"Offer","url":"https://satona.fr/es/product.html","priceCurrency":"EUR","price":"49.90","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"SATONA"}}}</script>
 </head>
 <body>
 
@@ -63,33 +66,16 @@
     <a href="academy.html" class="text-gold">SATONA ACADEMY</a>
   </div>
 
-  <nav class="v3-subnav" aria-label="Secciones de SATONA">
-    <div class="v3-container v3-subnav-inner">
-      <div class="v3-chapters">
-        <a class="v3-chapter-pill is-active" href="#piece">La moneda</a>
-        <a class="v3-chapter-pill" href="#resistance">Resistencia</a>
-        <a class="v3-chapter-pill" href="#bip39">BIP39</a>
-        <a class="v3-chapter-pill" href="#poincon">Punzón</a>
-        <a class="v3-chapter-pill" href="#percussion">Percusión</a>
-        <a class="v3-chapter-pill" href="#coffret">El kit</a>
-      </div>
-      <div class="v3-subnav-ctas">
-        <a class="v3-subnav-3d" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Ver el vídeo</a>
-        <a class="btn-gold btn-sm" href="product.html">Pedir · 49,90 €</a>
-      </div>
-    </div>
-  </nav>
-
   <main>
 
     <!-- ==================== 1. FULL-SCREEN HERO + SCROLL-LIT MANIFESTO ==================== -->
     <section class="hero-stage" id="top">
       <div class="hero-backdrop" aria-hidden="true">
         <picture class="hero-media">
-          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/spin-v3/mobile.webp">
-          <img src="../assets/accueil-v3/spin-v3/desktop.webp" alt="Pieza SATONA Genesis Edition en latón macizo, punzón automático y estuche magnético" fetchpriority="high">
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/01_hero_mobile.svg">
+          <img src="../assets/accueil-v3/img/01_hero_desktop.svg" alt="Pieza SATONA Genesis Edition en latón macizo, punzón automático y estuche magnético" fetchpriority="high">
         </picture>
-        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
         <canvas id="emberCanvas"></canvas>
         <div class="hero-scrim-base"></div>
         <div class="hero-scrim-scroll"></div>
@@ -97,7 +83,6 @@
 
       <div class="hero-foreground">
         <div class="v3-container hero-screen">
-          <button type="button" class="hero-spin" hidden aria-pressed="false" aria-label="Pausar la moneda SATONA. Arrastra o usa las flechas para girar"></button>
           <div class="hero-copy">
             <p class="eyebrow">SATONA · GENESIS EDITION</p>
             <h1 class="hero-title">Tus palabras se desvanecen.<br><span class="text-gold">Tu copia permanece.</span></h1>
@@ -176,45 +161,25 @@
       <div class="v3-container showcase-content">
         <div class="showcase-panel">
           <p class="eyebrow">02 — RESISTENCIA</p>
-          <h2 class="section-title">Diseñada para durar.</h2>
-          <p class="section-lead">El punzón marca directamente el latón macizo. Para leer las marcas no necesitas tinta ni electricidad.</p>
+          <h2 class="section-title">Concebida para resistir<br>a los elementos.</h2>
+          <p class="section-lead">Una copia física diseñada para resistir el fuego, la corrosión, los impactos y el paso del tiempo, tanto al aire libre como en inmersión prolongada.</p>
 
           <div class="spec-grid">
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Temperatura</span>
-              <span class="spec-label">≈ 900 °C — Temperatura de fusión orientativa del latón.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Detalles y fuente — ≈ 900 °C — Temperatura de fusión orientativa del latón." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Detalles y fuente</summary>
-                <p style="margin:2px 0 8px">Las marcas se graban directamente en el metal. La fusión depende de la aleación. El latón C26000, por ejemplo, empieza a fundirse a 916 °C. Este valor no garantiza la legibilidad tras un incendio.</p>
-                <a href="https://alloys.copper.org/alloy/C26000" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">Copper.org · C26000 ↗</a>
-              </details>
+            <div class="spec-cell">
+              <span class="spec-val">≈ 930 °C</span>
+              <span class="spec-label">Punto de fusión del latón</span>
             </div>
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Golpes</span>
-              <span class="spec-label">3 mm — Latón macizo para una solidez duradera.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Detalles y fuente — 3 mm — Latón macizo para una solidez duradera." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Detalles y fuente</summary>
-                <p style="margin:2px 0 8px">Una sola pieza con marcas profundas, sin bisagras ni uniones frágiles. Los 3 mm indican el grosor. La norma ASTM E23 describe los ensayos de impacto en metales.</p>
-                <a href="https://store.astm.org/standards/e23" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">ASTM E23 ↗</a>
-              </details>
+            <div class="spec-cell">
+              <span class="spec-val">≈ 100 MPa</span>
+              <span class="spec-label">Resistencia a impactos y aplastamiento</span>
             </div>
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Oxidación</span>
-              <span class="spec-label">2 metales — Cobre y zinc, una aleación resistente a la corrosión.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Detalles y fuente — 2 metales — Cobre y zinc, una aleación resistente a la corrosión." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Detalles y fuente</summary>
-                <p style="margin:2px 0 8px">El latón resiste de forma natural la corrosión atmosférica. Con el tiempo puede formarse una pátina que ayuda a proteger la superficie. Las marcas quedan grabadas en el metal.</p>
-                <a href="https://www.copper.org/applications/rodbar/pdf/corrosion_tests.pdf#page=3" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">Copper.org · PDF ↗</a>
-              </details>
+            <div class="spec-cell">
+              <span class="spec-val">Anticorrosión</span>
+              <span class="spec-label">El latón no se oxida como el hierro</span>
             </div>
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Sin electrónica</span>
-              <span class="spec-label">100 % mecánica — Sin alimentación eléctrica.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Detalles y fuente — 100 % mecánica — Sin alimentación eléctrica." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Detalles y fuente</summary>
-                <p style="margin:2px 0 8px">Sin pilas que cambiar ni software propietario que conservar. Gracias al estándar público BIP39, basta una lista inglesa impresa para recuperar tus palabras incluso décadas después.</p>
-                <a href="https://bips.dev/39/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">BIP39 ↗</a>
-              </details>
+            <div class="spec-cell">
+              <span class="spec-val">0 electrónica</span>
+              <span class="spec-label">Sin pilas ni chips, 100 % sin conexión</span>
             </div>
           </div>
 
@@ -315,8 +280,8 @@
     <section class="showcase showcase--right" id="poincon">
       <div class="showcase-media">
         <picture>
-          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/05_poincon_mobile_v3.webp">
-          <img src="../assets/accueil-v3/img/05_poincon_desktop_v3.webp" alt="Punzón automático SATONA de acero moleteado con sus dos puntas templadas">
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/05_poincon_mobile.svg">
+          <img src="../assets/accueil-v3/img/05_poincon_desktop.svg" alt="Punzón automático SATONA de acero moleteado con sus dos puntas templadas">
         </picture>
       </div>
 
@@ -344,7 +309,6 @@
               <span class="spec-label">Arquitectura 100 % mecánica, 0 baterías</span>
             </div>
           </div>
-          <button type="button" class="demo-trigger" data-demo="poincon" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Ver el montaje</button>
         </div>
       </div>
     </section>
@@ -353,8 +317,8 @@
     <section class="showcase showcase--left" id="percussion">
       <div class="showcase-media">
         <picture>
-          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/06_percussion_mobile_v3.webp">
-          <img src="../assets/accueil-v3/img/06_percussion_desktop_v3.webp" alt="Punta del punzón automático colocada verticalmente sobre una casilla de la pieza de latón">
+          <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/06_percussion_mobile.svg">
+          <img src="../assets/accueil-v3/img/06_percussion_desktop.svg" alt="Punta del punzón automático colocada verticalmente sobre una casilla de la pieza de latón">
         </picture>
       </div>
 
@@ -387,7 +351,6 @@
             </li>
           </ul>
 
-          <button type="button" class="demo-trigger" data-demo="percussion" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Ver la percusión progresiva</button>
           <a class="cta-3d-card" href="#video" data-v3-video>
             <span class="cta-3d-badge">▶</span>
             <span class="cta-3d-text">
@@ -400,10 +363,40 @@
     </section>
 
     <!-- ==================== ANIMATIONS 3D MÉCANIQUES ==================== -->
-    <dialog id="demo-player" aria-labelledby="demo-heading" data-failure="Vídeo no disponible. Inténtalo de nuevo.">
-      <header><strong id="demo-heading"></strong><button type="button" aria-label="Cerrar el vídeo" autofocus>×</button></header>
-      <p role="status"></p><video controls playsinline loop muted></video>
-    </dialog>
+    <section class="v3-mech-band" id="animations-3d">
+      <div class="v3-container">
+        <div class="v3-mech-header">
+          <p class="eyebrow">EL MECANISMO EN 3D</p>
+          <h2 class="v3-mech-title">Precisión mecánica, paso a paso.</h2>
+        </div>
+
+        <div class="v3-mech-grid">
+          <figure class="v3-mech-card">
+            <div class="v3-mech-frame">
+              <video class="v3-mech-video" data-v3-b64video="poincon" muted autoplay loop playsinline preload="none" aria-label="Animación 3D del montaje del punzón automático SATONA"></video>
+            </div>
+            <figcaption class="v3-mech-caption">
+              <strong>01 · Montaje del punzón</strong>
+              <span>Desenrosca la punta, inserta la punta templada y vuelve a enroscar: 100 % mecánico, sin pilas.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="v3-mech-card">
+            <div class="v3-mech-frame">
+              <video class="v3-mech-video" data-v3-b64video="percussion" muted autoplay loop playsinline preload="none" aria-label="Animación 3D de la percusión cónica progresiva sobre la moneda SATONA de latón"></video>
+            </div>
+            <figcaption class="v3-mech-caption">
+              <strong>02 · Percusión progresiva</strong>
+              <span>Recorrido calibrado de 13 mm para una marca nítida y permanente en latón macizo, sin martillo.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="v3-mech-footer">
+          <a class="v3-inline-guide-link" href="howitworks.html">Abrir el manual ilustrado <span class="v3-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== 7. CHAPITRE 06 — LE KIT GENESIS EDITION + SPECS + FAQ ==================== -->
     <section class="kit-section" id="coffret">
@@ -411,8 +404,8 @@
         <div class="kit-card">
           <div class="kit-visual">
             <picture>
-              <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/07_kit_produit_mobile_v3.webp">
-              <img src="../assets/accueil-v3/img/07_kit_produit_desktop_v3.webp" alt="Estuche SATONA Genesis Edition abierto con la pieza de latón, el punzón automático, dos puntas y la guía">
+              <source media="(max-width: 768px)" srcset="../assets/accueil-v3/img/07_kit_produit_mobile.svg">
+              <img src="../assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="Estuche SATONA Genesis Edition abierto con la pieza de latón, el punzón automático, dos puntas y la guía">
             </picture>
           </div>
 
@@ -563,6 +556,7 @@
           <a href="howitworks.html">Cómo funciona</a>
           <a href="product.html">El Kit</a>
           <a href="academy.html">SATONA Academy</a>
+          <a href="compare.html">Comparativa</a>
         </nav>
 
         <nav aria-label="Herramientas y seguridad">
@@ -614,7 +608,7 @@
 
   <script defer src="../assets/accueil-v3/i18n/es.js"></script>
   <script defer src="../assets/accueil-v3/bip39-words.js"></script>
-  <script defer src="../assets/accueil-v3/v3.js?v=demo-hd01"></script>
+  <script defer src="../assets/accueil-v3/v3.js?v=20261221b"></script>
   <script defer src="../assets/accueil-v3/lang-detect.js"></script>
 </body>
 </html>
