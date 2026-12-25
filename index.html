@@ -18,7 +18,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/accueil-v3/v3.css?v=res-left01">
+  <link rel="stylesheet" href="assets/accueil-v3/v3.css?v=20261221b">
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"Organization","name":"SATONA","url":"https://satona.fr/","logo":"https://satona.fr/assets/images/satona-logo-horizontal.png","email":"contact@satona.fr","sameAs":["https://www.amazon.fr/dp/B0H889LV8Q"]}</script>
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"WebSite","name":"SATONA","url":"https://satona.fr/","inLanguage":"en"}</script>
+  <script type="application/ld+json" data-satona-geo="1">{"@context":"https://schema.org","@type":"Product","name":"SATONA Genesis Edition","sku":"SATONA-GENESIS-01","brand":{"@type":"Brand","name":"SATONA"},"description":"Discreet solid brass BIP39 seed phrase backup coin (Ø 40 mm × 3 mm, 31 g). Encodes 12 or 24 words in 11-bit binary with zero plaintext words. Complete kit with automatic spring-loaded steel punch and 2 hardened tips — no hammer required.","image":["https://satona.fr/assets/accueil-v3/img/01_hero_desktop.svg","https://satona.fr/assets/accueil-v3/img/07_kit_produit_desktop.svg"],"material":"Solid Brass","weight":{"@type":"QuantitativeValue","value":31,"unitCode":"GRM"},"width":{"@type":"QuantitativeValue","value":40,"unitCode":"MMT"},"depth":{"@type":"QuantitativeValue","value":3,"unitCode":"MMT"},"offers":{"@type":"Offer","url":"https://satona.fr/product.html","priceCurrency":"EUR","price":"49.90","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"SATONA"}}}</script>
 </head>
 <body>
 
@@ -64,31 +67,14 @@
     <a href="academy.html" class="text-gold">SATONA ACADEMY</a>
   </div>
 
-  <nav class="v3-subnav" aria-label="SATONA chapters">
-    <div class="v3-container v3-subnav-inner">
-      <div class="v3-chapters">
-        <a class="v3-chapter-pill is-active" href="#piece">The coin</a>
-        <a class="v3-chapter-pill" href="#resistance">Resistance</a>
-        <a class="v3-chapter-pill" href="#bip39">BIP39</a>
-        <a class="v3-chapter-pill" href="#poincon">Punch</a>
-        <a class="v3-chapter-pill" href="#percussion">Impact</a>
-        <a class="v3-chapter-pill" href="#coffret">The kit</a>
-      </div>
-      <div class="v3-subnav-ctas">
-        <a class="v3-subnav-3d" href="#video" data-v3-video><svg class="v3-play-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> Watch film</a>
-        <a class="btn-gold btn-sm" href="product.html">Order · €49.90</a>
-      </div>
-    </div>
-  </nav>
-
   <main>
     <section class="hero-stage" id="top">
       <div class="hero-backdrop" aria-hidden="true">
         <picture class="hero-media">
-          <source media="(max-width: 768px)" srcset="assets/accueil-v3/spin-v3/mobile.webp">
-          <img src="assets/accueil-v3/spin-v3/desktop.webp" alt="SATONA Genesis Edition solid brass coin, automatic punch, and magnetic box" fetchpriority="high">
+          <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/01_hero_mobile.svg">
+          <img src="assets/accueil-v3/img/01_hero_desktop.svg" alt="SATONA Genesis Edition solid brass coin, automatic punch, and magnetic box" fetchpriority="high">
         </picture>
-        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <video class="v3-hero-video" id="v3HeroVideo" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
         <canvas id="emberCanvas"></canvas>
         <div class="hero-scrim-base"></div>
         <div class="hero-scrim-scroll"></div>
@@ -96,7 +82,6 @@
 
       <div class="hero-foreground">
         <div class="v3-container hero-screen">
-          <button type="button" class="hero-spin" hidden aria-pressed="false" aria-label="Pause SATONA coin. Drag or use arrow keys to rotate"></button>
           <div class="hero-copy">
             <p class="eyebrow">SATONA · GENESIS EDITION</p>
             <h1 class="hero-title">Your words vanish.<br><span class="text-gold">Your backup remains.</span></h1>
@@ -161,46 +146,14 @@
       <div class="v3-container showcase-content">
         <div class="showcase-panel">
           <p class="eyebrow">02 — RESILIENCE</p>
-          <h2 class="section-title">Built to last.</h2>
-          <p class="section-lead">The punch marks the solid brass directly. Reading the marks requires no ink or power.</p>
+          <h2 class="section-title">Built to withstand<br>the elements.</h2>
+          <p class="section-lead">A physical backup engineered to resist fire, corrosion, crushing impacts, and time — in open air or prolonged immersion.</p>
 
           <div class="spec-grid">
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Heat</span>
-              <span class="spec-label">≈ 900 °C — Typical melting temperature of brass.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Details and source — ≈ 900 °C — Typical melting temperature of brass." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Details and source</summary>
-                <p style="margin:2px 0 8px">The marks are punched directly into the metal. Melting temperatures vary by alloy. C26000 brass, for example, starts melting at 916 °C. This figure does not guarantee readability after a fire.</p>
-                <a href="https://alloys.copper.org/alloy/C26000" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">Copper.org · C26000 ↗</a>
-              </details>
-            </div>
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Impact</span>
-              <span class="spec-label">3 mm — Solid brass for lasting strength.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Details and source — 3 mm — Solid brass for lasting strength." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Details and source</summary>
-                <p style="margin:2px 0 8px">One solid piece with recessed marks and no hinges or fragile joints. The 3 mm figure measures thickness. ASTM E23 describes impact testing for metals.</p>
-                <a href="https://store.astm.org/standards/e23" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">ASTM E23 ↗</a>
-              </details>
-            </div>
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">Oxidation</span>
-              <span class="spec-label">2 metals — Copper and zinc form a corrosion-resistant alloy.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Details and source — 2 metals — Copper and zinc form a corrosion-resistant alloy." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Details and source</summary>
-                <p style="margin:2px 0 8px">Brass naturally resists atmospheric corrosion. Over time, a patina can help protect the surface. The marks are punched into the metal itself.</p>
-                <a href="https://www.copper.org/applications/rodbar/pdf/corrosion_tests.pdf#page=3" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">Copper.org · PDF ↗</a>
-              </details>
-            </div>
-            <div class="spec-cell" style="overflow-wrap:anywhere">
-              <span class="spec-val">No electronics</span>
-              <span class="spec-label">100% mechanical — No power required.</span>
-              <details style="margin-top:5px;font-size:.85rem;line-height:1.5;color:var(--ivory)">
-                <summary aria-label="Details and source — 100% mechanical — No power required." style="cursor:pointer;color:var(--gold-bright);padding:7px 0">Details and source</summary>
-                <p style="margin:2px 0 8px">No batteries to replace or proprietary software to maintain. With the public BIP39 standard, a printed English word list is enough to recover your words even decades later.</p>
-                <a href="https://bips.dev/39/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px">BIP39 ↗</a>
-              </details>
-            </div>
+            <div class="spec-cell"><span class="spec-val">≈ 930 °C</span><span class="spec-label">Solid brass melting point</span></div>
+            <div class="spec-cell"><span class="spec-val">≈ 100 MPa</span><span class="spec-label">Impact &amp; crush resistance</span></div>
+            <div class="spec-cell"><span class="spec-val">Rust-free</span><span class="spec-label">Brass does not rust</span></div>
+            <div class="spec-cell"><span class="spec-val">0 electronics</span><span class="spec-label">No battery, no chip, 100% offline</span></div>
           </div>
 
         </div>
@@ -296,8 +249,8 @@
     <section class="showcase showcase--right" id="poincon">
       <div class="showcase-media">
         <picture>
-          <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/05_poincon_mobile_v3.webp">
-          <img src="assets/accueil-v3/img/05_poincon_desktop_v3.webp" alt="Knurled steel SATONA automatic center punch with two interchangeable hardened tips">
+          <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/05_poincon_mobile.svg">
+          <img src="assets/accueil-v3/img/05_poincon_desktop.svg" alt="Knurled steel SATONA automatic center punch with two interchangeable hardened tips">
         </picture>
       </div>
 
@@ -313,7 +266,6 @@
             <div class="spec-cell"><span class="spec-val">2 tips</span><span class="spec-label">Interchangeable hardened steel tips</span></div>
             <div class="spec-cell"><span class="spec-val">Serviceable</span><span class="spec-label">100% mechanical, zero batteries</span></div>
           </div>
-          <button type="button" class="demo-trigger" data-demo="poincon" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Watch assembly</button>
         </div>
       </div>
     </section>
@@ -321,8 +273,8 @@
     <section class="showcase showcase--left" id="percussion">
       <div class="showcase-media">
         <picture>
-          <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/06_percussion_mobile_v3.webp">
-          <img src="assets/accueil-v3/img/06_percussion_desktop_v3.webp" alt="Automatic punch tip positioned vertically over a solid brass cell">
+          <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/06_percussion_mobile.svg">
+          <img src="assets/accueil-v3/img/06_percussion_desktop.svg" alt="Automatic punch tip positioned vertically over a solid brass cell">
         </picture>
       </div>
 
@@ -355,7 +307,6 @@
             </li>
           </ul>
 
-          <button type="button" class="demo-trigger" data-demo="percussion" aria-haspopup="dialog" aria-controls="demo-player"><span aria-hidden="true">▶</span>Watch progressive punching</button>
           <a class="cta-3d-card" href="#video" data-v3-video>
             <span class="cta-3d-badge">▶</span>
             <span class="cta-3d-text">
@@ -368,18 +319,48 @@
     </section>
 
     <!-- ==================== ANIMATIONS 3D MÉCANIQUES ==================== -->
-    <dialog id="demo-player" aria-labelledby="demo-heading" data-failure="Video unavailable. Please try again.">
-      <header><strong id="demo-heading"></strong><button type="button" aria-label="Close video" autofocus>×</button></header>
-      <p role="status"></p><video controls playsinline loop muted></video>
-    </dialog>
+    <section class="v3-mech-band" id="animations-3d">
+      <div class="v3-container">
+        <div class="v3-mech-header">
+          <p class="eyebrow">THE MECHANISM IN 3D</p>
+          <h2 class="v3-mech-title">Mechanical precision, step by step.</h2>
+        </div>
+
+        <div class="v3-mech-grid">
+          <figure class="v3-mech-card">
+            <div class="v3-mech-frame">
+              <video class="v3-mech-video" data-v3-b64video="poincon" muted autoplay loop playsinline preload="none" aria-label="3D animation of the SATONA automatic punch assembly"></video>
+            </div>
+            <figcaption class="v3-mech-caption">
+              <strong>01 · Automatic punch assembly</strong>
+              <span>Unscrew the tip, insert the hardened steel point, tighten: 100% mechanical, zero battery.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="v3-mech-card">
+            <div class="v3-mech-frame">
+              <video class="v3-mech-video" data-v3-b64video="percussion" muted autoplay loop playsinline preload="none" aria-label="3D animation of progressive conical percussion on the SATONA brass coin"></video>
+            </div>
+            <figcaption class="v3-mech-caption">
+              <strong>02 · Progressive percussion</strong>
+              <span>Calibrated 13 mm stroke leaving a crisp, permanent impression in solid brass — no hammer needed.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="v3-mech-footer">
+          <a class="v3-inline-guide-link" href="howitworks.html">Open the illustrated user guide <span class="v3-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
 
     <section class="kit-section" id="coffret">
       <div class="v3-container">
         <div class="kit-card">
           <div class="kit-visual">
             <picture>
-              <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/07_kit_produit_mobile_v3.webp">
-              <img src="assets/accueil-v3/img/07_kit_produit_desktop_v3.webp" alt="Open SATONA Genesis Edition kit with solid brass coin, automatic punch, two tips, and guide">
+              <source media="(max-width: 768px)" srcset="assets/accueil-v3/img/07_kit_produit_mobile.svg">
+              <img src="assets/accueil-v3/img/07_kit_produit_desktop.svg" alt="Open SATONA Genesis Edition kit with solid brass coin, automatic punch, two tips, and guide">
             </picture>
           </div>
 
@@ -530,6 +511,7 @@
           <a href="howitworks.html">How it works</a>
           <a href="product.html">The Kit</a>
           <a href="academy.html">SATONA Academy</a>
+          <a href="compare.html">Compare</a>
         </nav>
 
         <nav aria-label="Tools and security">
@@ -571,7 +553,7 @@
 
   <script src="assets/accueil-v3/i18n/en.js"></script>
   <script src="assets/accueil-v3/bip39-words.js"></script>
-  <script src="assets/accueil-v3/v3.js?v=demo-hd01"></script>
+  <script src="assets/accueil-v3/v3.js?v=20261221b"></script>
   <script defer src="assets/accueil-v3/lang-detect.js"></script>
 </body>
 </html>
